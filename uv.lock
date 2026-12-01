@@ -3,37 +3,37 @@ revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.15' and extra != 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version >= '3.13' and python_full_version < '3.15' and extra != 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version < '3.13' and extra != 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower'",
     "python_full_version >= '3.15' and extra != 'group-19-power-grid-model-io-dev' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version >= '3.13' and python_full_version < '3.15' and extra != 'group-19-power-grid-model-io-dev' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version < '3.13' and extra != 'group-19-power-grid-model-io-dev' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower'",
     "python_full_version >= '3.15' and sys_platform == 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version == '3.14.*' and sys_platform == 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
     "python_full_version >= '3.15' and sys_platform == 'emscripten' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version == '3.14.*' and sys_platform == 'emscripten' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
     "python_full_version >= '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version < '3.13' and sys_platform == 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version < '3.13' and sys_platform == 'emscripten' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version < '3.13' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
     "python_full_version >= '3.15' and extra != 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version >= '3.13' and python_full_version < '3.15' and extra != 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version < '3.13' and extra != 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
     "python_full_version >= '3.15' and sys_platform == 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version == '3.14.*' and sys_platform == 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
     "python_full_version >= '3.15' and sys_platform == 'emscripten' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version == '3.14.*' and sys_platform == 'emscripten' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
     "python_full_version >= '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version == '3.14.*' and sys_platform == 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version == '3.14.*' and sys_platform == 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
     "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version >= '3.13' and python_full_version < '3.15' and extra != 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version >= '3.13' and python_full_version < '3.15' and extra != 'group-19-power-grid-model-io-dev' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version >= '3.13' and python_full_version < '3.15' and extra != 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
     "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version < '3.13' and sys_platform == 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
     "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version < '3.13' and sys_platform == 'emscripten' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
     "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version < '3.13' and extra != 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version < '3.13' and extra != 'group-19-power-grid-model-io-dev' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version < '3.13' and sys_platform == 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version < '3.13' and sys_platform == 'emscripten' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version < '3.13' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version < '3.13' and extra != 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version < '3.13' and sys_platform == 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version < '3.13' and sys_platform == 'emscripten' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
     "python_full_version < '3.13' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
 ]
 conflicts = [[
@@ -730,8 +730,8 @@ name = "deepdiff"
 version = "9.2.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cachebox" },
-    { name = "orderly-set" },
+    { name = "cachebox", marker = "(python_full_version < '3.15' and extra == 'group-19-power-grid-model-io-test-pandapower') or extra == 'group-19-power-grid-model-io-examples' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "orderly-set", marker = "(python_full_version < '3.15' and extra == 'group-19-power-grid-model-io-test-pandapower') or extra == 'group-19-power-grid-model-io-examples' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/f9/da/6ac44e4e37c46643adc3230674517079f7c130c04597df2bb714f3dc5c57/deepdiff-9.2.1.tar.gz", hash = "sha256:6ca37d0c19b6cc75808239992172c9c26942192445073a01a7e58138f5f3594c", size = 410282, upload-time = "2026-11-18T20:37:27.359Z" }
 wheels = [
@@ -1561,88 +1561,8 @@ wheels = [
 
 [[package]]
 name = "numpy"
-version = "2.4.6"
-source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.15'",
-    "python_full_version >= '3.13' and python_full_version < '3.15'",
-    "python_full_version < '3.13'",
-]
-sdist = { url = "https://files.pythonhosted.org/packages/d0/ad/fed0499ce6a338d2a03ebae59cd15093910c8875328855781952abf6c2fe/numpy-2.4.6.tar.gz", hash = "sha256:f3a3570c4a2a16746ac2c31a7c7c7b0c186b95ce902e33db6f28094ed7387dda", size = 20735807, upload-time = "2026-05-18T23:37:14.07Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/95/2a/3d7b5ac8aac24feaf9ad7ed58f45b0bbc06d37e4338ae84c9f2298b570f9/numpy-2.4.6-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:001fbb8e08d942dd57599e781f2472269ee7f2755fae407b4f67b2f0b17da3f1", size = 16689119, upload-time = "2026-05-18T23:33:54.065Z" },
-    { url = "https://files.pythonhosted.org/packages/ea/12/92c4c131527599e8288d6918e888d88726f84d805d784b771f32408aeaef/numpy-2.4.6-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:ebfb099f8dcf083deef3ac1ca4c1503f387cf76296fcb3816b66f5ecb5f54fdb", size = 14699246, upload-time = "2026-05-18T23:33:57.621Z" },
-    { url = "https://files.pythonhosted.org/packages/ad/fe/c0a6b7b2ca128a8fb228575147073b660656734b8ebe4d76c8fd748dcc79/numpy-2.4.6-cp312-cp312-macosx_14_0_arm64.whl", hash = "sha256:3213d622a0283a39a93d188f3cf72b26862df52fbb4ca3697f51705016523d41", size = 5204410, upload-time = "2026-05-18T23:34:00.302Z" },
-    { url = "https://files.pythonhosted.org/packages/f3/d4/9770d14ba719432bb90a421bfd443872ed0f70f7264b64bec12ea363d5fd/numpy-2.4.6-cp312-cp312-macosx_14_0_x86_64.whl", hash = "sha256:357cc07a6d7b0b182ff02249616a03742827ebb1277546b5c7cd7f7620a45698", size = 6551240, upload-time = "2026-05-18T23:34:02.852Z" },
-    { url = "https://files.pythonhosted.org/packages/c9/c6/50a46a6205feba2343f1d6d17438107c5dc491ed1c736e6ea68689fd906b/numpy-2.4.6-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:5f9fb9157b4ce2971008323afe46053787b526ef624fea915b261468a8421a0f", size = 15671012, upload-time = "2026-05-18T23:34:05.485Z" },
-    { url = "https://files.pythonhosted.org/packages/99/60/14115e6364fa676c5397c2ad3004e527e9aa487abf5d0706ec81bbd08529/numpy-2.4.6-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:90f9849678c75fe7afa2d348ac842c168b0a4d3d61919687216dfc547976d853", size = 16645538, upload-time = "2026-05-18T23:34:09.265Z" },
-    { url = "https://files.pythonhosted.org/packages/ae/c5/693cbe59e57db94d2231fa519ca3978dc9e19da5a8f088588f5c6e947ff2/numpy-2.4.6-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:c1a2af6c6ef86344a6b0db6b97834208bf598db514f2b155042439b62605601a", size = 17020706, upload-time = "2026-05-18T23:34:13.053Z" },
-    { url = "https://files.pythonhosted.org/packages/ef/fc/85b7c4eff9b4966ade25c2273cf7e7012e92366c032058653934b37de044/numpy-2.4.6-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:e5805d5a22fd19c8ccff10a9561f9df94436b0545619ea579db2d3c35294bce2", size = 18368541, upload-time = "2026-05-18T23:34:17.024Z" },
-    { url = "https://files.pythonhosted.org/packages/f6/81/e1b27545deedce7f4a0b348618c6b62d74e36a4dc9ccd42f3eb2f85eee32/numpy-2.4.6-cp312-cp312-win32.whl", hash = "sha256:e3eeb0aabd6bd5ce64faae67e9935203a6991b4bc2a485a767fbafb2c5125f45", size = 5962825, upload-time = "2026-05-18T23:34:20.3Z" },
-    { url = "https://files.pythonhosted.org/packages/ab/ca/feab00bd44aa5fe1ad2c18f08b4d3bb92e26484b0b1d1443897809ed528c/numpy-2.4.6-cp312-cp312-win_amd64.whl", hash = "sha256:d8e8286dd7cea7895157318d1b91cdacac64c479f3cbc8dce548331728484751", size = 12321687, upload-time = "2026-05-18T23:34:23.095Z" },
-    { url = "https://files.pythonhosted.org/packages/63/cf/5a6d34850a39d1093558564f77ee8e8e0bee5061151b8f05a55711001ec7/numpy-2.4.6-cp312-cp312-win_arm64.whl", hash = "sha256:4081eb135ac24158bd51cdfbef16f1c64df7063b1143f24731387137c092bec8", size = 10221482, upload-time = "2026-05-18T23:34:25.876Z" },
-    { url = "https://files.pythonhosted.org/packages/fb/82/bdab26d7438c6791ca31b7c024ca37c1eab8b726ba236129005cd4a06e45/numpy-2.4.6-cp313-cp313-macosx_10_13_x86_64.whl", hash = "sha256:511dbaf848decaaaf4b4ca48032619fb3138710c4bf7da7617765edad1ef96b0", size = 16684648, upload-time = "2026-05-18T23:34:29.41Z" },
-    { url = "https://files.pythonhosted.org/packages/1b/30/a80189bcc7f5e4258b3fbc3968d909d1756f54d023299ecc39ad6fdb9ef8/numpy-2.4.6-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:bf162abab1c1a736333192707cef898e735a5ca00f38f27eeedf44b39d9e85eb", size = 14693902, upload-time = "2026-05-18T23:34:33.013Z" },
-    { url = "https://files.pythonhosted.org/packages/97/12/70b5d0d7c15e1ebb8a6a84a8caa1d19e181d84fb58bb6d70aca29099dec1/numpy-2.4.6-cp313-cp313-macosx_14_0_arm64.whl", hash = "sha256:043191bfa8eab18c776647b62723ac9dddece59743b13f49b2016094129c2b3f", size = 5198992, upload-time = "2026-05-18T23:34:36.132Z" },
-    { url = "https://files.pythonhosted.org/packages/ba/8c/ebd2a8f8a83541f8d38cc5667e8c2b69cecfd30da6e45693e8158857d44b/numpy-2.4.6-cp313-cp313-macosx_14_0_x86_64.whl", hash = "sha256:6180d8b35af935aed8ece3a85e0a43f87393ae0ac87c8d2c8bd2c993f7270ef3", size = 6546944, upload-time = "2026-05-18T23:34:38.484Z" },
-    { url = "https://files.pythonhosted.org/packages/bb/c5/7b863a97a91671a0338f4253bd3b5a3d3852f0692dae91711c9f4a10e787/numpy-2.4.6-cp313-cp313-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:72fbe16c6fac95aedf5937fa873445cec2110be35d8a4e9433d7501fd98dae6b", size = 15669392, upload-time = "2026-05-18T23:34:41.257Z" },
-    { url = "https://files.pythonhosted.org/packages/a5/9d/3584b9984ca4c047aea75214ce1a4c4c73d849bd71b604264b7f5653f8a8/numpy-2.4.6-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a7830bab239b79cda9c08c2da014761cafb48da6150e1da17ac06283f43b6089", size = 16633220, upload-time = "2026-05-18T23:34:45.075Z" },
-    { url = "https://files.pythonhosted.org/packages/05/ae/7c67fba23bd98caec7c99261f3a16072ade14813486b0282cb29846de832/numpy-2.4.6-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:ef4aea96ce4d3b074422cb4f2f64e216bf9e213004bb58ecfdf50ea02ea8eb9a", size = 17020800, upload-time = "2026-05-18T23:34:49.065Z" },
-    { url = "https://files.pythonhosted.org/packages/d9/5d/3b6725cb31d983c5e66916f5d36f6d7e5521129e4c4404d64f918292a5b6/numpy-2.4.6-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:dfa20cc6ca228e6b155b11da03825975ce66aea520985dbbddf0f2a5a495c605", size = 18357600, upload-time = "2026-05-18T23:34:52.709Z" },
-    { url = "https://files.pythonhosted.org/packages/f7/da/2ccc6c2fe8898dee01d90c75c5f5f914a23daf99e3e0f59516a08760c8b5/numpy-2.4.6-cp313-cp313-win32.whl", hash = "sha256:56b39e5e0622a09a25bf5baf62f4bcf0cb8a41ae6e2819cf49bbc5a74c083f91", size = 5961134, upload-time = "2026-05-18T23:34:55.618Z" },
-    { url = "https://files.pythonhosted.org/packages/b5/cd/9cc4dc876fb065d5c220aae4d5e14826b2715331bb7618ce1fb07a679d99/numpy-2.4.6-cp313-cp313-win_amd64.whl", hash = "sha256:c4fc99836233ea196540b17ab0983aff60ed07941751930f5f4d05bc3b3b7359", size = 12318598, upload-time = "2026-05-18T23:34:58.928Z" },
-    { url = "https://files.pythonhosted.org/packages/39/1e/c0bcba1f8694116485fe28fd1be698c278fcda4141c5b0e53a2aed8b12a8/numpy-2.4.6-cp313-cp313-win_arm64.whl", hash = "sha256:a7c711e21628b52034bb5ab8d1bce291f752fcc5e92accc615778acee1ff4778", size = 10222272, upload-time = "2026-05-18T23:35:02.167Z" },
-    { url = "https://files.pythonhosted.org/packages/63/6d/cc5619247c8f4204e507f5883528372e4ac4bb189e579fb859a12e480b1f/numpy-2.4.6-cp313-cp313t-macosx_11_0_arm64.whl", hash = "sha256:112b06a867b235ef466ed3508ddf0238050df9c727cafb5301ac385b899189a1", size = 14821197, upload-time = "2026-05-18T23:35:05.468Z" },
-    { url = "https://files.pythonhosted.org/packages/00/58/f1c39161c87d9e9bed660f1ed4bafc0e403d5ec9650b6dd77aead07d489b/numpy-2.4.6-cp313-cp313t-macosx_14_0_arm64.whl", hash = "sha256:eaf7fa2de5c0be8ae6ff8e9bea2ccd725e980541244521d8d4b5f3354a27babe", size = 5326287, upload-time = "2026-05-18T23:35:08.693Z" },
-    { url = "https://files.pythonhosted.org/packages/af/57/3917ab0fd97f271a8694513581b8a36c655f111c446852c302f04ccdb6fc/numpy-2.4.6-cp313-cp313t-macosx_14_0_x86_64.whl", hash = "sha256:7265a2f3d436e54ef9f2b52b5c937e6be778781bd97a590319d7348f1c1ca997", size = 6646763, upload-time = "2026-05-18T23:35:11.459Z" },
-    { url = "https://files.pythonhosted.org/packages/eb/0f/037e64c494b67581ae18193d770adef354c41f3f2c8ebf865602d949bf8f/numpy-2.4.6-cp313-cp313t-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:f74a575920ab21fe304421a3fc28793d82e299cae9eccb37084e9fc7f3617c20", size = 15728070, upload-time = "2026-05-18T23:35:14.79Z" },
-    { url = "https://files.pythonhosted.org/packages/21/a6/5d2bae9c9542eb4df16dc9c46dc79c186e9bad53805dfa5399a6023c6db0/numpy-2.4.6-cp313-cp313t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:ede83e07a75dd06bc501566c1eca2afc0d61677c1472ac9ad93fdee6e638a48d", size = 16681752, upload-time = "2026-05-18T23:35:18.836Z" },
-    { url = "https://files.pythonhosted.org/packages/92/14/23d1dfb410ae362cd59ce53e936b1513d545eb40db3949ced632e19a459e/numpy-2.4.6-cp313-cp313t-musllinux_1_2_aarch64.whl", hash = "sha256:68bb27509ac1b9a3443094260f6326150663b06abe40b73a2f81160623da5b67", size = 17086024, upload-time = "2026-05-18T23:35:22.52Z" },
-    { url = "https://files.pythonhosted.org/packages/4b/6e/23595a2c642cdf3bc567877064bdd7f91c8b0038a4453cf2daf7248eafe9/numpy-2.4.6-cp313-cp313t-musllinux_1_2_x86_64.whl", hash = "sha256:a0df0043bdb289bde1f62da130d20df23d58b45429f752bc7a8fc5325a225ecd", size = 18403398, upload-time = "2026-05-18T23:35:26.398Z" },
-    { url = "https://files.pythonhosted.org/packages/8a/90/0ac3bc947217e66dec77e7cbc6a1979d1af70b6461b82f620d3bccd5e4c8/numpy-2.4.6-cp313-cp313t-win32.whl", hash = "sha256:29a287e0cf63ff528da061de6b9f64a4618da591ca1046aafc54062e40ca7eab", size = 6084971, upload-time = "2026-05-18T23:35:29.387Z" },
-    { url = "https://files.pythonhosted.org/packages/77/71/5673e351671a1d2bd6063b91b44f70c0affea7d1516fa7a6572941ba4aa1/numpy-2.4.6-cp313-cp313t-win_amd64.whl", hash = "sha256:25c692919ac5a01f170a3bfcd62d745b24fd095c353d50812637d6fcab442e75", size = 12458532, upload-time = "2026-05-18T23:35:32.175Z" },
-    { url = "https://files.pythonhosted.org/packages/3f/88/19d3503c5046e688f049274b27a3ef3d771152fa80d3ba3d01a3dff61abe/numpy-2.4.6-cp313-cp313t-win_arm64.whl", hash = "sha256:1e978ec1e8bd0e0e4de6bb75de9d30cbb74db6b6a2bb727618613703ca0167dd", size = 10291881, upload-time = "2026-05-18T23:35:35.465Z" },
-    { url = "https://files.pythonhosted.org/packages/f8/91/3ab2044d05fd16d343c5ac2e69b127f1b2854040dd20b193257c78028bd3/numpy-2.4.6-cp314-cp314-macosx_10_15_x86_64.whl", hash = "sha256:06ca2f61ec4385a07a6977c55ba998a4466c123642b4a32694d3128fce18c079", size = 16683458, upload-time = "2026-05-18T23:35:38.353Z" },
-    { url = "https://files.pythonhosted.org/packages/8e/62/764ce66fa4147ae6d73071a3abf804ffe606f174618697c571acdf26a7c9/numpy-2.4.6-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:38efbc8de75c7a0fc1ac190162d892787f3f47b57cc291231aafee36b80982b7", size = 14704559, upload-time = "2026-05-18T23:35:42.14Z" },
-    { url = "https://files.pythonhosted.org/packages/60/61/23f27c172f022e04025b7dc2367f4d63c1a398120607ec896228649a6f48/numpy-2.4.6-cp314-cp314-macosx_14_0_arm64.whl", hash = "sha256:d581b735e177fdcdce6fed8e7e8880a3fb6ee4e3653a3ac6af01c6f4c03effc5", size = 5209716, upload-time = "2026-05-18T23:35:45.377Z" },
-    { url = "https://files.pythonhosted.org/packages/03/71/21cf70dc6ea3e3acb95fc53a265b2fc248b981f0194ceb5b475271b8809d/numpy-2.4.6-cp314-cp314-macosx_14_0_x86_64.whl", hash = "sha256:0a041d3d761dc3c35cc56ce0351506a02bcbc25f7b169f652435141a17db9096", size = 6543947, upload-time = "2026-05-18T23:35:47.926Z" },
-    { url = "https://files.pythonhosted.org/packages/d5/91/64288395ee1799bd2e0b04a305dce9666da90c961e1f3fe982a05ee1c036/numpy-2.4.6-cp314-cp314-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:40fdc1ae7125e518ea98e53e69a4ebc27e1fd50510c47b7ea130cf21e5e1d42b", size = 15685197, upload-time = "2026-05-18T23:35:50.863Z" },
-    { url = "https://files.pythonhosted.org/packages/f3/eb/ebffaa97dc55502df69584a8f0dcf07f69a3e0b3e2323670a2722db9aa39/numpy-2.4.6-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:a2c306dea656c12c68f51f4cea133cbe78ca7435eb28c735eac1d3ebe73be6e8", size = 16638245, upload-time = "2026-05-18T23:35:54.752Z" },
-    { url = "https://files.pythonhosted.org/packages/b8/0b/54f9da33128d7e350fab89c7455902eeae70349ee52bddb448dc4a576f45/numpy-2.4.6-cp314-cp314-musllinux_1_2_aarch64.whl", hash = "sha256:33111801a01c12a8a1e3721f0a9232f8cfc8ae2c6b7098167e6f623c6073f402", size = 17036587, upload-time = "2026-05-18T23:35:58.355Z" },
-    { url = "https://files.pythonhosted.org/packages/b6/f0/fdebc1052db1cc37c64beb22072d67cd6d1c71adca1299f53dec2b5e20d3/numpy-2.4.6-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:ae506e6902902557576a26ff33eda8695e7ecb3cb36c3b573a0765dee114ebdb", size = 18363226, upload-time = "2026-05-18T23:36:02.845Z" },
-    { url = "https://files.pythonhosted.org/packages/aa/b4/298628d98c72b57e57f7165ae6a481a1deaf6f3c28262a6e4c739c275930/numpy-2.4.6-cp314-cp314-win32.whl", hash = "sha256:aaf159caa35993cb1f56fb9b8e4610d35758e7ca005412eb1daa856a78c9c4b1", size = 6010196, upload-time = "2026-05-18T23:36:05.92Z" },
-    { url = "https://files.pythonhosted.org/packages/df/ac/46de6dda46478f7942f839e094970be2d4a861e005c4b3bf07c92e291a09/numpy-2.4.6-cp314-cp314-win_amd64.whl", hash = "sha256:b507f5c4c1d508876d1819b6bf9a49d365b96320b5d4993426b33a23ca4b8261", size = 12450334, upload-time = "2026-05-18T23:36:09.107Z" },
-    { url = "https://files.pythonhosted.org/packages/78/92/b8b798ac784102c0da830d2257d59358e3d3d90d1e2b3f2575dad976c5cf/numpy-2.4.6-cp314-cp314-win_arm64.whl", hash = "sha256:6f41ae150c4e32db4f3310cdaf64b1593a03dbabe29eec77fc9b50fe64061df6", size = 10495678, upload-time = "2026-05-18T23:36:12.766Z" },
-    { url = "https://files.pythonhosted.org/packages/30/34/ec28d1aa8115971537c01469ab2011ee96827930f0a124de1000cc2a7ed7/numpy-2.4.6-cp314-cp314t-macosx_11_0_arm64.whl", hash = "sha256:ece3d2cfe132e7d51f44a832b303895e6f2d499c5e74dfbdb06ee246147a304a", size = 14823672, upload-time = "2026-05-18T23:36:16.473Z" },
-    { url = "https://files.pythonhosted.org/packages/16/bd/f6d1fede4e54e8042a7ff97bb495510f3c220f94bcd9e8b228e87c92cc0d/numpy-2.4.6-cp314-cp314t-macosx_14_0_arm64.whl", hash = "sha256:e3e5193ef5a3dc73bceee50f7fdc2c90dbb76c42df8d8fae3d1067a583df579e", size = 5328731, upload-time = "2026-05-18T23:36:19.767Z" },
-    { url = "https://files.pythonhosted.org/packages/f4/f0/e105b9e2fd728a9910103884decd6951d9dd73896b914a98d9a231de02ee/numpy-2.4.6-cp314-cp314t-macosx_14_0_x86_64.whl", hash = "sha256:17f9ade344e7d9b464a084d69bcf18fc691cb1db67c62ed80820bf4926d78f0e", size = 6649805, upload-time = "2026-05-18T23:36:22.266Z" },
-    { url = "https://files.pythonhosted.org/packages/82/dd/1206a7ca6ab15e3f02069707ca96222e202af681bb73756da7527f3cb837/numpy-2.4.6-cp314-cp314t-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:9cd5ffd25db4e7ba6a375693b3fc0fc1791ec636c17db3720da19bde7180ec43", size = 15730496, upload-time = "2026-05-18T23:36:25.713Z" },
-    { url = "https://files.pythonhosted.org/packages/51/e7/38d3ea825dcab85a591734decb2f6c67caa7c8367d374df1a1c3842f9b07/numpy-2.4.6-cp314-cp314t-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:7d92c3819208a60205a12a245c91ad70cb0a85336659b19b834205573ac8456e", size = 16679616, upload-time = "2026-05-18T23:36:29.652Z" },
-    { url = "https://files.pythonhosted.org/packages/93/b7/caabfdf53edf663e0b4eb74d7d405d83baef09eb5e83bcd32d601d72b93e/numpy-2.4.6-cp314-cp314t-musllinux_1_2_aarch64.whl", hash = "sha256:e85b752a1e912b70eaad4fafbd4d1238007ab221de2009b9a2f5ae7461239895", size = 17085145, upload-time = "2026-05-18T23:36:33.449Z" },
-    { url = "https://files.pythonhosted.org/packages/f9/45/68d7c33a6bcf3e5aa3bdbd57a367e6f615286dfd6482f97e8ffeb734306e/numpy-2.4.6-cp314-cp314t-musllinux_1_2_x86_64.whl", hash = "sha256:29cb7f67d10b479ff07c17d33e39f78c07f71c40ef30d63c153d340e96cd3fb4", size = 18403813, upload-time = "2026-05-18T23:36:37.369Z" },
-    { url = "https://files.pythonhosted.org/packages/9c/50/0753655aa844c99cd9e018aacf76f130f1bd81d881bb74bc0aef5d73a8ba/numpy-2.4.6-cp314-cp314t-win32.whl", hash = "sha256:260a5d70215b61ab4fadf5c7baacd64821842975eea312125ed3c39a6391b063", size = 6156982, upload-time = "2026-05-18T23:36:40.817Z" },
-    { url = "https://files.pythonhosted.org/packages/b2/d4/7c67becf668f973cb490cec3e98dfd799d866f9c989a54d355672cfa0db6/numpy-2.4.6-cp314-cp314t-win_amd64.whl", hash = "sha256:81a1cca95ed5bb92aa8b10dd2cdc9a0d3853a50fad926c28b5d7e8ea54389627", size = 12638908, upload-time = "2026-05-18T23:36:43.996Z" },
-    { url = "https://files.pythonhosted.org/packages/43/bb/e1c71a4295b1b1d1393d50dbb4f2a36283c6859d9d3892e84f00ec5a91d5/numpy-2.4.6-cp314-cp314t-win_arm64.whl", hash = "sha256:0c9136e14ed34a9e343a31c533d78a9813a69a3148332bce5e9821cb2f996e66", size = 10565867, upload-time = "2026-05-18T23:36:47.114Z" },
-]
-
-[[package]]
-name = "numpy"
 version = "2.5.5"
 source = { registry = "https://pypi.org/simple" }
-resolution-markers = [
-    "python_full_version >= '3.15' and sys_platform == 'win32'",
-    "python_full_version == '3.14.*' and sys_platform == 'win32'",
-    "python_full_version >= '3.15' and sys_platform == 'emscripten'",
-    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
-    "python_full_version >= '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version < '3.13' and sys_platform == 'win32'",
-    "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
-    "python_full_version < '3.13' and sys_platform == 'emscripten'",
-    "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-    "python_full_version < '3.13' and sys_platform != 'emscripten' and sys_platform != 'win32'",
-]
 sdist = { url = "https://files.pythonhosted.org/packages/4e/3a/8770c288c47f0b5c2a786d3c20e79f66fd245f2d42cd232d7cd5e00e83e5/numpy-2.5.5.tar.gz", hash = "sha256:5cddc243c75114ba845f01b1f87aca1572dbf7b6c2d88636ed3e1d2bccd7f1bf", size = 20873892, upload-time = "2026-11-15T21:32:28.607Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/20/74/5b99f425938870958d43dc9f7b17c684e793ce47ec46b7885cdc7acea285/numpy-2.5.5-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:7da9a248f149cfbb220c6da964a59c8d051d516704f7758acfb81eb382a05d97", size = 14750374, upload-time = "2026-11-15T21:30:10.113Z" },
@@ -1757,24 +1677,23 @@ wheels = [
 
 [[package]]
 name = "pandapower"
-version = "3.5.6"
+version = "3.1.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama" },
-    { name = "deepdiff" },
-    { name = "geojson" },
-    { name = "networkx" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" } },
-    { name = "packaging" },
-    { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" } },
-    { name = "pandera" },
-    { name = "scipy" },
-    { name = "tqdm" },
-    { name = "typing-extensions" },
+    { name = "deepdiff", marker = "(python_full_version < '3.15' and extra == 'group-19-power-grid-model-io-test-pandapower') or extra == 'group-19-power-grid-model-io-examples' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "geojson", marker = "(python_full_version < '3.15' and extra == 'group-19-power-grid-model-io-test-pandapower') or extra == 'group-19-power-grid-model-io-examples' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "lxml", marker = "(python_full_version < '3.15' and extra == 'group-19-power-grid-model-io-test-pandapower') or extra == 'group-19-power-grid-model-io-examples' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "networkx", marker = "(python_full_version < '3.15' and extra == 'group-19-power-grid-model-io-test-pandapower') or extra == 'group-19-power-grid-model-io-examples' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "numpy", marker = "(python_full_version < '3.15' and extra == 'group-19-power-grid-model-io-test-pandapower') or extra == 'group-19-power-grid-model-io-examples' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "packaging", marker = "(python_full_version < '3.15' and extra == 'group-19-power-grid-model-io-test-pandapower') or extra == 'group-19-power-grid-model-io-examples' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.15' and extra == 'group-19-power-grid-model-io-test-pandapower') or extra == 'group-19-power-grid-model-io-examples' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "scipy", marker = "(python_full_version < '3.15' and extra == 'group-19-power-grid-model-io-test-pandapower') or extra == 'group-19-power-grid-model-io-examples' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "tqdm", marker = "(python_full_version < '3.15' and extra == 'group-19-power-grid-model-io-test-pandapower') or extra == 'group-19-power-grid-model-io-examples' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "typing-extensions", marker = "(python_full_version < '3.15' and extra == 'group-19-power-grid-model-io-test-pandapower') or extra == 'group-19-power-grid-model-io-examples' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ee/07/41967aecca7b1dbe3a6463f94b376ec53211c1421d85d06ea9be5bec29b8/pandapower-3.5.6.tar.gz", hash = "sha256:41820e7f365ed76e71d82adb7063006a44c4b4d21c3012fc382e83e8f5e32cd8", size = 5345259, upload-time = "2026-10-07T11:00:05.501Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/8c/98/824be6b22bad919ad9af89096c6d004b853d8da0db805079f24729d19b6a/pandapower-3.1.2.tar.gz", hash = "sha256:bf6cea567afeba35d07a69c9be8b472ff2a1eb100379a043826a18e43a52c178", size = 5153549, upload-time = "2025-06-16T14:01:23.144Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/76/e3/376368d2b3f2cfbf9273d7a9d233bd6df831d6ceb1451d21b2df9f8ddbb5/pandapower-3.5.6-py3-none-any.whl", hash = "sha256:b6d15d0d506136fd0b8d58a18c2e05ad4947fe1c8d5db2b74c9615cbb473c877", size = 5664256, upload-time = "2026-10-07T11:00:03.329Z" },
+    { url = "https://files.pythonhosted.org/packages/ab/07/a441f9ea1b7f98963c168c04639f0786ef33962aef8dc054742ca15ce720/pandapower-3.1.2-py3-none-any.whl", hash = "sha256:45b02e93f441cb484e33aaff014f8cdd0d7b6e095678bc6cd6fbf882c6372c68", size = 5421180, upload-time = "2025-06-16T14:01:20.193Z" },
 ]
 
 [[package]]
@@ -1787,7 +1706,7 @@ resolution-markers = [
     "python_full_version < '3.13'",
 ]
 dependencies = [
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-19-power-grid-model-io-examples' or extra == 'group-19-power-grid-model-io-test-pandapower'" },
+    { name = "numpy", marker = "extra == 'group-19-power-grid-model-io-examples' or extra == 'group-19-power-grid-model-io-test-pandapower'" },
     { name = "python-dateutil", marker = "extra == 'group-19-power-grid-model-io-examples' or extra == 'group-19-power-grid-model-io-test-pandapower'" },
     { name = "pytz", marker = "extra == 'group-19-power-grid-model-io-examples' or extra == 'group-19-power-grid-model-io-test-pandapower'" },
     { name = "tzdata", marker = "extra == 'group-19-power-grid-model-io-examples' or extra == 'group-19-power-grid-model-io-test-pandapower'" },
@@ -1835,20 +1754,20 @@ version = "3.1.1"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and sys_platform == 'win32'",
-    "python_full_version == '3.14.*' and sys_platform == 'win32'",
     "python_full_version >= '3.15' and sys_platform == 'emscripten'",
-    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
     "python_full_version >= '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version == '3.14.*' and sys_platform == 'win32'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten'",
     "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'win32'",
-    "python_full_version < '3.13' and sys_platform == 'win32'",
     "python_full_version == '3.13.*' and sys_platform == 'emscripten'",
-    "python_full_version < '3.13' and sys_platform == 'emscripten'",
     "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32'",
+    "python_full_version < '3.13' and sys_platform == 'win32'",
+    "python_full_version < '3.13' and sys_platform == 'emscripten'",
     "python_full_version < '3.13' and sys_platform != 'emscripten' and sys_platform != 'win32'",
 ]
 dependencies = [
-    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-19-power-grid-model-io-dev' or extra == 'group-19-power-grid-model-io-test' or (extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "numpy", marker = "extra == 'group-19-power-grid-model-io-dev' or extra == 'group-19-power-grid-model-io-test' or (extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test-pandapower')" },
     { name = "python-dateutil", marker = "extra == 'group-19-power-grid-model-io-dev' or extra == 'group-19-power-grid-model-io-test' or (extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test-pandapower')" },
     { name = "tzdata", marker = "(sys_platform == 'emscripten' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test-pandapower') or (sys_platform == 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
 ]
@@ -1906,22 +1825,6 @@ wheels = [
 ]
 
 [[package]]
-name = "pandera"
-version = "0.36.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "packaging" },
-    { name = "pydantic" },
-    { name = "typeguard" },
-    { name = "typing-extensions" },
-    { name = "typing-inspect" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/67/ca/452239887ed5435116f91e089e182501c59604007a12954131d7d508df10/pandera-0.36.0.tar.gz", hash = "sha256:70194c6c9c8e3e950d62d9018d1fa6ba2b4371d1abc62c124574173f71432d80", size = 1236516, upload-time = "2026-11-10T03:40:46.986Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/41/d3/2719e0a0504c94ddd91e568632340a1941ac8f3b2be409aa30b28df9efe8/pandera-0.36.0-py3-none-any.whl", hash = "sha256:f9ed1191fde25467813cde0ab3f279707c6e05fbb6c61649cfc5b646d1b2a783", size = 604634, upload-time = "2026-11-10T03:40:45.331Z" },
-]
-
-[[package]]
 name = "parso"
 version = "0.8.7"
 source = { registry = "https://pypi.org/simple" }
@@ -1971,29 +1874,27 @@ wheels = [
 
 [[package]]
 name = "power-grid-model"
-version = "1.13.231"
+version = "1.13.232"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-19-power-grid-model-io-examples' or extra == 'group-19-power-grid-model-io-test-pandapower'" },
-    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-19-power-grid-model-io-dev' or extra == 'group-19-power-grid-model-io-test' or (extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "numpy" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/44/b7/22bbcaebf4a8ff83953b49ecb215e16221f7ad44ba8121468fcaa939f412/power_grid_model-1.13.231.tar.gz", hash = "sha256:9fa04366d4deb4b746394058d31b1506bd9bb934ab62d79f54837308f565b832", size = 1835959, upload-time = "2026-11-23T16:28:06.73Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/30/fc/57f6ca2b3b3af2fd21c8408b73a6f8f225c4739ff25415322ef4fb264749/power_grid_model-1.13.232.tar.gz", hash = "sha256:f3e1391b30f58ec811b537ee930b45d2813b9d3accabb4b40627b5b5a6cd0537", size = 1835957, upload-time = "2026-11-24T08:52:22.252Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/9a/dc/381dc9d6868a691b5b982dc561c1905a15d71ea8e0017e536bc97915d6ee/power_grid_model-1.13.231-py3-none-macosx_13_0_arm64.whl", hash = "sha256:66ec61477777c8440adc1d83d34d43f3c95e87ebffff90ab9b1c948911d26c0c", size = 3061748, upload-time = "2026-11-23T16:27:51.458Z" },
-    { url = "https://files.pythonhosted.org/packages/ea/7d/7b8d1b3f4a817b3304dffe3c77958e840aac6cf07bb6816b730371aab9c6/power_grid_model-1.13.231-py3-none-macosx_13_0_x86_64.whl", hash = "sha256:7c6695723b1bcb1cee35a9038ec4b0a222480658f37a3f3a3effd7cd4a982dbd", size = 3406811, upload-time = "2026-11-23T16:27:55.584Z" },
-    { url = "https://files.pythonhosted.org/packages/e2/54/a7f322d0a436aae7d2fe9805b8a611ff21279e7e6bb967705f85360551c8/power_grid_model-1.13.231-py3-none-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:1978ec29b49e18de8f0ff386adeb25ee9e0542c54f9013340d20c5b3ddfe16f4", size = 4224596, upload-time = "2026-11-23T16:27:57.427Z" },
-    { url = "https://files.pythonhosted.org/packages/64/30/8296a71f7984d893bf946ee6f798aa46ea21ab6cf3036a6976c4189dc305/power_grid_model-1.13.231-py3-none-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:1af96262a730aae2a64b664804bb9c8b45bfa77a197868e3c00812199e4f72aa", size = 4622690, upload-time = "2026-11-23T16:27:59.258Z" },
-    { url = "https://files.pythonhosted.org/packages/d2/30/1b2e5ee28d37ad82f9b9440478a5693204e20bf9c49b1cf00d312bbb21fe/power_grid_model-1.13.231-py3-none-musllinux_1_2_aarch64.whl", hash = "sha256:d188c0dcabe02397ae268b78b1a6f07a9a78106541565c6b8a929c3296834f69", size = 4729059, upload-time = "2026-11-23T16:28:01.173Z" },
-    { url = "https://files.pythonhosted.org/packages/2d/e7/14f0acf694ee77d150358fbc96fc1b851ab70c5a1ac478d216ade328700e/power_grid_model-1.13.231-py3-none-musllinux_1_2_x86_64.whl", hash = "sha256:1ebf9b924ecf7269b17d423f6b793a95274da46d33947c96bba3c51fa30418df", size = 5052094, upload-time = "2026-11-23T16:28:03.185Z" },
-    { url = "https://files.pythonhosted.org/packages/89/92/8f69d4911982143dd9e87335896a45314082301020cec0e29a295481d246/power_grid_model-1.13.231-py3-none-win_amd64.whl", hash = "sha256:dbf8da2151697f0d1255a6f5c8493c21d30e6ddf5df54411d0f73bab9a757470", size = 1320739, upload-time = "2026-11-23T16:28:05.193Z" },
+    { url = "https://files.pythonhosted.org/packages/2f/10/79c6229cdcd862e51b9bd14594685b872516627d4905a2832328cc76b7bd/power_grid_model-1.13.232-py3-none-macosx_13_0_arm64.whl", hash = "sha256:73aadabd313141ff39826b0bf9c3bfc261e4baa0d5e0192e218574a39b2b9105", size = 3061735, upload-time = "2026-11-24T08:52:09.843Z" },
+    { url = "https://files.pythonhosted.org/packages/f1/64/542c847ab04b240ad483563b917297e8ff6ffe581b21af471557cd15ac6f/power_grid_model-1.13.232-py3-none-macosx_13_0_x86_64.whl", hash = "sha256:b8363f1a9a70c3aad1255fc3326d9f107c115f227b798995356f47285636c316", size = 3406802, upload-time = "2026-11-24T08:52:13.134Z" },
+    { url = "https://files.pythonhosted.org/packages/d0/4f/b5cb4686bfda6366fbe762558172820c0d9f7e46cbef3bfb49f14bac0273/power_grid_model-1.13.232-py3-none-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:4c2e30a70e78a367449dc40e295c0e058bf43e973e08d6ae341612322ea79504", size = 4224594, upload-time = "2026-11-24T08:52:14.587Z" },
+    { url = "https://files.pythonhosted.org/packages/54/19/29bcd68db631ea0f17972b462182a8913891ac10ce2730358489ad88545a/power_grid_model-1.13.232-py3-none-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:476c2f8c7ddc3abe961db1f9a336afc8dd117fe68e1b7356711332b4d7756788", size = 4622688, upload-time = "2026-11-24T08:52:16.209Z" },
+    { url = "https://files.pythonhosted.org/packages/46/64/7dc2d8be4674d18b9f5143592e7518f972dfb95540177ca9d3b884e5b92f/power_grid_model-1.13.232-py3-none-musllinux_1_2_aarch64.whl", hash = "sha256:ee24a85b58fd0cf6e0da5c4db60063ae62f310c8f86b4565fb7f8385bc320d91", size = 4729051, upload-time = "2026-11-24T08:52:17.724Z" },
+    { url = "https://files.pythonhosted.org/packages/a9/4e/09ba1262d987a32ce57bddcdf9f475d357361a74f16c8827fccebaf1d468/power_grid_model-1.13.232-py3-none-musllinux_1_2_x86_64.whl", hash = "sha256:a85c3f2abfff45f2c38f92fb59acd20091d993e20ce3aad7d79943de334d1525", size = 5052091, upload-time = "2026-11-24T08:52:19.305Z" },
+    { url = "https://files.pythonhosted.org/packages/ae/6c/540d44842452a84960fbf92430cab4630c23d0e2d2dbc0cdc137b53bcd91/power_grid_model-1.13.232-py3-none-win_amd64.whl", hash = "sha256:b82540b541313bd6340e4295514db312d3584c2e9bedec283b1f334419e2e0c9", size = 1320738, upload-time = "2026-11-24T08:52:20.745Z" },
 ]
 
 [[package]]
 name = "power-grid-model-io"
 source = { editable = "." }
 dependencies = [
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-19-power-grid-model-io-examples' or extra == 'group-19-power-grid-model-io-test-pandapower'" },
-    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-19-power-grid-model-io-dev' or extra == 'group-19-power-grid-model-io-test' or (extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "numpy" },
     { name = "openpyxl" },
     { name = "packaging" },
     { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-19-power-grid-model-io-examples' or extra == 'group-19-power-grid-model-io-test-pandapower'" },
@@ -2007,7 +1908,7 @@ dependencies = [
 [package.dev-dependencies]
 dev = [
     { name = "mypy" },
-    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" } },
+    { name = "numpy" },
     { name = "pandas", version = "3.1.1", source = { registry = "https://pypi.org/simple" } },
     { name = "pre-commit" },
     { name = "pydantic" },
@@ -2035,8 +1936,7 @@ examples = [
 ]
 lint = [
     { name = "mypy" },
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-19-power-grid-model-io-examples' or extra == 'group-19-power-grid-model-io-test-pandapower'" },
-    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-19-power-grid-model-io-dev' or extra == 'group-19-power-grid-model-io-test' or (extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "numpy" },
     { name = "pre-commit" },
     { name = "reuse", extra = ["chardet", "charset-normalizer"] },
     { name = "ruff" },
@@ -2044,7 +1944,7 @@ lint = [
     { name = "types-requests" },
 ]
 test = [
-    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" } },
+    { name = "numpy" },
     { name = "pandas", version = "3.1.1", source = { registry = "https://pypi.org/simple" } },
     { name = "pydantic" },
     { name = "pydantic-core" },
@@ -2805,7 +2705,7 @@ name = "scipy"
 version = "1.18.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" } },
+    { name = "numpy", marker = "(python_full_version < '3.15' and extra == 'group-19-power-grid-model-io-test-pandapower') or extra == 'group-19-power-grid-model-io-examples' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/7e/74/66de6258867beb2ef08f35f9f2ac017a52cacd5081714d239ff1a442d458/scipy-1.18.1.tar.gz", hash = "sha256:52c4b7422442aba924d03ad4019852b08a92e64ea187b933135687bfe2747307", size = 30781235, upload-time = "2026-08-21T23:28:50.599Z" }
 wheels = [
@@ -2925,26 +2825,26 @@ version = "9.2.0"
 source = { registry = "https://pypi.org/simple" }
 resolution-markers = [
     "python_full_version >= '3.15' and extra != 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version >= '3.13' and python_full_version < '3.15' and extra != 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower'",
     "python_full_version >= '3.15' and extra != 'group-19-power-grid-model-io-dev' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version >= '3.13' and python_full_version < '3.15' and extra != 'group-19-power-grid-model-io-dev' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower'",
     "python_full_version >= '3.15' and sys_platform == 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version == '3.14.*' and sys_platform == 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
     "python_full_version >= '3.15' and sys_platform == 'emscripten' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version == '3.14.*' and sys_platform == 'emscripten' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
     "python_full_version >= '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version >= '3.15' and extra != 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version >= '3.15' and sys_platform == 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version >= '3.15' and sys_platform == 'emscripten' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version >= '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version == '3.14.*' and sys_platform == 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
     "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version == '3.14.*' and sys_platform == 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version == '3.14.*' and sys_platform == 'emscripten' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version >= '3.13' and python_full_version < '3.15' and extra != 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower'",
+    "python_full_version >= '3.13' and python_full_version < '3.15' and extra != 'group-19-power-grid-model-io-dev' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower'",
     "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
     "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
     "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version >= '3.15' and extra != 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
     "python_full_version >= '3.13' and python_full_version < '3.15' and extra != 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version >= '3.15' and sys_platform == 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version == '3.14.*' and sys_platform == 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version >= '3.15' and sys_platform == 'emscripten' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version == '3.14.*' and sys_platform == 'emscripten' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version >= '3.15' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
-    "python_full_version == '3.14.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
     "python_full_version == '3.13.*' and sys_platform == 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
     "python_full_version == '3.13.*' and sys_platform == 'emscripten' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
     "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
@@ -3240,18 +3140,6 @@ wheels = [
 ]
 
 [[package]]
-name = "typeguard"
-version = "4.6.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "typing-extensions" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/67/2e/ff27b371f3262048aa7b2a391f655a333e75a7774a920d5fc9e257a47991/typeguard-4.6.1.tar.gz", hash = "sha256:d94fd3552c5feb6bada6e8bb1167d9916c08d7442141aeb041b847ba9bd1afb1", size = 84528, upload-time = "2026-11-20T01:16:02.285Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/04/d5/ab99dd595bd3cc307346c9c644556b627ca0bd273d3ee23041e8ac4f20dd/typeguard-4.6.1-py3-none-any.whl", hash = "sha256:aca1f365124873d5325b18aad1a3689d62f7184abe32d899413562cf51729d02", size = 37095, upload-time = "2026-11-20T01:16:01.153Z" },
-]
-
-[[package]]
 name = "types-pyyaml"
 version = "6.0.12.20261122"
 source = { registry = "https://pypi.org/simple" }
@@ -3279,19 +3167,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/f6/cc/6253133b5bb138fc3306cebfbda2c520f545d36b5be2c7255cc528bb45d6/typing_extensions-4.16.0.tar.gz", hash = "sha256:dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5", size = 113555, upload-time = "2026-07-02T08:40:05.92Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl", hash = "sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8", size = 45571, upload-time = "2026-07-02T08:40:04.659Z" },
-]
-
-[[package]]
-name = "typing-inspect"
-version = "0.9.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "mypy-extensions" },
-    { name = "typing-extensions" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/dc/74/1789779d91f1961fa9438e9a8710cdae6bd138c80d7303996933d117264a/typing_inspect-0.9.0.tar.gz", hash = "sha256:b23fc42ff6f6ef6954e4852c1fb512cdd18dbea03134f91f856a95ccc9461f78", size = 13825, upload-time = "2023-05-24T20:25:47.612Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/65/f3/107a22063bf27bdccf2024833d3445f4eea42b2e598abfbd46f6a63b6cb0/typing_inspect-0.9.0-py3-none-any.whl", hash = "sha256:9ee6fc59062311ef8547596ab6b955e1b8aa46242d854bfc78f4f6b0eff35f9f", size = 8827, upload-time = "2023-05-24T20:25:45.287Z" },
 ]
 
 [[package]]
