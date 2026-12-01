@@ -31,5 +31,6 @@ updates:
       # Corresponding PGM-IO issue https://github.com/PowerGridModel/power-grid-model-io/issues/483
       - dependency-name: "pandas"
         update-types: ["version-update:semver-major"]
+      - dependency-name: "pandapower"
     cooldown:
       default-days: 7
