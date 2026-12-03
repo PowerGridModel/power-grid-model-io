@@ -890,6 +890,43 @@ def test_create_pgm_input_sym_loads(mock_init_array: MagicMock, two_pp_objs, con
     assert converter.pgm_input_data[CT.sym_load] == pgm
 
 
+@pytest.mark.parametrize(
+    "pp_version",
+    [
+        version.Version("3.1.2"),
+        version.Version("3.4.0"),
+    ],
+)
+def test_create_pgm_input_sym_loads__scaling_with_zip_percentages(pp_version, monkeypatch):
+    converter = PandaPowerConverter()
+    converter.pp_input_data = _pp_tables(
+        bus=pd.DataFrame(index=[0]),
+        load=pd.DataFrame(
+            {
+                _PpAttr.bus: [0],
+                _PpAttr.p_mw: [10.0],
+                _PpAttr.q_mvar: [4.0],
+                _PpAttr.scaling: [0.5],
+                _PpAttr.const_z_percent: [30.0],
+                _PpAttr.const_i_percent: [20.0],
+                _PpAttr.const_z_p_percent: [30.0],
+                _PpAttr.const_i_p_percent: [20.0],
+                _PpAttr.const_z_q_percent: [40.0],
+                _PpAttr.const_i_q_percent: [10.0],
+            }
+        ),
+    )
+    converter.idx[(_PpTable.bus, None)] = pd.Series([0], index=[0])
+    monkeypatch.setattr("power_grid_model_io.converters.pandapower_converter.PP_CONVERSION_VERSION", pp_version)
+
+    converter._create_pgm_input_sym_loads()
+
+    sym_loads = converter.pgm_input_data[CT.sym_load]
+    np.testing.assert_allclose(sym_loads[AT.p_specified], [2.5e6, 1.5e6, 1.0e6])
+    expected_q = [1.0e6, 0.6e6, 0.4e6] if pp_version < PP_COMPATIBILITY_VERSION_3_2_0 else [1.0e6, 0.8e6, 0.2e6]
+    np.testing.assert_allclose(sym_loads[AT.q_specified], expected_q)
+
+
 def test_create_pgm_input_sym_loads__bad_input():
     converter = PandaPowerConverter()
     converter.pp_input_data[_PpTable.load] = pd.DataFrame(data={_PpTable.bus: [101]}, index=[201])
