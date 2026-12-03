@@ -778,43 +778,31 @@ class PandaPowerConverter(BaseConverter[PandaPowerData]):
         )
 
         if PP_CONVERSION_VERSION < PP_COMPATIBILITY_VERSION_3_2_0:
-            const_i_p_multiplier = (
-                self._get_pp_attr(_PpTable.load, _PpAttr.const_i_percent, expected_type="f8", default=0)
-                * scaling
-                * (1e-2 * 1e6)
-            )
-            const_z_p_multiplier = (
-                self._get_pp_attr(_PpTable.load, _PpAttr.const_z_percent, expected_type="f8", default=0)
-                * scaling
-                * (1e-2 * 1e6)
-            )
-            const_p_multiplier = (1e6 - const_i_p_multiplier - const_z_p_multiplier) * scaling
+            const_i_p_multiplier = self._get_pp_attr(
+                _PpTable.load, _PpAttr.const_i_percent, expected_type="f8", default=0
+            ) * (1e-2 * 1e6)
+            const_z_p_multiplier = self._get_pp_attr(
+                _PpTable.load, _PpAttr.const_z_percent, expected_type="f8", default=0
+            ) * (1e-2 * 1e6)
+            const_p_multiplier = 1e6 - const_i_p_multiplier - const_z_p_multiplier
             const_q_multiplier = const_p_multiplier
             const_i_q_multiplier = const_i_p_multiplier
             const_z_q_multiplier = const_z_p_multiplier
         else:
-            const_i_p_multiplier = (
-                self._get_pp_attr(_PpTable.load, _PpAttr.const_i_p_percent, expected_type="f8", default=0)
-                * scaling
-                * (1e-2 * 1e6)
-            )
-            const_z_p_multiplier = (
-                self._get_pp_attr(_PpTable.load, _PpAttr.const_z_p_percent, expected_type="f8", default=0)
-                * scaling
-                * (1e-2 * 1e6)
-            )
-            const_p_multiplier = (1e6 - const_i_p_multiplier - const_z_p_multiplier) * scaling
-            const_i_q_multiplier = (
-                self._get_pp_attr(_PpTable.load, _PpAttr.const_i_q_percent, expected_type="f8", default=0)
-                * scaling
-                * (1e-2 * 1e6)
-            )
-            const_z_q_multiplier = (
-                self._get_pp_attr(_PpTable.load, _PpAttr.const_z_q_percent, expected_type="f8", default=0)
-                * scaling
-                * (1e-2 * 1e6)
-            )
-            const_q_multiplier = (1e6 - const_i_q_multiplier - const_z_q_multiplier) * scaling
+            const_i_p_multiplier = self._get_pp_attr(
+                _PpTable.load, _PpAttr.const_i_p_percent, expected_type="f8", default=0
+            ) * (1e-2 * 1e6)
+            const_z_p_multiplier = self._get_pp_attr(
+                _PpTable.load, _PpAttr.const_z_p_percent, expected_type="f8", default=0
+            ) * (1e-2 * 1e6)
+            const_p_multiplier = 1e6 - const_i_p_multiplier - const_z_p_multiplier
+            const_i_q_multiplier = self._get_pp_attr(
+                _PpTable.load, _PpAttr.const_i_q_percent, expected_type="f8", default=0
+            ) * (1e-2 * 1e6)
+            const_z_q_multiplier = self._get_pp_attr(
+                _PpTable.load, _PpAttr.const_z_q_percent, expected_type="f8", default=0
+            ) * (1e-2 * 1e6)
+            const_q_multiplier = 1e6 - const_i_q_multiplier - const_z_q_multiplier
 
         pgm_sym_loads[AttributeType.id][:n_loads] = self._generate_ids(
             _PpTable.load, pp_loads.index, name="const_power"
@@ -822,8 +810,8 @@ class PandaPowerConverter(BaseConverter[PandaPowerData]):
         pgm_sym_loads[AttributeType.node][:n_loads] = self._get_pgm_ids(_PpTable.bus, bus)
         pgm_sym_loads[AttributeType.status][:n_loads] = in_service
         pgm_sym_loads[AttributeType.type][:n_loads] = LoadGenType.const_power
-        pgm_sym_loads[AttributeType.p_specified][:n_loads] = const_p_multiplier * p_mw
-        pgm_sym_loads[AttributeType.q_specified][:n_loads] = const_q_multiplier * q_mvar
+        pgm_sym_loads[AttributeType.p_specified][:n_loads] = const_p_multiplier * scaling * p_mw
+        pgm_sym_loads[AttributeType.q_specified][:n_loads] = const_q_multiplier * scaling * q_mvar
 
         pgm_sym_loads[AttributeType.id][n_loads : 2 * n_loads] = self._generate_ids(
             _PpTable.load, pp_loads.index, name="const_impedance"
@@ -831,8 +819,8 @@ class PandaPowerConverter(BaseConverter[PandaPowerData]):
         pgm_sym_loads[AttributeType.node][n_loads : 2 * n_loads] = self._get_pgm_ids(_PpTable.bus, bus)
         pgm_sym_loads[AttributeType.status][n_loads : 2 * n_loads] = in_service
         pgm_sym_loads[AttributeType.type][n_loads : 2 * n_loads] = LoadGenType.const_impedance
-        pgm_sym_loads[AttributeType.p_specified][n_loads : 2 * n_loads] = const_z_p_multiplier * p_mw
-        pgm_sym_loads[AttributeType.q_specified][n_loads : 2 * n_loads] = const_z_q_multiplier * q_mvar
+        pgm_sym_loads[AttributeType.p_specified][n_loads : 2 * n_loads] = const_z_p_multiplier * scaling * p_mw
+        pgm_sym_loads[AttributeType.q_specified][n_loads : 2 * n_loads] = const_z_q_multiplier * scaling * q_mvar
 
         pgm_sym_loads[AttributeType.id][-n_loads:] = self._generate_ids(
             _PpTable.load, pp_loads.index, name="const_current"
@@ -840,8 +828,8 @@ class PandaPowerConverter(BaseConverter[PandaPowerData]):
         pgm_sym_loads[AttributeType.node][-n_loads:] = self._get_pgm_ids(_PpTable.bus, bus)
         pgm_sym_loads[AttributeType.status][-n_loads:] = in_service
         pgm_sym_loads[AttributeType.type][-n_loads:] = LoadGenType.const_current
-        pgm_sym_loads[AttributeType.p_specified][-n_loads:] = const_i_p_multiplier * p_mw
-        pgm_sym_loads[AttributeType.q_specified][-n_loads:] = const_i_q_multiplier * q_mvar
+        pgm_sym_loads[AttributeType.p_specified][-n_loads:] = const_i_p_multiplier * scaling * p_mw
+        pgm_sym_loads[AttributeType.q_specified][-n_loads:] = const_i_q_multiplier * scaling * q_mvar
 
         self._append_pgm_input(ComponentType.sym_load, pgm_sym_loads)
 
