@@ -20,10 +20,11 @@ def ieee_four_node(variant: str | IeeeFourNodeVariant = IeeeFourNodeVariant.step
     Load pre-built IEEE 4-node standard 2-winding test feeder.
 
     Args:
-        variant: (str | IeeeFourBusVariant): IEEE Four node network variant, defaults to step_down_dyn_balanced_loading.
+        variant: (str | IeeeFourNodeVariant): IEEE Four node network variant,
+        defaults to step_down_dyn_balanced_loading.
     """
 
     if variant in IeeeFourNodeVariant:
         return json_deserialize_from_file(NETWORK_DATA_DIR / "ieee_four_node" / str(variant) / "input.json")
 
-    raise ValueError(f"Invalid variant: {variant!r}. Not a recognized IeeeFourBusVariant.")
+    raise ValueError(f"Invalid variant: {variant!r}. Not a recognized IeeeFourNodeVariant.")

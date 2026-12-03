@@ -6,7 +6,7 @@ SPDX-License-Identifier: MPL-2.0
 
 # IEEE Four Node Networks
 
-The IEEE Four Node Test Feeder provides a simple system for testing three-phase two-winding transformer connections. The newtork consists of four nodes, 2 line segments and a three-phase transformer bank connected between the two segments.
+The IEEE Four Node Test Feeder provides a simple system for testing three-phase two-winding transformer connections. The network consists of four nodes, 2 line segments and a three-phase transformer bank connected between the two segments.
 The variants of this network comprise transformer step-up/ step-down configuration, balanced/ un-balanced loading and transformer winding connections/ vector groups.
 Following transformer connection variant are available in step-up and step-down configuration, balanced and unbalanced loading.
 
@@ -28,5 +28,5 @@ As `power-grid-model` does not directly support delta-connected load, an additio
 
 ## Data Source
 
-The network data, wire data and standard results are all obtained from the publically available datasets of IEEE at [IEEE PES Test Feeders](https://cmte.ieee.org/pes-testfeeders/).
+The network data, wire data and standard results are all obtained from the publicly available datasets of IEEE at [IEEE PES Test Feeders](https://cmte.ieee.org/pes-testfeeders/).
 The converted network models are loaded to `power-grid-model` and power flow results are validated against the results published by the IEEE.
