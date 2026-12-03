@@ -9,7 +9,7 @@ class IeeeFourNodeVariant(StrEnum):
     """
     variants for the IEEE 4-node standard test feeder.
 
-    Combines transformer type (step-up/down), vector groups, and loadinging (balanced/unbalanced).
+    Combines transformer type (step-up/down), vector groups, and loading (balanced/unbalanced).
     """
 
     step_down_dyn_balanced_loading = "step_down_dyn_balanced_loading"

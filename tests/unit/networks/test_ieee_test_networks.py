@@ -27,7 +27,7 @@ def test_ieee_four_node_default(mock_json_deserialize):
     assert result == mock_json_deserialize.return_value
     mock_json_deserialize.assert_called_once()
 
-    # Verify input path points to the default scenario input.json file
+    # Verify input path points to the default variant input.json file
     call_path = mock_json_deserialize.call_args[0][0]
     assert call_path.name == "input.json"
     assert str(IeeeFourNodeVariant.step_down_dyn_balanced_loading) in str(call_path)
@@ -35,7 +35,7 @@ def test_ieee_four_node_default(mock_json_deserialize):
 
 @pytest.mark.parametrize("variant", list(IeeeFourNodeVariant) + [s.value for s in IeeeFourNodeVariant])
 def test_ieee_four_node_valid_enum(mock_json_deserialize, variant):
-    """Test calling ieee_four_node with a valid IeeeFourBusScenario enum member."""
+    """Test calling ieee_four_node with a valid IeeeFourNodeVariant enum member."""
 
     # Act
     result = ieee_four_node(variant=variant)
@@ -58,7 +58,7 @@ def test_ieee_four_node_valid_enum(mock_json_deserialize, variant):
         None,
     ],
 )
-def test_ieee_four_node_invalid_scenario_raises_value_error(mock_json_deserialize, invalid_variant):
+def test_ieee_four_node_invalid_variant_raises_value_error(mock_json_deserialize, invalid_variant):
     """Test that invalid variant raise a ValueError and skip deserialization."""
     # Act
     with pytest.raises(ValueError, match=f"Invalid variant: {invalid_variant!r}"):
