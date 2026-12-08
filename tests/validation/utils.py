@@ -29,7 +29,7 @@ def component_objects(json_path: Path) -> Generator[tuple[ComponentType, list[in
 
     """
     data = json_deserialize_from_file(
-        json_path,
+        file_path=json_path,
         data_filter={key: [AT.id] for key in ComponentType},
     )
     assert isinstance(data, dict)
@@ -52,7 +52,7 @@ def component_attributes(json_path: Path, data_type: DatasetType) -> Generator[t
     Yields: A tuple (component, attribute) for each attribute available in the json file
 
     """
-    data = json_deserialize_from_file(json_path, data_filter=ComponentAttributeFilterOptions.relevant)
+    data = json_deserialize_from_file(file_path=json_path, data_filter=ComponentAttributeFilterOptions.relevant)
     assert isinstance(data, dict)
 
     # Loop over all components in the validation file (in alphabetical order)

@@ -64,7 +64,7 @@ def load_and_convert_pgm_data(trafo_loading="power") -> PandaPowerData:
     """
     Load and convert the power_grid_model results
     """
-    data = json_deserialize_from_file(PGM_OUTPUT_FILE)
+    data = json_deserialize_from_file(file_path=PGM_OUTPUT_FILE)
     converter = PandaPowerConverter(trafo_loading=trafo_loading)
     converter.load_input_data(load_validation_data(), make_extra_info=False)
     return converter.convert(data=data)
@@ -75,7 +75,7 @@ def load_and_convert_pgm_data_3ph(trafo_loading="power") -> PandaPowerData:
     """
     Load and convert the power_grid_model results
     """
-    data = json_deserialize_from_file(PGM_ASYM_OUTPUT_FILE)
+    data = json_deserialize_from_file(file_path=PGM_ASYM_OUTPUT_FILE)
     converter = PandaPowerConverter(trafo_loading=trafo_loading)
     converter.load_input_data(load_validation_data_3ph(), make_extra_info=False)
     return converter.convert(data=data)
@@ -324,7 +324,7 @@ def test_attributes_3ph(
 
 def test_pp_gen_output():
     pp_net = pp_net_pv_node_3()
-    pgm_output_data = json_deserialize_from_file(PV_NODE_PGM_SYM_OUTPUT_FILE)
+    pgm_output_data = json_deserialize_from_file(file_path=PV_NODE_PGM_SYM_OUTPUT_FILE)
 
     converter = PandaPowerConverter()
     converter.load_input_data(pp_net, make_extra_info=False)
@@ -342,7 +342,7 @@ def test_pp_gen_output():
 
 def test_pp_gen_output_3ph():
     pp_net = pp_net_pv_node_3()
-    pgm_output_data = json_deserialize_from_file(PV_NODE_PGM_ASYM_OUTPUT_FILE)
+    pgm_output_data = json_deserialize_from_file(file_path=PV_NODE_PGM_ASYM_OUTPUT_FILE)
 
     converter = PandaPowerConverter()
     converter.load_input_data(pp_net, make_extra_info=False)

@@ -28,7 +28,7 @@ def test_ieee_four_node_default(mock_json_deserialize):
     mock_json_deserialize.assert_called_once()
 
     # Verify input path points to the default variant input.json file
-    call_path = mock_json_deserialize.call_args[0][0]
+    call_path = mock_json_deserialize.call_args.kwargs["file_path"]
     assert call_path.name == "input.json"
     assert str(IeeeFourNodeVariant.step_down_dyn_balanced_loading) in str(call_path)
 
@@ -44,7 +44,7 @@ def test_ieee_four_node_valid_enum(mock_json_deserialize, variant):
     assert result == mock_json_deserialize.return_value
     mock_json_deserialize.assert_called_once()
 
-    call_path = mock_json_deserialize.call_args[0][0]
+    call_path = mock_json_deserialize.call_args.kwargs["file_path"]
     assert call_path.name == "input.json"
     assert str(variant) in str(call_path)
 

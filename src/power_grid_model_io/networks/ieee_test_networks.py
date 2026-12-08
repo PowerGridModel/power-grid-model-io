@@ -25,6 +25,6 @@ def ieee_four_node(variant: str | IeeeFourNodeVariant = IeeeFourNodeVariant.step
     """
 
     if variant in IeeeFourNodeVariant:
-        return json_deserialize_from_file(NETWORK_DATA_DIR / "ieee_four_node" / str(variant) / "input.json")
+        return json_deserialize_from_file(file_path=NETWORK_DATA_DIR / "ieee_four_node" / str(variant) / "input.json")
 
     raise ValueError(f"Invalid variant: {variant!r}. Not a recognized IeeeFourNodeVariant.")
