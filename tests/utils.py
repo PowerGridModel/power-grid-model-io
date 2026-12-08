@@ -272,10 +272,12 @@ class MockDf:
         return MockVal(pd.Series(name=item, dtype=np.float64))
 
 
-class MockExcelFile:
+class MockExcelFile(pd.ExcelFile):
     def __init__(self, data: dict[str, pd.DataFrame]):
         self.data = data
         self._is_open = True
+        self.engine = None
+        self._reader = self  # type: ignore[assignment]
 
     @property
     def sheet_names(self) -> list[str]:

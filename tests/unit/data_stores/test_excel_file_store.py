@@ -3,12 +3,15 @@
 # SPDX-License-Identifier: MPL-2.0
 
 import warnings
+from contextlib import nullcontext
+from importlib.metadata import version
 from pathlib import Path
 from unittest.mock import MagicMock, call, patch
 
 import numpy as np
 import pandas as pd
 import pytest
+from packaging.version import Version
 from structlog.testing import capture_logs
 
 from power_grid_model_io.data_stores.excel_file_store import ExcelFileStore
@@ -388,7 +391,12 @@ def test_process_uuid_columns_reuses_converter_across_sheets():
 def test_process_uuid_columns_preserves_original_in_place_contract(copy_on_write: bool):
     data = pd.DataFrame({"NodeGUID": ["a", "b"], "NodeNumber": [-1, -1], "Name": ["A", "B"]})
 
-    with pd.option_context("mode.copy_on_write", copy_on_write):
+    ctx = (
+        pd.option_context("mode.copy_on_write", copy_on_write)
+        if Version(version("pandas")) < Version("3.0.0")
+        else nullcontext()
+    )
+    with ctx:
         result = ExcelFileStore()._process_uuid_columns(data=data, sheet_name="Other")
         assert result is data
         assert data["NodeNumber"].tolist() == [0, 1]
