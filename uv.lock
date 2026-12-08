@@ -301,7 +301,7 @@ name = "cffi"
 version = "2.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "pycparser", marker = "implementation_name != 'PyPy' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "pycparser" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/9e/ef/008a1939e372c06329a3fce4279c02f328488f3526744906eeec3da7ad5f/cffi-2.1.1.tar.gz", hash = "sha256:dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be", size = 530807, upload-time = "2026-08-03T21:21:18.939Z" }
 wheels = [
@@ -833,7 +833,7 @@ name = "importlib-metadata"
 version = "10.2.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "lazy-importer", marker = "python_full_version < '3.15' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "lazy-importer", marker = "python_full_version < '3.15'" },
     { name = "zipp" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/a6/91/0ef39e4ef4407de276289a3759977ac3a8cc546f59c55d725750eae3f41b/importlib_metadata-10.2.0.tar.gz", hash = "sha256:9413a2029fd9ca5669d27f1386071bbfe3c7ebca0545692ec975088241fe1d79", size = 72457, upload-time = "2026-11-09T19:09:10.915Z" }
@@ -855,7 +855,7 @@ name = "ipykernel"
 version = "7.4.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "appnope", marker = "sys_platform == 'darwin' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "appnope", marker = "sys_platform == 'darwin'" },
     { name = "comm" },
     { name = "debugpy" },
     { name = "ipython" },
@@ -878,13 +878,13 @@ name = "ipython"
 version = "9.19.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
     { name = "ipython-pygments-lexers" },
     { name = "jedi" },
     { name = "matplotlib-inline" },
-    { name = "pexpect", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32') or (sys_platform == 'emscripten' and extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (sys_platform == 'emscripten' and extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (sys_platform == 'emscripten' and extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (sys_platform == 'emscripten' and extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower') or (sys_platform == 'win32' and extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (sys_platform == 'win32' and extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (sys_platform == 'win32' and extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (sys_platform == 'win32' and extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "pexpect", marker = "sys_platform != 'emscripten' and sys_platform != 'win32'" },
     { name = "prompt-toolkit" },
-    { name = "psutil", marker = "(sys_platform != 'android' and sys_platform != 'cygwin' and sys_platform != 'emscripten') or (sys_platform == 'android' and extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (sys_platform == 'android' and extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (sys_platform == 'android' and extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (sys_platform == 'android' and extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower') or (sys_platform == 'cygwin' and extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (sys_platform == 'cygwin' and extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (sys_platform == 'cygwin' and extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (sys_platform == 'cygwin' and extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower') or (sys_platform == 'emscripten' and extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (sys_platform == 'emscripten' and extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (sys_platform == 'emscripten' and extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (sys_platform == 'emscripten' and extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "psutil", marker = "sys_platform != 'android' and sys_platform != 'cygwin' and sys_platform != 'emscripten'" },
     { name = "pygments" },
     { name = "stack-data" },
     { name = "traitlets" },
@@ -1405,7 +1405,7 @@ version = "2.4.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ast-serialize" },
-    { name = "librt", marker = "platform_python_implementation != 'PyPy' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "librt", marker = "platform_python_implementation != 'PyPy'" },
     { name = "mypy-extensions" },
     { name = "pathspec" },
     { name = "typing-extensions" },
@@ -1475,8 +1475,8 @@ dependencies = [
     { name = "nbclient" },
     { name = "nbformat" },
     { name = "pyyaml" },
-    { name = "sphinx", version = "9.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "sphinx", version = "9.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
+    { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
     { name = "typing-extensions" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/bd/b4/ff1abeea67e8cfe0a8c033389f6d1d8b0bfecfd611befb5cbdeab884fce6/myst_nb-1.4.0.tar.gz", hash = "sha256:c145598de62446a6fd009773dd071a40d3b76106ace780de1abdfc6961f614c2", size = 82285, upload-time = "2026-03-02T21:14:56.95Z" }
@@ -1494,8 +1494,8 @@ dependencies = [
     { name = "markdown-it-py" },
     { name = "mdit-py-plugins" },
     { name = "pyyaml" },
-    { name = "sphinx", version = "9.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "sphinx", version = "9.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
+    { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/11/51/82c2dff56e171db778dc68bf8d7902fcc8ea1687b67f716baf1abb94cd6a/myst_parser-5.2.0.tar.gz", hash = "sha256:749cc02793f2be6b984b0b59b1fe33b6ed61d77644499b85db436d0d20117fa4", size = 92240, upload-time = "2026-11-10T19:52:29.176Z" }
 wheels = [
@@ -1717,8 +1717,8 @@ name = "numpydoc"
 version = "1.11.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "sphinx", version = "9.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "sphinx", version = "9.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
+    { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/c4/2f/5e9bf8ed0a93587b8089242b4926dfd04d4b3b0b65f04345d219a1225f03/numpydoc-1.11.0.tar.gz", hash = "sha256:26db0adaac8087e98da05c86b11198defd962aef7c21f4dffd2703c8c6eb4187", size = 101575, upload-time = "2026-09-15T16:31:08.905Z" }
 wheels = [
@@ -1850,7 +1850,7 @@ resolution-markers = [
 dependencies = [
     { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-19-power-grid-model-io-dev' or extra == 'group-19-power-grid-model-io-test' or (extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test-pandapower')" },
     { name = "python-dateutil", marker = "extra == 'group-19-power-grid-model-io-dev' or extra == 'group-19-power-grid-model-io-test' or (extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "tzdata", marker = "(sys_platform == 'emscripten' and extra == 'group-19-power-grid-model-io-dev') or (sys_platform == 'emscripten' and extra == 'group-19-power-grid-model-io-test') or (sys_platform == 'win32' and extra == 'group-19-power-grid-model-io-dev') or (sys_platform == 'win32' and extra == 'group-19-power-grid-model-io-test') or (sys_platform == 'emscripten' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test-pandapower') or (sys_platform == 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test')" },
+    { name = "tzdata", marker = "(sys_platform == 'emscripten' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test-pandapower') or (sys_platform == 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/17/ca/24c6bc92aca3d366146358e47f1d374c0e1a50763ef226fc71eff20a63fb/pandas-3.1.1.tar.gz", hash = "sha256:05fed3e3b7c99b226f160e29d7d6cb7ef39638c758cbfe42b3f24ba34f04b859", size = 5936163, upload-time = "2026-11-04T15:08:01.994Z" }
 wheels = [
@@ -1944,7 +1944,7 @@ name = "pexpect"
 version = "4.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "ptyprocess", marker = "(sys_platform != 'emscripten' and sys_platform != 'win32') or (sys_platform == 'emscripten' and extra == 'group-19-power-grid-model-io-examples') or (sys_platform == 'emscripten' and extra == 'group-19-power-grid-model-io-test-pandapower') or (sys_platform == 'win32' and extra == 'group-19-power-grid-model-io-examples') or (sys_platform == 'win32' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "ptyprocess" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/42/92/cc564bf6381ff43ce1f4d06852fc19a2f11d180f23dc32d9588bee2f149d/pexpect-4.9.0.tar.gz", hash = "sha256:ee7d41123f3c9911050ea2c2dac107568dc43b2d3b0c7557a33212c398ead30f", size = 166450, upload-time = "2023-11-25T09:07:26.339Z" }
 wheels = [
@@ -1971,21 +1971,21 @@ wheels = [
 
 [[package]]
 name = "power-grid-model"
-version = "1.13.231"
+version = "1.13.242"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-19-power-grid-model-io-examples' or extra == 'group-19-power-grid-model-io-test-pandapower'" },
     { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-19-power-grid-model-io-dev' or extra == 'group-19-power-grid-model-io-test' or (extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test-pandapower')" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/44/b7/22bbcaebf4a8ff83953b49ecb215e16221f7ad44ba8121468fcaa939f412/power_grid_model-1.13.231.tar.gz", hash = "sha256:9fa04366d4deb4b746394058d31b1506bd9bb934ab62d79f54837308f565b832", size = 1835959, upload-time = "2026-11-23T16:28:06.73Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/fb/ca/28c86333d0528143ac6cbeb4cfd3d41d8490a228b9b19584be5d92e6742d/power_grid_model-1.13.242.tar.gz", hash = "sha256:66b41709531d81c1fc26ec715250d5059e3f2a9ce5561239306bdf5794409a39", size = 1836757, upload-time = "2026-11-30T16:46:25.278Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/9a/dc/381dc9d6868a691b5b982dc561c1905a15d71ea8e0017e536bc97915d6ee/power_grid_model-1.13.231-py3-none-macosx_13_0_arm64.whl", hash = "sha256:66ec61477777c8440adc1d83d34d43f3c95e87ebffff90ab9b1c948911d26c0c", size = 3061748, upload-time = "2026-11-23T16:27:51.458Z" },
-    { url = "https://files.pythonhosted.org/packages/ea/7d/7b8d1b3f4a817b3304dffe3c77958e840aac6cf07bb6816b730371aab9c6/power_grid_model-1.13.231-py3-none-macosx_13_0_x86_64.whl", hash = "sha256:7c6695723b1bcb1cee35a9038ec4b0a222480658f37a3f3a3effd7cd4a982dbd", size = 3406811, upload-time = "2026-11-23T16:27:55.584Z" },
-    { url = "https://files.pythonhosted.org/packages/e2/54/a7f322d0a436aae7d2fe9805b8a611ff21279e7e6bb967705f85360551c8/power_grid_model-1.13.231-py3-none-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:1978ec29b49e18de8f0ff386adeb25ee9e0542c54f9013340d20c5b3ddfe16f4", size = 4224596, upload-time = "2026-11-23T16:27:57.427Z" },
-    { url = "https://files.pythonhosted.org/packages/64/30/8296a71f7984d893bf946ee6f798aa46ea21ab6cf3036a6976c4189dc305/power_grid_model-1.13.231-py3-none-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:1af96262a730aae2a64b664804bb9c8b45bfa77a197868e3c00812199e4f72aa", size = 4622690, upload-time = "2026-11-23T16:27:59.258Z" },
-    { url = "https://files.pythonhosted.org/packages/d2/30/1b2e5ee28d37ad82f9b9440478a5693204e20bf9c49b1cf00d312bbb21fe/power_grid_model-1.13.231-py3-none-musllinux_1_2_aarch64.whl", hash = "sha256:d188c0dcabe02397ae268b78b1a6f07a9a78106541565c6b8a929c3296834f69", size = 4729059, upload-time = "2026-11-23T16:28:01.173Z" },
-    { url = "https://files.pythonhosted.org/packages/2d/e7/14f0acf694ee77d150358fbc96fc1b851ab70c5a1ac478d216ade328700e/power_grid_model-1.13.231-py3-none-musllinux_1_2_x86_64.whl", hash = "sha256:1ebf9b924ecf7269b17d423f6b793a95274da46d33947c96bba3c51fa30418df", size = 5052094, upload-time = "2026-11-23T16:28:03.185Z" },
-    { url = "https://files.pythonhosted.org/packages/89/92/8f69d4911982143dd9e87335896a45314082301020cec0e29a295481d246/power_grid_model-1.13.231-py3-none-win_amd64.whl", hash = "sha256:dbf8da2151697f0d1255a6f5c8493c21d30e6ddf5df54411d0f73bab9a757470", size = 1320739, upload-time = "2026-11-23T16:28:05.193Z" },
+    { url = "https://files.pythonhosted.org/packages/b1/ff/c60dab97ec1091d06a3c6bb95ed3539a8e64b6266867bb7cac09acf4a08c/power_grid_model-1.13.242-py3-none-macosx_13_0_arm64.whl", hash = "sha256:24d2a67e1786196403d7ed31c65b0f15f6301299134d9fa4891f56a8806ed74c", size = 3087943, upload-time = "2026-11-30T16:46:10.658Z" },
+    { url = "https://files.pythonhosted.org/packages/22/34/6865b553b13574e3f720d62343989181c665c19d383d47dcfa39c1c33932/power_grid_model-1.13.242-py3-none-macosx_13_0_x86_64.whl", hash = "sha256:0bb10c222d4a18016bf4dda33817b63054a792f439a26a5e50f4ed8c132a8d9a", size = 3439213, upload-time = "2026-11-30T16:46:14.268Z" },
+    { url = "https://files.pythonhosted.org/packages/0b/f7/f1adb9df9c9415bcc99641c1ab42611257300abb9e071575947b8631ab0a/power_grid_model-1.13.242-py3-none-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:33664f868973aa232b69ed5cd167d021569cee2adf0acc1baaec1f3d4808c049", size = 4258198, upload-time = "2026-11-30T16:46:15.644Z" },
+    { url = "https://files.pythonhosted.org/packages/ac/f8/d51cc8859d9e4ce9db20adcbe4315a1537b530fee8f5d3a5fd7c8060c535/power_grid_model-1.13.242-py3-none-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:308dafa767024eb0fa5109414fa9a60f8442869ebba0236b37d59d715e97fd28", size = 4664474, upload-time = "2026-11-30T16:46:17.519Z" },
+    { url = "https://files.pythonhosted.org/packages/7c/69/3928fe4371269e7735107f38a9ba41d16e1b455017901d5a0e20b4a04584/power_grid_model-1.13.242-py3-none-musllinux_1_2_aarch64.whl", hash = "sha256:93bd941f7c65c0e6a554313732d20f5426751f9435403c47b99483a5a6502aee", size = 4764834, upload-time = "2026-11-30T16:46:20.443Z" },
+    { url = "https://files.pythonhosted.org/packages/5b/aa/0b74b24768bd0e8dd5c904f14ebe31c3ae4f27dff90c0c1545047dc340c5/power_grid_model-1.13.242-py3-none-musllinux_1_2_x86_64.whl", hash = "sha256:e84ae36b167ec5a2e7bb91fb0944a6fa770be8436db3bdd5bf157bbe68669953", size = 5105399, upload-time = "2026-11-30T16:46:22.293Z" },
+    { url = "https://files.pythonhosted.org/packages/ef/b4/fa9e7f28719e3c7009929f883ac73eeef48f7b500d79f5c059ba43d4836e/power_grid_model-1.13.242-py3-none-win_amd64.whl", hash = "sha256:7380e46e5da35f141b5d9ad88ef68cf8c3b744b217060bee33236790504c3a2d", size = 1334908, upload-time = "2026-11-30T16:46:23.837Z" },
 ]
 
 [[package]]
@@ -2023,8 +2023,8 @@ doc = [
     { name = "myst-nb" },
     { name = "numpydoc" },
     { name = "readthedocs-sphinx-search" },
-    { name = "sphinx", version = "9.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "sphinx", version = "9.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
+    { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
     { name = "sphinx-rtd-theme" },
 ]
 examples = [
@@ -2418,7 +2418,7 @@ name = "pytest-cov"
 version = "7.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "coverage", marker = "extra == 'group-19-power-grid-model-io-dev' or extra != 'group-19-power-grid-model-io-examples' or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "coverage", marker = "extra == 'group-19-power-grid-model-io-dev' or extra != 'group-19-power-grid-model-io-examples' or extra == 'group-19-power-grid-model-io-test' or extra == 'group-19-power-grid-model-io-test-pandapower'" },
     { name = "pluggy" },
     { name = "pytest" },
 ]
@@ -2547,7 +2547,7 @@ name = "pyzmq"
 version = "27.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cffi", marker = "implementation_name == 'pypy' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "cffi", marker = "implementation_name == 'pypy'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/e2/e1/ea46ab0d707219c098065a37d2add5b53d3b124241aa19429bcd0863e5b4/pyzmq-27.3.0.tar.gz", hash = "sha256:bbedb3d1d99babc625f1dd9d7438acefd442b36b75073fd6bc1ef7c0a4b96d56", size = 293249, upload-time = "2026-11-04T00:31:33.068Z" }
 wheels = [
@@ -2612,7 +2612,7 @@ source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "attrs" },
     { name = "rpds-py" },
-    { name = "typing-extensions", marker = "python_full_version < '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/22/f5/df4e9027acead3ecc63e50fe1e36aca1523e1719559c499951bb4b53188f/referencing-0.37.0.tar.gz", hash = "sha256:44aefc3142c5b842538163acb373e24cce6632bd54bdb01b21ad5863489f50d8", size = 78036, upload-time = "2025-10-13T15:30:48.871Z" }
 wheels = [
@@ -2898,23 +2898,23 @@ resolution-markers = [
     "python_full_version < '3.13' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
 ]
 dependencies = [
-    { name = "alabaster", marker = "python_full_version < '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "babel", marker = "python_full_version < '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "colorama", marker = "(python_full_version < '3.13' and sys_platform == 'win32') or (python_full_version >= '3.13' and extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (python_full_version >= '3.13' and extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (python_full_version >= '3.13' and extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (python_full_version >= '3.13' and extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower') or (sys_platform != 'win32' and extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (sys_platform != 'win32' and extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (sys_platform != 'win32' and extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (sys_platform != 'win32' and extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "docutils", marker = "python_full_version < '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "imagesize", marker = "python_full_version < '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "jinja2", marker = "python_full_version < '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "packaging", marker = "python_full_version < '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "pygments", marker = "python_full_version < '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "requests", marker = "python_full_version < '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "roman-numerals", marker = "python_full_version < '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "snowballstemmer", marker = "python_full_version < '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "sphinxcontrib-applehelp", marker = "python_full_version < '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "sphinxcontrib-devhelp", marker = "python_full_version < '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "sphinxcontrib-htmlhelp", marker = "python_full_version < '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "sphinxcontrib-jsmath", marker = "python_full_version < '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "sphinxcontrib-qthelp", marker = "python_full_version < '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "sphinxcontrib-serializinghtml", marker = "python_full_version < '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "alabaster" },
+    { name = "babel" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
+    { name = "docutils" },
+    { name = "imagesize" },
+    { name = "jinja2" },
+    { name = "packaging" },
+    { name = "pygments" },
+    { name = "requests" },
+    { name = "roman-numerals" },
+    { name = "snowballstemmer" },
+    { name = "sphinxcontrib-applehelp" },
+    { name = "sphinxcontrib-devhelp" },
+    { name = "sphinxcontrib-htmlhelp" },
+    { name = "sphinxcontrib-jsmath" },
+    { name = "sphinxcontrib-qthelp" },
+    { name = "sphinxcontrib-serializinghtml" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/fc/73/567727fc8c8d85bc3adc88a246e12937cfda8d565cf1d80e85bceaa61fe5/sphinx-9.1.1.tar.gz", hash = "sha256:48b627f02908f22c601b3ba9c7b17265b4f315dd05c8bc64cd4da41183f44fbc", size = 8725638, upload-time = "2026-10-20T00:41:13.96Z" }
 wheels = [
@@ -2952,23 +2952,23 @@ resolution-markers = [
     "python_full_version == '3.13.*' and sys_platform != 'emscripten' and sys_platform != 'win32' and extra != 'group-19-power-grid-model-io-examples' and extra != 'group-19-power-grid-model-io-test' and extra != 'group-19-power-grid-model-io-test-pandapower'",
 ]
 dependencies = [
-    { name = "alabaster", marker = "python_full_version >= '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "babel", marker = "python_full_version >= '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "colorama", marker = "(python_full_version >= '3.13' and sys_platform == 'win32') or (python_full_version < '3.13' and extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (python_full_version < '3.13' and extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (python_full_version < '3.13' and extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (python_full_version < '3.13' and extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower') or (sys_platform != 'win32' and extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (sys_platform != 'win32' and extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (sys_platform != 'win32' and extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (sys_platform != 'win32' and extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "docutils", marker = "python_full_version >= '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "imagesize", marker = "python_full_version >= '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "jinja2", marker = "python_full_version >= '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "packaging", marker = "python_full_version >= '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "pygments", marker = "python_full_version >= '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "requests", marker = "python_full_version >= '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "roman-numerals", marker = "python_full_version >= '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "snowballstemmer", marker = "python_full_version >= '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "sphinxcontrib-applehelp", marker = "python_full_version >= '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "sphinxcontrib-devhelp", marker = "python_full_version >= '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "sphinxcontrib-htmlhelp", marker = "python_full_version >= '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "sphinxcontrib-jsmath", marker = "python_full_version >= '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "sphinxcontrib-qthelp", marker = "python_full_version >= '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "sphinxcontrib-serializinghtml", marker = "python_full_version >= '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "alabaster" },
+    { name = "babel" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
+    { name = "docutils" },
+    { name = "imagesize" },
+    { name = "jinja2" },
+    { name = "packaging" },
+    { name = "pygments" },
+    { name = "requests" },
+    { name = "roman-numerals" },
+    { name = "snowballstemmer" },
+    { name = "sphinxcontrib-applehelp" },
+    { name = "sphinxcontrib-devhelp" },
+    { name = "sphinxcontrib-htmlhelp" },
+    { name = "sphinxcontrib-jsmath" },
+    { name = "sphinxcontrib-qthelp" },
+    { name = "sphinxcontrib-serializinghtml" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/64/d4/413466f0be8b1cb0e3e43893a148b96d7462d0923d82b4166b21afc5f30c/sphinx-9.2.0.tar.gz", hash = "sha256:90470459f3cab15d9dfed146c71cf77694b0445df17b2e0e69059cb9f7fc9ee4", size = 8782438, upload-time = "2026-10-21T00:05:15.019Z" }
 wheels = [
@@ -2981,8 +2981,8 @@ version = "3.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "docutils" },
-    { name = "sphinx", version = "9.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "sphinx", version = "9.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
+    { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
     { name = "sphinxcontrib-jquery" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/84/68/a1bfbf38c0f7bccc9b10bbf76b94606f64acb1552ae394f0b8285bfaea25/sphinx_rtd_theme-3.1.0.tar.gz", hash = "sha256:b44276f2c276e909239a4f6c955aa667aaafeb78597923b1c60babc76db78e4c", size = 7620915, upload-time = "2026-01-12T16:03:31.17Z" }
@@ -3022,8 +3022,8 @@ name = "sphinxcontrib-jquery"
 version = "4.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "sphinx", version = "9.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
-    { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "sphinx", version = "9.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
+    { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/de/f3/aa67467e051df70a6330fe7770894b3e4f09436dea6881ae0b4f3d87cad8/sphinxcontrib-jquery-4.1.tar.gz", hash = "sha256:1620739f04e36a2c779f1a131a2dfd49b2fd07351bf1968ced074365933abc7a", size = 122331, upload-time = "2023-03-14T15:01:01.944Z" }
 wheels = [
@@ -3225,7 +3225,7 @@ name = "tqdm"
 version = "4.70.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-examples') or (extra == 'group-19-power-grid-model-io-dev' and extra == 'group-19-power-grid-model-io-test-pandapower') or (extra == 'group-19-power-grid-model-io-examples' and extra == 'group-19-power-grid-model-io-test') or (extra == 'group-19-power-grid-model-io-test' and extra == 'group-19-power-grid-model-io-test-pandapower')" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/0d/ea/b2a5bd54b28a324dae8211928b2d730b6547500342c7e6c6dea08bd0a485/tqdm-4.70.1.tar.gz", hash = "sha256:cefd0eca11b2a37a3aee776544d4f4ae913f02688135b5556b8788dfa474afc4", size = 171846, upload-time = "2026-09-11T07:25:16.601Z" }
 wheels = [
@@ -3328,7 +3328,7 @@ wheels = [
 
 [[package]]
 name = "virtualenv"
-version = "21.15.13"
+version = "21.15.14"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "distlib" },
@@ -3337,9 +3337,9 @@ dependencies = [
     { name = "platformdirs" },
     { name = "python-discovery" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a1/89/e84f19b1a87f70637694494018fdedb395aed90da17872d31e1eb2314d41/virtualenv-21.15.13.tar.gz", hash = "sha256:f3ad23551343034e613f9c4d8279f282958a19729f5fc2bcb758afcf95fe3a01", size = 5735175, upload-time = "2026-11-23T19:54:07.74Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/20/e2/3f823c1394acf9e22d1f0e700d0edf3398209e99c04f69bcd50c279913ea/virtualenv-21.15.14.tar.gz", hash = "sha256:6c6e7aaf88064767c75c32a9df92eaa425cee5db4cc21caf031a78d89375d57f", size = 5737917, upload-time = "2026-11-27T23:02:28.548Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/0f/d8/bc11d9ca589a030f9af2dd99f8329e250a9072d0e1d7dcaa4c291ed468ea/virtualenv-21.15.13-py3-none-any.whl", hash = "sha256:2744de3b2ba59027ed7eb87c773d4907f56287f4db23b459e8172dcdb41c208d", size = 5750972, upload-time = "2026-11-23T19:54:05.968Z" },
+    { url = "https://files.pythonhosted.org/packages/7e/71/1c7c4f72f4df10ef3cfe443631cdc0bae881a8abcb6bc87f2f442113dbd8/virtualenv-21.15.14-py3-none-any.whl", hash = "sha256:816503d7826a2269abc03f7f0dd48ffd3b63db1958a7a3cbeea5a70dd7fe0ff1", size = 5751246, upload-time = "2026-11-27T23:02:25.785Z" },
 ]
 
 [[package]]
