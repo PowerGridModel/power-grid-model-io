@@ -272,7 +272,7 @@ def test_trafo_zero_seq_params_calculation(kwargs):
     net.trafo.shift_degree = 0
     converter = PandaPowerConverter()
     data, _ = converter.load_input_data(net)
-    assert_valid_input_data(data)
+    assert_valid_input_data(input_data=data)
     pgm_net = PowerGridModel(data)
     output = pgm_net.calculate_power_flow(symmetric=False)
     runpp_3ph(net)
@@ -291,7 +291,7 @@ def test_trafo_negative_tap_step():
     assert pgm_data["transformer"][0]["tap_size"] > 0
     assert pgm_data["transformer"][0]["tap_max"] < pgm_data["transformer"][0]["tap_min"]
 
-    assert_valid_input_data(pgm_data)
+    assert_valid_input_data(input_data=pgm_data)
 
 
 def test_create_input_gen__voltage_regultor():
