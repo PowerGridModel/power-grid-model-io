@@ -23,6 +23,8 @@ from power_grid_model.validation import assert_valid_input_data
 
 root = Path(__file__).parent.parent.parent.parent
 DATA_DIR = root / "src" / "power_grid_model_io" / "networks" / "_data" / "ieee" / "ieee_14_bus"
+COMPONENTS_DIR = DATA_DIR / "individual_components"
+GENERIC_DIR = DATA_DIR / "generic_branch"
 
 curr_directory = Path(__file__).parent
 
@@ -244,8 +246,8 @@ def load_14_bus_data(bus_data: np.ndarray, branch_data: np.ndarray) -> tuple[Dat
 
 
 def main() -> None:
-    (DATA_DIR / "Components").mkdir(parents=True, exist_ok=True)
-    (DATA_DIR / "Generic").mkdir(parents=True, exist_ok=True)
+    COMPONENTS_DIR.mkdir(parents=True, exist_ok=True)
+    GENERIC_DIR.mkdir(parents=True, exist_ok=True)
 
     bus_data = np.genfromtxt(BUS_DATA_FILE, delimiter=",", names=True, dtype=None, encoding="utf-8")
 
@@ -255,7 +257,7 @@ def main() -> None:
 
     assert_valid_input_data(input_data=input_data_components, calculation_type=CalculationType.power_flow)
 
-    json_serialize_to_file(DATA_DIR / "Components" / "input.json", input_data_components, DatasetType.input)
+    json_serialize_to_file(COMPONENTS_DIR / "input.json", input_data_components, DatasetType.input)
 
     model = PowerGridModel(input_data_components, system_frequency=F_HZ)
 
@@ -266,11 +268,11 @@ def main() -> None:
         calculation_method=CalculationMethod.newton_raphson,
     )
 
-    json_serialize_to_file(DATA_DIR / "Components" / "sym_output.json", sym_output_components, DatasetType.sym_output)
+    json_serialize_to_file(COMPONENTS_DIR / "sym_output.json", sym_output_components, DatasetType.sym_output)
 
     assert_valid_input_data(input_data=input_data_generic, calculation_type=CalculationType.power_flow)
 
-    json_serialize_to_file(DATA_DIR / "Generic" / "input.json", input_data_generic, DatasetType.input)
+    json_serialize_to_file(GENERIC_DIR / "input.json", input_data_generic, DatasetType.input)
 
     model = PowerGridModel(input_data_generic, system_frequency=F_HZ)
 
@@ -281,7 +283,7 @@ def main() -> None:
         calculation_method=CalculationMethod.newton_raphson,
     )
 
-    json_serialize_to_file(DATA_DIR / "Generic" / "sym_output.json", sym_output_generic, DatasetType.sym_output)
+    json_serialize_to_file(GENERIC_DIR / "sym_output.json", sym_output_generic, DatasetType.sym_output)
 
     u_pu_expected = bus_data["V_pu"]
     u_angle_expected = bus_data["Va_deg"]

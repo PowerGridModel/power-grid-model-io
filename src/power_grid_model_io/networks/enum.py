@@ -32,3 +32,14 @@ class IeeeFourNodeVariant(StrEnum):
     step_up_yd_unbalanced_loading = "step_up_yd_unbalanced_loading"
     step_up_dd_balanced_loading = "step_up_dd_balanced_loading"
     step_up_dd_unbalanced_loading = "step_up_dd_unbalanced_loading"
+
+
+class IeeeFourteenBusVariant(StrEnum):
+    """
+    variants for the IEEE 14-bus network.
+
+    Includes two variants, one using individual components and second using generic branch.
+    """
+
+    individual_components = "individual_components"
+    generic_branch = "generic_branch"

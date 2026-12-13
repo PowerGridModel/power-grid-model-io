@@ -10,7 +10,7 @@ from pathlib import Path
 from power_grid_model.data_types import Dataset
 from power_grid_model.utils import json_deserialize_from_file
 
-from power_grid_model_io.networks.enum import IeeeFourNodeVariant
+from power_grid_model_io.networks.enum import IeeeFourNodeVariant, IeeeFourteenBusVariant
 
 NETWORK_DATA_DIR = Path(__file__).parent / "_data" / "ieee"
 
@@ -26,5 +26,20 @@ def ieee_four_node(variant: str | IeeeFourNodeVariant = IeeeFourNodeVariant.step
 
     if variant in IeeeFourNodeVariant:
         return json_deserialize_from_file(file_path=NETWORK_DATA_DIR / "ieee_four_node" / str(variant) / "input.json")
+
+    raise ValueError(f"Invalid variant: {variant!r}. Not a recognized IeeeFourNodeVariant.")
+
+
+def ieee_fourteen_bus(variant: str | IeeeFourteenBusVariant = IeeeFourteenBusVariant.individual_components) -> Dataset:
+    """
+    Load pre-built IEEE 14-bus standard network.
+
+    Args:
+        variant: (str | IeeeFourteenBusVariant): IEEE 14-bus network variant,
+        defaults to network based on individual components.
+    """
+
+    if variant in IeeeFourteenBusVariant:
+        return json_deserialize_from_file(file_path=NETWORK_DATA_DIR / "ieee_14_bus" / str(variant) / "input.json")
 
     raise ValueError(f"Invalid variant: {variant!r}. Not a recognized IeeeFourNodeVariant.")
