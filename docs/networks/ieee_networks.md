@@ -4,7 +4,9 @@ SPDX-FileCopyrightText: Contributors to the Power Grid Model project <powergridm
 SPDX-License-Identifier: MPL-2.0
 -->
 
-# IEEE Four Node Networks
+# IEEE Networks
+
+## IEEE Four Node Networks
 
 The IEEE Four Node Test Feeder provides a simple system for testing three-phase two-winding transformer connections. The network consists of four nodes, 2 line segments and a three-phase transformer bank connected between the two segments.
 The variants of this network comprise transformer step-up/ step-down configuration, balanced/ un-balanced loading and transformer winding connections/ vector groups.
@@ -30,3 +32,15 @@ As `power-grid-model` does not directly support delta-connected load, an additio
 
 The network data, wire data and standard results are all obtained from the publicly available datasets of IEEE at [IEEE PES Test Feeders](https://cmte.ieee.org/pes-testfeeders/).
 The converted network models are loaded to `power-grid-model` and power flow results are validated against the results published by the IEEE.
+
+## IEEE 14 Bus Test System
+
+The source data is the IEEE 14-bus test case from the University of Washington Power Systems Test Case Archive, distributed in IEEE Common Data Format (CDF).
+
+The original data in IEEE CDF is available at [IEEE 14 Bus Test System](https://labs.ece.uw.edu/pstca/pf14/ieee14cdf.txt).
+The diagram of the IEEE 14-bus test system is available at [IEEE 14 bus diagram](https://labs.ece.uw.edu/pstca/pf14/pg_tca14fig.htm)
+
+The IEEE 14 Bus Test system is created in two variants
+
+- Components: Utilizes `power-grid-model` components `line`, `transformer` and `three_widning_transforemr`
+- Generic: Utilizes `power-grid-model` `generic_branch` instead of actual components
