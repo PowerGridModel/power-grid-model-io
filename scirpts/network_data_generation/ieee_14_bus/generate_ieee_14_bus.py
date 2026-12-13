@@ -9,7 +9,6 @@ from power_grid_model import (
     AttributeType,
     Branch3Side,
     BranchSide,
-    CalculationInitialization,
     CalculationMethod,
     CalculationType,
     ComponentType,
@@ -37,7 +36,7 @@ Z_BASE = U_NOM * U_NOM / S_BASE
 
 GEN_BUS = 3
 
-F_HZ = 60          # Hz
+F_HZ = 60  # Hz
 
 license_content = (
     "# SPDX-FileCopyrightText: Contributors to the Power Grid Model project \n#\n# SPDX-License-Identifier: MPL-2.0\n"
@@ -46,7 +45,7 @@ license_content = (
 
 def create_nodes() -> np.ndarray:
     node_ids = [i + 1 for i in range(14)]
-    #node_ids.remove(7)
+    # node_ids.remove(7)
     node = initialize_array(DatasetType.input, ComponentType.node, 14)
     node[AttributeType.id] = node_ids
     node[AttributeType.u_rated] = [U_NOM] * 14
@@ -136,6 +135,7 @@ def create_transformers_3w(branch_data: np.ndarray) -> np.ndarray:
 
     return transformer
 
+
 def create_generic_branch(branch_data: np.ndarray) -> np.ndarray:
     generic_branch = initialize_array(DatasetType.input, ComponentType.generic_branch, 3)
     generic_branch[AttributeType.id] = [801, 802, 803]
@@ -145,12 +145,12 @@ def create_generic_branch(branch_data: np.ndarray) -> np.ndarray:
     generic_branch[AttributeType.to_status] = [1, 1, 1]
     generic_branch[AttributeType.r1] = list(branch_data["R"] * Z_BASE)
     generic_branch[AttributeType.x1] = list(branch_data["X"] * Z_BASE)
-    generic_branch[AttributeType.g1] = [0., 0., 0.]
+    generic_branch[AttributeType.g1] = [0.0, 0.0, 0.0]
     generic_branch[AttributeType.b1] = list(branch_data["B"] / Z_BASE)
     generic_branch[AttributeType.k] = list(branch_data["TF_ratio"])
-    generic_branch[AttributeType.theta] = [0., 0., 0.]
+    generic_branch[AttributeType.theta] = [0.0, 0.0, 0.0]
 
-    generic_branch[AttributeType.k][generic_branch[AttributeType.k] == 0] = 1.
+    generic_branch[AttributeType.k][generic_branch[AttributeType.k] == 0] = 1.0
 
     return generic_branch
 
@@ -185,8 +185,8 @@ def create_voltage_regulator(bus_data: np.ndarray) -> np.ndarray:
     voltage_regulator[AttributeType.regulated_object] = [301, 302, 303, 304]
     voltage_regulator[AttributeType.status] = [1] * 4
     voltage_regulator[AttributeType.u_ref] = list(bus_data["V_ref"])
-    #voltage_regulator[AttributeType.q_min] = list(bus_data["V_Q_min"] * 1e6)
-    #voltage_regulator[AttributeType.q_max] = list(bus_data["V_Q_max"] * 1e6)
+    # voltage_regulator[AttributeType.q_min] = list(bus_data["V_Q_min"] * 1e6)
+    # voltage_regulator[AttributeType.q_max] = list(bus_data["V_Q_max"] * 1e6)
 
     return voltage_regulator
 
@@ -221,7 +221,7 @@ def load_14_bus_data() -> Dataset:
         ComponentType.node: create_nodes(),
         ComponentType.line: create_lines(branch_data[branch_data["R"] != 0]),
         ComponentType.transformer: create_transformers(branch_data[[8, 9]]),
-        #ComponentType.three_winding_transformer: create_transformers_3w(branch_data[[7, 13, 14]]),
+        # ComponentType.three_winding_transformer: create_transformers_3w(branch_data[[7, 13, 14]]),
         ComponentType.generic_branch: create_generic_branch(branch_data[[7, 13, 14]]),
         ComponentType.sym_load: create_loads(bus_data[bus_data["Load_mw"] != 0]),
         ComponentType.sym_gen: create_gens(bus_data[(bus_data["Gen_mvar"] != 0) & (bus_data["Bus_Type"] != GEN_BUS)]),
@@ -253,7 +253,7 @@ def main() -> None:
         error_tolerance=1e-8,
         max_iterations=200,
         calculation_method=CalculationMethod.newton_raphson,
-#        calculation_initialization=CalculationInitialization.flat,
+        #        calculation_initialization=CalculationInitialization.flat,
     )
 
     json_serialize_to_file(DATA_DIR / "sym_output.json", sym_output, DatasetType.sym_output)
@@ -261,6 +261,7 @@ def main() -> None:
     license_path = DATA_DIR / "sym_output.json.license"
     if not license_path.exists():
         license_path.write_text(license_content, encoding="utf-8")
+
 
 if __name__ == "__main__":
     main()
