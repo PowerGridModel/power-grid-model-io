@@ -11,7 +11,6 @@
       { "id": 4, "u_rated": 100000 },
       { "id": 5, "u_rated": 100000 },
       { "id": 6, "u_rated": 100000 },
-      { "id": 7, "u_rated": 100000 },
       { "id": 8, "u_rated": 100000 },
       { "id": 9, "u_rated": 100000 },
       { "id": 10, "u_rated": 100000 },
@@ -233,45 +232,39 @@
         "tap_size": 6799.9999999999945
       }
     ],
-    "generic_branch": [
+    "three_winding_transformer": [
       {
-        "id": 801,
-        "from_node": 4,
-        "to_node": 7,
-        "from_status": 1,
-        "to_status": 1,
-        "r1": 0,
-        "x1": 20.911999999999999,
-        "g1": 0,
-        "b1": 0,
-        "k": 0.97799999999999998,
-        "theta": 0
-      },
-      {
-        "id": 802,
-        "from_node": 7,
-        "to_node": 8,
-        "from_status": 1,
-        "to_status": 1,
-        "r1": 0,
-        "x1": 17.614999999999998,
-        "g1": 0,
-        "b1": 0,
-        "k": 1,
-        "theta": 0
-      },
-      {
-        "id": 803,
-        "from_node": 7,
-        "to_node": 9,
-        "from_status": 1,
-        "to_status": 1,
-        "r1": 0,
-        "x1": 11.000999999999999,
-        "g1": 0,
-        "b1": 0,
-        "k": 1,
-        "theta": 0
+        "id": 503,
+        "node_1": 4,
+        "node_2": 8,
+        "node_3": 9,
+        "status_1": 1,
+        "status_2": 1,
+        "status_3": 1,
+        "u1": 100000,
+        "u2": 100000,
+        "u3": 100000,
+        "sn_1": 100000000,
+        "sn_2": 100000000,
+        "sn_3": 100000000,
+        "uk_12": 0.38527,
+        "uk_13": 0.31913000000000002,
+        "uk_23": 0.28615999999999997,
+        "pk_12": 0,
+        "pk_13": 0,
+        "pk_23": 0,
+        "i0": 0,
+        "p0": 0,
+        "winding_1": 1,
+        "winding_2": 1,
+        "winding_3": 1,
+        "clock_12": 0,
+        "clock_13": 0,
+        "tap_side": 0,
+        "tap_pos": -1,
+        "tap_min": -1,
+        "tap_max": 0,
+        "tap_size": 2200.0000000000018
       }
     ],
     "sym_load": [
@@ -294,10 +287,31 @@
       { "id": 304, "node": 8, "status": 1, "type": 0, "p_specified": 0, "q_specified": 17400000 }
     ],
     "voltage_regulator": [
-      { "id": 401, "regulated_object": 301, "status": 1, "u_ref": 1.0449999999999999 },
-      { "id": 402, "regulated_object": 302, "status": 1, "u_ref": 1.01 },
-      { "id": 403, "regulated_object": 303, "status": 1, "u_ref": 1.0700000000000001 },
-      { "id": 404, "regulated_object": 304, "status": 1, "u_ref": 1.0900000000000001 }
+      {
+        "id": 401,
+        "regulated_object": 301,
+        "status": 1,
+        "u_ref": 1.0449999999999999,
+        "q_min": -40000000,
+        "q_max": 50000000
+      },
+      { "id": 402, "regulated_object": 302, "status": 1, "u_ref": 1.01, "q_min": 0, "q_max": 40000000 },
+      {
+        "id": 403,
+        "regulated_object": 303,
+        "status": 1,
+        "u_ref": 1.0700000000000001,
+        "q_min": -6000000,
+        "q_max": 24000000
+      },
+      {
+        "id": 404,
+        "regulated_object": 304,
+        "status": 1,
+        "u_ref": 1.0900000000000001,
+        "q_min": -6000000,
+        "q_max": 24000000
+      }
     ],
     "shunt": [{ "id": 601, "node": 9, "status": 1, "g1": 0, "b1": 0.0019 }],
     "source": [{ "id": 701, "node": 1, "status": 1, "u_ref": 1.0600000000000001, "sk": 1.0000000000000001e50 }]

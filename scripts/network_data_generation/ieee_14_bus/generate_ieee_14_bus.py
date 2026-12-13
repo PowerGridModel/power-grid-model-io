@@ -21,7 +21,7 @@ from power_grid_model.data_types import Dataset
 from power_grid_model.utils import json_serialize_to_file
 from power_grid_model.validation import assert_valid_input_data
 
-root = Path(__file__).parent.parent.parent
+root = Path(__file__).parent.parent.parent.parent
 DATA_DIR = root / "src" / "power_grid_model_io" / "networks" / "_data" / "ieee" / "ieee_14_bus"
 
 curr_directory = Path(__file__).parent
@@ -39,12 +39,15 @@ GEN_BUS = 3
 F_HZ = 60  # Hz
 
 
-def create_nodes() -> np.ndarray:
+def create_nodes(keep_node_7: bool = False) -> np.ndarray:
     node_ids = [i + 1 for i in range(14)]
-    # node_ids.remove(7)
-    node = initialize_array(DatasetType.input, ComponentType.node, 14)
+    if not keep_node_7:
+        node_ids.remove(7)
+
+    node_len = len(node_ids)
+    node = initialize_array(DatasetType.input, ComponentType.node, node_len)
     node[AttributeType.id] = node_ids
-    node[AttributeType.u_rated] = [U_NOM] * 14
+    node[AttributeType.u_rated] = [U_NOM] * node_len
 
     return node
 
@@ -58,7 +61,7 @@ def create_lines(branch_data: np.ndarray) -> np.ndarray:
     line[AttributeType.to_status] = [1] * 15
     line[AttributeType.r1] = list(branch_data["R"] * Z_BASE)
     line[AttributeType.x1] = list(branch_data["X"] * Z_BASE)
-    line[AttributeType.c1] = list(branch_data["B"] / Z_BASE / (2 * np.pi * F_HZ))
+    line[AttributeType.c1] = list((branch_data["B"] / Z_BASE) / (2 * np.pi * F_HZ))
     line[AttributeType.tan1] = [0.0] * 15
     line[AttributeType.i_n] = [np.nan] * 15
 
@@ -133,18 +136,19 @@ def create_transformers_3w(branch_data: np.ndarray) -> np.ndarray:
 
 
 def create_generic_branch(branch_data: np.ndarray) -> np.ndarray:
-    generic_branch = initialize_array(DatasetType.input, ComponentType.generic_branch, 3)
-    generic_branch[AttributeType.id] = [801, 802, 803]
+    brnch_len = len(branch_data)
+    generic_branch = initialize_array(DatasetType.input, ComponentType.generic_branch, brnch_len)
+    generic_branch[AttributeType.id] = [i + 801 for i in range(brnch_len)]
     generic_branch[AttributeType.from_node] = list(branch_data["Tap_bus"])
     generic_branch[AttributeType.to_node] = list(branch_data["Z_bus"])
-    generic_branch[AttributeType.from_status] = [1, 1, 1]
-    generic_branch[AttributeType.to_status] = [1, 1, 1]
+    generic_branch[AttributeType.from_status] = [1] * brnch_len
+    generic_branch[AttributeType.to_status] = [1] * brnch_len
     generic_branch[AttributeType.r1] = list(branch_data["R"] * Z_BASE)
     generic_branch[AttributeType.x1] = list(branch_data["X"] * Z_BASE)
-    generic_branch[AttributeType.g1] = [0.0, 0.0, 0.0]
+    generic_branch[AttributeType.g1] = [0.0] * brnch_len
     generic_branch[AttributeType.b1] = list(branch_data["B"] / Z_BASE)
     generic_branch[AttributeType.k] = list(branch_data["TF_ratio"])
-    generic_branch[AttributeType.theta] = [0.0, 0.0, 0.0]
+    generic_branch[AttributeType.theta] = [0.0] * brnch_len
 
     generic_branch[AttributeType.k][generic_branch[AttributeType.k] == 0] = 1.0
 
@@ -181,8 +185,8 @@ def create_voltage_regulator(bus_data: np.ndarray) -> np.ndarray:
     voltage_regulator[AttributeType.regulated_object] = [301, 302, 303, 304]
     voltage_regulator[AttributeType.status] = [1] * 4
     voltage_regulator[AttributeType.u_ref] = list(bus_data["V_ref"])
-    # voltage_regulator[AttributeType.q_min] = list(bus_data["V_Q_min"] * 1e6)
-    # voltage_regulator[AttributeType.q_max] = list(bus_data["V_Q_max"] * 1e6)
+    voltage_regulator[AttributeType.q_min] = list(bus_data["V_Q_min"] * 1e6)
+    voltage_regulator[AttributeType.q_max] = list(bus_data["V_Q_max"] * 1e6)
 
     return voltage_regulator
 
@@ -208,17 +212,13 @@ def create_source() -> np.ndarray:
     return source
 
 
-def load_14_bus_data() -> Dataset:
-    bus_data = np.genfromtxt(BUS_DATA_FILE, delimiter=",", names=True, dtype=None, encoding="utf-8")
+def load_14_bus_data(bus_data: np.ndarray, branch_data: np.ndarray) -> tuple[Dataset, Dataset]:
 
-    branch_data = np.genfromtxt(BRANCH_DATA_FILE, delimiter=",", names=True, dtype=None, encoding="utf-8")
-
-    return {
+    input_data_components = {
         ComponentType.node: create_nodes(),
         ComponentType.line: create_lines(branch_data[branch_data["R"] != 0]),
         ComponentType.transformer: create_transformers(branch_data[[8, 9]]),
-        # ComponentType.three_winding_transformer: create_transformers_3w(branch_data[[7, 13, 14]]),
-        ComponentType.generic_branch: create_generic_branch(branch_data[[7, 13, 14]]),
+        ComponentType.three_winding_transformer: create_transformers_3w(branch_data[[7, 13, 14]]),
         ComponentType.sym_load: create_loads(bus_data[bus_data["Load_mw"] != 0]),
         ComponentType.sym_gen: create_gens(bus_data[(bus_data["Gen_mvar"] != 0) & (bus_data["Bus_Type"] != GEN_BUS)]),
         ComponentType.voltage_regulator: create_voltage_regulator(
@@ -228,26 +228,83 @@ def load_14_bus_data() -> Dataset:
         ComponentType.source: create_source(),
     }
 
+    input_data_generic = {
+        ComponentType.node: create_nodes(keep_node_7=True),
+        ComponentType.generic_branch: create_generic_branch(branch_data),
+        ComponentType.sym_load: create_loads(bus_data[bus_data["Load_mw"] != 0]),
+        ComponentType.sym_gen: create_gens(bus_data[(bus_data["Gen_mvar"] != 0) & (bus_data["Bus_Type"] != GEN_BUS)]),
+        ComponentType.voltage_regulator: create_voltage_regulator(
+            bus_data[(bus_data["Gen_mvar"] != 0) & (bus_data["Bus_Type"] != GEN_BUS)]
+        ),
+        ComponentType.shunt: create_shunt(bus_data[bus_data["Shunt_B"] != 0]),
+        ComponentType.source: create_source(),
+    }
+
+    return input_data_components, input_data_generic
+
 
 def main() -> None:
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    (DATA_DIR / "Components").mkdir(parents=True, exist_ok=True)
+    (DATA_DIR / "Generic").mkdir(parents=True, exist_ok=True)
 
-    input_data = load_14_bus_data()
+    bus_data = np.genfromtxt(BUS_DATA_FILE, delimiter=",", names=True, dtype=None, encoding="utf-8")
 
-    assert_valid_input_data(input_data=input_data, calculation_type=CalculationType.power_flow)
+    branch_data = np.genfromtxt(BRANCH_DATA_FILE, delimiter=",", names=True, dtype=None, encoding="utf-8")
 
-    json_serialize_to_file(DATA_DIR / "input.json", input_data, DatasetType.input)
+    input_data_components, input_data_generic = load_14_bus_data(bus_data, branch_data)
 
-    model = PowerGridModel(input_data)
+    assert_valid_input_data(input_data=input_data_components, calculation_type=CalculationType.power_flow)
 
-    sym_output = model.calculate_power_flow(
+    json_serialize_to_file(DATA_DIR / "Components" / "input.json", input_data_components, DatasetType.input)
+
+    model = PowerGridModel(input_data_components, system_frequency=F_HZ)
+
+    sym_output_components = model.calculate_power_flow(
         symmetric=True,
         error_tolerance=1e-8,
         max_iterations=200,
         calculation_method=CalculationMethod.newton_raphson,
     )
 
-    json_serialize_to_file(DATA_DIR / "sym_output.json", sym_output, DatasetType.sym_output)
+    json_serialize_to_file(DATA_DIR / "Components" / "sym_output.json", sym_output_components, DatasetType.sym_output)
+
+    assert_valid_input_data(input_data=input_data_generic, calculation_type=CalculationType.power_flow)
+
+    json_serialize_to_file(DATA_DIR / "Generic" / "input.json", input_data_generic, DatasetType.input)
+
+    model = PowerGridModel(input_data_generic, system_frequency=F_HZ)
+
+    sym_output_generic = model.calculate_power_flow(
+        symmetric=True,
+        error_tolerance=1e-8,
+        max_iterations=200,
+        calculation_method=CalculationMethod.newton_raphson,
+    )
+
+    json_serialize_to_file(DATA_DIR / "Generic" / "sym_output.json", sym_output_generic, DatasetType.sym_output)
+
+    u_pu_expected = bus_data["V_pu"]
+    u_angle_expected = bus_data["Va_deg"]
+
+    # Components
+    u_pu_actual = sym_output_components[ComponentType.node][AttributeType.u_pu]
+    u_angle_actual = np.rad2deg(sym_output_components[ComponentType.node][AttributeType.u_angle])
+
+    u_mask = np.ones(14, dtype=bool)
+    u_mask[6] = False
+    diff_u_max = np.max(u_pu_expected[u_mask] - u_pu_actual)
+    diff_u_ang_max = np.max(u_angle_expected[u_mask] - u_angle_actual)
+
+    print(f"Maximum Diff (Components): u_pu: {diff_u_max:.4f}, u_angle: {diff_u_ang_max:.3f}")
+
+    # Generic
+    u_pu_actual = sym_output_generic[ComponentType.node][AttributeType.u_pu]
+    u_angle_actual = np.rad2deg(sym_output_generic[ComponentType.node][AttributeType.u_angle])
+
+    diff_u_max = np.max(u_pu_expected - u_pu_actual)
+    diff_u_ang_max = np.max(u_angle_expected - u_angle_actual)
+
+    print(f"Maximum Diff (Generic): u_pu: {diff_u_max:.4f}, u_angle: {diff_u_ang_max:.3f}")
 
 
 if __name__ == "__main__":
