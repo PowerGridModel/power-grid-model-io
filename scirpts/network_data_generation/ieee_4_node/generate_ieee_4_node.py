@@ -64,10 +64,6 @@ winding_to_lookup = {
 }
 
 
-license_content = (
-    "# SPDX-FileCopyrightText: Contributors to the Power Grid Model project \n#\n# SPDX-License-Identifier: MPL-2.0\n"
-)
-
 MILES_TO_FEET = 5.280e3
 
 p_bal = [1.8e6, 1.8e6, 1.8e6]
@@ -546,10 +542,6 @@ def main() -> None:
             json_serialize_to_file(variant_dir / "input.json", input_data, DatasetType.input)
             json_serialize_to_file(variant_dir / "sym_output.json", sym_output, DatasetType.sym_output)
             json_serialize_to_file(variant_dir / "asym_output.json", asym_output, DatasetType.asym_output)
-            for file_type in ["input", "sym_output", "asym_output"]:
-                license_path = variant_dir / f"{file_type}.json.license"
-                if not license_path.exists():
-                    license_path.write_text(license_content, encoding="utf-8")
         else:
             print(f"⚠️ Verification failed for {variant_name}. Files were NOT saved.")
 

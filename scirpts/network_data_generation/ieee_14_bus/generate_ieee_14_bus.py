@@ -38,10 +38,6 @@ GEN_BUS = 3
 
 F_HZ = 60  # Hz
 
-license_content = (
-    "# SPDX-FileCopyrightText: Contributors to the Power Grid Model project \n#\n# SPDX-License-Identifier: MPL-2.0\n"
-)
-
 
 def create_nodes() -> np.ndarray:
     node_ids = [i + 1 for i in range(14)]
@@ -242,10 +238,6 @@ def main() -> None:
 
     json_serialize_to_file(DATA_DIR / "input.json", input_data, DatasetType.input)
 
-    license_path = DATA_DIR / "input.json.license"
-    if not license_path.exists():
-        license_path.write_text(license_content, encoding="utf-8")
-
     model = PowerGridModel(input_data)
 
     sym_output = model.calculate_power_flow(
@@ -253,14 +245,9 @@ def main() -> None:
         error_tolerance=1e-8,
         max_iterations=200,
         calculation_method=CalculationMethod.newton_raphson,
-        #        calculation_initialization=CalculationInitialization.flat,
     )
 
     json_serialize_to_file(DATA_DIR / "sym_output.json", sym_output, DatasetType.sym_output)
-
-    license_path = DATA_DIR / "sym_output.json.license"
-    if not license_path.exists():
-        license_path.write_text(license_content, encoding="utf-8")
 
 
 if __name__ == "__main__":
