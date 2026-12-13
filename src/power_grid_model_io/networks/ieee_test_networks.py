@@ -42,4 +42,4 @@ def ieee_fourteen_bus(variant: str | IeeeFourteenBusVariant = IeeeFourteenBusVar
     if variant in IeeeFourteenBusVariant:
         return json_deserialize_from_file(file_path=NETWORK_DATA_DIR / "ieee_14_bus" / str(variant) / "input.json")
 
-    raise ValueError(f"Invalid variant: {variant!r}. Not a recognized IeeeFourNodeVariant.")
+    raise ValueError(f"Invalid variant: {variant!r}. Not a recognized IeeeFourteenBusVariant.")
