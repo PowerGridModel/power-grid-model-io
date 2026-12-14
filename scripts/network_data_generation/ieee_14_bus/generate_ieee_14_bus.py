@@ -257,9 +257,11 @@ def main() -> None:
 
     assert_valid_input_data(input_data=input_data_components, calculation_type=CalculationType.power_flow)
 
-    json_serialize_to_file(COMPONENTS_DIR / "input.json", input_data_components, DatasetType.input)
+    json_serialize_to_file(
+        file_path=COMPONENTS_DIR / "input.json", data=input_data_components, dataset_type=DatasetType.input
+    )
 
-    model = PowerGridModel(input_data_components, system_frequency=F_HZ)
+    model = PowerGridModel(input_data=input_data_components, system_frequency=F_HZ)
 
     sym_output_components = model.calculate_power_flow(
         symmetric=True,
@@ -268,13 +270,17 @@ def main() -> None:
         calculation_method=CalculationMethod.newton_raphson,
     )
 
-    json_serialize_to_file(COMPONENTS_DIR / "sym_output.json", sym_output_components, DatasetType.sym_output)
+    json_serialize_to_file(
+        file_path=COMPONENTS_DIR / "sym_output.json", data=sym_output_components, dataset_type=DatasetType.sym_output
+    )
 
     assert_valid_input_data(input_data=input_data_generic, calculation_type=CalculationType.power_flow)
 
-    json_serialize_to_file(GENERIC_DIR / "input.json", input_data_generic, DatasetType.input)
+    json_serialize_to_file(
+        file_path=GENERIC_DIR / "input.json", data=input_data_generic, dataset_type=DatasetType.input
+    )
 
-    model = PowerGridModel(input_data_generic, system_frequency=F_HZ)
+    model = PowerGridModel(input_data=input_data_generic, system_frequency=F_HZ)
 
     sym_output_generic = model.calculate_power_flow(
         symmetric=True,
@@ -283,7 +289,9 @@ def main() -> None:
         calculation_method=CalculationMethod.newton_raphson,
     )
 
-    json_serialize_to_file(GENERIC_DIR / "sym_output.json", sym_output_generic, DatasetType.sym_output)
+    json_serialize_to_file(
+        file_path=GENERIC_DIR / "sym_output.json", data=sym_output_generic, dataset_type=DatasetType.sym_output
+    )
 
     u_pu_expected = bus_data["V_pu"]
     u_angle_expected = bus_data["Va_deg"]
@@ -294,8 +302,8 @@ def main() -> None:
 
     u_mask = np.ones(14, dtype=bool)
     u_mask[6] = False
-    diff_u_max = np.max(u_pu_expected[u_mask] - u_pu_actual)
-    diff_u_ang_max = np.max(u_angle_expected[u_mask] - u_angle_actual)
+    diff_u_max = np.max(np.abs(u_pu_expected[u_mask] - u_pu_actual))
+    diff_u_ang_max = np.max(np.abs(u_angle_expected[u_mask] - u_angle_actual))
 
     print(f"Maximum Diff (Components): u_pu: {diff_u_max:.4f}, u_angle: {diff_u_ang_max:.3f}")
 
@@ -303,8 +311,8 @@ def main() -> None:
     u_pu_actual = sym_output_generic[ComponentType.node][AttributeType.u_pu]
     u_angle_actual = np.rad2deg(sym_output_generic[ComponentType.node][AttributeType.u_angle])
 
-    diff_u_max = np.max(u_pu_expected - u_pu_actual)
-    diff_u_ang_max = np.max(u_angle_expected - u_angle_actual)
+    diff_u_max = np.max(np.abs(u_pu_expected - u_pu_actual))
+    diff_u_ang_max = np.max(np.abs(u_angle_expected - u_angle_actual))
 
     print(f"Maximum Diff (Generic): u_pu: {diff_u_max:.4f}, u_angle: {diff_u_ang_max:.3f}")
 

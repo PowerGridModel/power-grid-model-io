@@ -42,5 +42,13 @@ The diagram of the IEEE 14-bus test system is available at [IEEE 14 bus diagram]
 
 The IEEE 14 Bus Test system is created in two variants
 
-- Components: Utilizes `power-grid-model` components `line`, `transformer` and `three_widning_transforemr`
-- Generic: Utilizes `power-grid-model` `generic_branch` instead of actual components
+- `individual_components`: Utilizes `power-grid-model` components `line`, `transformer` and `three_widning_transforemr`.
+- `generic_branch`: Utilizes `power-grid-model` `generic_branch` instead of actual components.
+
+```{note}
+The `individual_components` varient is based on a system frequency of 60 Hz.
+```
+
+```{note}
+In the `individual_components` variant, virtual bus 7 and its three incident branches are represented by a `three_winding_transformer` between buses 4, 8, and 9, so the returned dataset contains 13 nodes and no bus-7 voltage. The `generic_branch` variant retains all 14 buses.
+```

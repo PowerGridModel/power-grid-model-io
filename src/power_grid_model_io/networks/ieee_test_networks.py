@@ -33,6 +33,8 @@ def ieee_four_node(variant: str | IeeeFourNodeVariant = IeeeFourNodeVariant.step
 def ieee_fourteen_bus(variant: str | IeeeFourteenBusVariant = IeeeFourteenBusVariant.individual_components) -> Dataset:
     """
     Load pre-built IEEE 14-bus standard network.
+    Construct ``PowerGridModel(input_data, system_frequency=60)`` to reproduce
+    the reference results; the network's line capacitances assume 60 Hz.
 
     Args:
         variant: (str | IeeeFourteenBusVariant): IEEE 14-bus network variant,
