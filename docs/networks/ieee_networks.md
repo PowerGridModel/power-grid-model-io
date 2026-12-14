@@ -46,7 +46,7 @@ The IEEE 14 Bus Test system is created in two variants
 - `generic_branch`: Utilizes `power-grid-model` `generic_branch` instead of actual components.
 
 ```{note}
-The `individual_components` varient is based on a system frequency of 60 Hz.
+The `individual_components` variant is based on a system frequency of 60 Hz.
 ```
 
 ```{note}
