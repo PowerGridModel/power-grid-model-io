@@ -9,9 +9,10 @@ import pandas as pd
 from power_grid_model_io.data_stores.vision_excel_file_store import VisionExcelFileStore
 
 
+@patch("power_grid_model_io.data_stores.excel_file_store.pd.read_excel")
 @patch("power_grid_model_io.data_stores.excel_file_store.pd.ExcelFile")
 @patch("power_grid_model_io.data_stores.excel_file_store.Path.open", mock_open())
-def test_header_rows(mock_excel_file: MagicMock):
+def test_header_rows(mock_excel_file: MagicMock, mock_read_excel: MagicMock):
     # Arrange
     store = VisionExcelFileStore(file_path=Path("dummy.xlsx"))
     mock_excel_file.return_value.sheet_names = ["foo"]
@@ -21,12 +22,13 @@ def test_header_rows(mock_excel_file: MagicMock):
     data["foo"]
 
     # Assert
-    assert mock_excel_file.return_value.parse.call_count == 2
+    assert mock_read_excel.call_count == 2
 
 
+@patch("power_grid_model_io.data_stores.excel_file_store.pd.read_excel")
 @patch("power_grid_model_io.data_stores.excel_file_store.pd.ExcelFile")
 @patch("power_grid_model_io.data_stores.excel_file_store.Path.open", mock_open())
-def test_name_column_dtype_conversion(mock_excel_file: MagicMock):
+def test_name_column_dtype_conversion(mock_excel_file: MagicMock, mock_read_excel: MagicMock):
     store = VisionExcelFileStore(file_path=Path("dummy.xlsx"))
     mock_excel_file.return_value.sheet_names = ["test_sheet"]
 
@@ -51,17 +53,17 @@ def test_name_column_dtype_conversion(mock_excel_file: MagicMock):
 
         return df
 
-    mock_excel_file.return_value.parse.side_effect = mock_parse
+    mock_read_excel.side_effect = mock_parse
 
     data = store.load()
     result_df = data["test_sheet"]
 
-    assert mock_excel_file.return_value.parse.call_count == 2
+    assert mock_read_excel.call_count == 2
 
-    first_call = mock_excel_file.return_value.parse.call_args_list[0]
+    first_call = mock_read_excel.call_args_list[0]
     assert first_call[1]["nrows"] == 0
 
-    second_call = mock_excel_file.return_value.parse.call_args_list[1]
+    second_call = mock_read_excel.call_args_list[1]
     assert "dtype" in second_call[1]
     assert "Mock.Name" in second_call[1]["dtype"]
     assert second_call[1]["dtype"]["Mock.Name"] is str

@@ -1249,7 +1249,7 @@ def test_get_ids__round_trip(converter: TabularConverter):
     # Assert
     # We don't know the pgm_ids in the original query, so let's remove them from the reference as well.
     # I.e. the order of the rows in query and reference should match
-    reference.reset_index(drop=True, inplace=True)
+    reference = reference.reset_index(drop=True)
     pd.testing.assert_frame_equal(reference, query)
 
 

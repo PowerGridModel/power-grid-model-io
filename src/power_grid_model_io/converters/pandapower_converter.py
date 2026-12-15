@@ -1981,7 +1981,7 @@ class PandaPowerConverter(BaseConverter[PandaPowerData]):
             right_on=[_PpAttr.bus, _PpAttr.element, _PpAttr.et],
         )
         pp_switches_output = pp_switches_output[[_PpAttr.i_ka]]
-        pp_switches_output.set_index(pp_switches_output_index, inplace=True)
+        pp_switches_output = pp_switches_output.set_index(pp_switches_output_index)
 
         # For et=b, ie bus to bus switches, links are created. get result from them
         if not links_absent:
