@@ -1,0 +1,50 @@
+# SPDX-FileCopyrightText: Contributors to the Power Grid Model project <powergridmodel@lfenergy.org>
+#
+# SPDX-License-Identifier: MPL-2.0
+
+name: Auto-merge
+
+on:
+  pull_request_target:
+    branches:
+      - main
+    types:
+      - labeled
+      - unlabeled
+      - ready_for_review
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-merge:
+    if: github.event.action == 'ready_for_review' || github.event.label.name == 'auto-merge'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: auto-merge-${{ github.event.pull_request.number }}
+    steps:
+      - name: Reconcile auto-merge state
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+        run: |
+          pull_request=$(gh pr view "$PR_URL" --json state,isDraft,labels,autoMergeRequest)
+          state=$(jq -r '.state' <<< "$pull_request")
+
+          if [[ "$state" != "OPEN" ]]; then
+            echo "Pull request is not open; leaving auto-merge unchanged."
+            exit 0
+          fi
+
+          should_auto_merge=$(jq -r '
+            (.isDraft | not) and
+            ([.labels[].name] | index("auto-merge") != null)
+          ' <<< "$pull_request")
+          auto_merge_enabled=$(jq -r '.autoMergeRequest != null' <<< "$pull_request")
+
+          if [[ "$should_auto_merge" == "true" && "$auto_merge_enabled" == "false" ]]; then
+            gh pr merge --auto --merge "$PR_URL"
+          elif [[ "$should_auto_merge" == "false" && "$auto_merge_enabled" == "true" ]]; then
+            gh pr merge --disable-auto "$PR_URL"
+          fi
