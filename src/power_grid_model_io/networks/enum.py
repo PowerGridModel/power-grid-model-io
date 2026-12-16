@@ -5,9 +5,9 @@
 from enum import StrEnum
 
 
-class IeeeFourNodeVariant(StrEnum):
+class Ieee4NodeVariant(StrEnum):
     """
-    variants for the IEEE 4-node standard test feeder.
+    variants for the IEEE 4-Node standard test feeder.
 
     Combines transformer type (step-up/down), vector groups, and loading (balanced/unbalanced).
     """
@@ -34,9 +34,9 @@ class IeeeFourNodeVariant(StrEnum):
     step_up_dd_unbalanced_loading = "step_up_dd_unbalanced_loading"
 
 
-class IeeeFourteenBusVariant(StrEnum):
+class Ieee14BusVariant(StrEnum):
     """
-    variants for the IEEE 14-bus network.
+    variants for the IEEE 14-Bus network.
 
     Includes two variants, one using individual components and second using generic branch.
     """

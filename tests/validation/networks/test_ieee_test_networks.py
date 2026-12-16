@@ -6,10 +6,10 @@ import pytest
 from power_grid_model import CalculationType
 from power_grid_model.validation import assert_valid_input_data
 
-from power_grid_model_io.networks import IeeeFourNodeVariant, IeeeFourteenBusVariant, ieee_four_node, ieee_fourteen_bus
+from power_grid_model_io.networks import Ieee4NodeVariant, Ieee14BusVariant, ieee_four_node, ieee_fourteen_bus
 
 
-@pytest.mark.parametrize("variant", list(IeeeFourNodeVariant))
+@pytest.mark.parametrize("variant", list(Ieee4NodeVariant))
 def test_ieee_four_node_data_validation(variant):
     """Load input data by calling ieee_four_node and validate the input data."""
 
@@ -20,7 +20,7 @@ def test_ieee_four_node_data_validation(variant):
     assert_valid_input_data(input_data=input_data, calculation_type=CalculationType.power_flow, symmetric=False)
 
 
-@pytest.mark.parametrize("variant", list(IeeeFourteenBusVariant))
+@pytest.mark.parametrize("variant", list(Ieee14BusVariant))
 def test_ieee_fourteen_bus_data_validation(variant):
     """Load input data by calling ieee_fourteen_bus and validate the input data."""
 

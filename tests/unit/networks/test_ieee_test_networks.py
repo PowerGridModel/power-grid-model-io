@@ -7,7 +7,7 @@ from unittest.mock import MagicMock, patch
 import pytest
 from power_grid_model import ComponentType
 
-from power_grid_model_io.networks import IeeeFourNodeVariant, IeeeFourteenBusVariant, ieee_four_node, ieee_fourteen_bus
+from power_grid_model_io.networks import Ieee4NodeVariant, Ieee14BusVariant, ieee_four_node, ieee_fourteen_bus
 
 
 @pytest.fixture
@@ -31,12 +31,12 @@ def test_ieee_four_node_default(mock_json_deserialize):
     # Verify input path points to the default variant input.json file
     call_path = mock_json_deserialize.call_args.kwargs["file_path"]
     assert call_path.name == "input.json"
-    assert str(IeeeFourNodeVariant.step_down_dyn_balanced_loading) in str(call_path)
+    assert str(Ieee4NodeVariant.step_down_dyn_balanced_loading) in str(call_path)
 
 
-@pytest.mark.parametrize("variant", list(IeeeFourNodeVariant) + [s.value for s in IeeeFourNodeVariant])
+@pytest.mark.parametrize("variant", list(Ieee4NodeVariant) + [s.value for s in Ieee4NodeVariant])
 def test_ieee_four_node_valid_enum(mock_json_deserialize, variant):
-    """Test calling ieee_four_node with a valid IeeeFourNodeVariant enum member."""
+    """Test calling ieee_four_node with a valid Ieee4NodeVariant enum member."""
 
     # Act
     result = ieee_four_node(variant=variant)
@@ -69,7 +69,7 @@ def test_ieee_four_node_invalid_variant_raises_value_error(mock_json_deserialize
     mock_json_deserialize.assert_not_called()
 
 
-@pytest.mark.parametrize("variant", list(IeeeFourNodeVariant))
+@pytest.mark.parametrize("variant", list(Ieee4NodeVariant))
 def test_ieee_four_node_network_structure(variant):
     """Test that each variant exposes the IEEE 4-node network (real data, no mock)."""
     # Arrange
@@ -116,12 +116,12 @@ def test_ieee_fourteen_bus_default(mock_json_deserialize):
     # Verify input path points to the default variant input.json file
     call_path = mock_json_deserialize.call_args.kwargs["file_path"]
     assert call_path.name == "input.json"
-    assert str(IeeeFourteenBusVariant.individual_components) in str(call_path)
+    assert str(Ieee14BusVariant.individual_components) in str(call_path)
 
 
-@pytest.mark.parametrize("variant", list(IeeeFourteenBusVariant) + [s.value for s in IeeeFourteenBusVariant])
+@pytest.mark.parametrize("variant", list(Ieee14BusVariant) + [s.value for s in Ieee14BusVariant])
 def test_ieee_fourteen_bus_valid_enum(mock_json_deserialize, variant):
-    """Test calling ieee_fourteen_bus with a valid IeeeFourteenBusVariant enum member."""
+    """Test calling ieee_fourteen_bus with a valid Ieee14BusVariant enum member."""
 
     # Act
     result = ieee_fourteen_bus(variant=variant)
