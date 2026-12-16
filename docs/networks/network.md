@@ -14,7 +14,8 @@ The `networks` module provides access to pre-built, standardized test networks f
 
 Following pre-built test/ standard networks are available for loading:
 
-- **IEEE 4 Node Test Feeder:** Refer to the [IEEE PES Test Feeders](https://cmte.ieee.org/pes-testfeeders/)
+- **IEEE 4-Node Test Feeder:** Refer to the [IEEE PES Test Feeders](https://cmte.ieee.org/pes-testfeeders/)
+- **IEEE 14-Bus Network:** Public IEEE 14-Bus test system
 
 ---
 
@@ -22,10 +23,10 @@ Following pre-built test/ standard networks are available for loading:
 
 ```python
 from power_grid_model import CalculationMethod, PowerGridModel
-from power_grid_model_io.networks import IeeeFourNodeVariant, ieee_four_node
+from power_grid_model_io.networks import Ieee4NodeVariant, ieee_four_node
 
 # Load network input data for a target variant
-input_data = ieee_four_node(variant=IeeeFourNodeVariant.step_down_dyn_balanced_loading)
+input_data = ieee_four_node(variant=Ieee4NodeVariant.step_down_dyn_balanced_loading)
 
 model = PowerGridModel(input_data)
 
