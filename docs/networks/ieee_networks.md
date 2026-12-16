@@ -38,7 +38,7 @@ The converted network models are loaded to `power-grid-model` and power flow res
 The source data is the IEEE 14-bus test case from the University of Washington Power Systems Test Case Archive, distributed in IEEE Common Data Format (CDF).
 
 The original data in IEEE CDF is available at [IEEE 14 Bus Test System](https://labs.ece.uw.edu/pstca/pf14/ieee14cdf.txt).
-The diagram of the IEEE 14-bus test system is available at [IEEE 14 bus diagram](https://labs.ece.uw.edu/pstca/pf14/pg_tca14fig.htm)
+The diagram of the IEEE 14-bus test system is available at [IEEE 14 bus diagram](https://labs.ece.uw.edu/pstca/pf14/pg_tca14fig.htm). The source data in CDF does not provide physical nominal bus voltages (`BASE_KV` is zero). A common nominal voltage of 100 kV is therefore used for all PGM nodes. This does not change the per-unit power-flow solution when all per-unit network quantities are converted consistently.
 
 The IEEE 14 Bus Test system is created in two variants
 
