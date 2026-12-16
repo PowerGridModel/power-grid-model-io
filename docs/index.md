@@ -70,7 +70,7 @@ converters/sparlectra_converter.md
 :caption: "Networks"
 :maxdepth: 2
 networks/network.md
-networks/ieee_4_node.md
+networks/ieee_networks.md
 ```
 
 ```{toctree}

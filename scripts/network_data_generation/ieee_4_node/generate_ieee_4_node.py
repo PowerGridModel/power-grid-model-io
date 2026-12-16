@@ -23,7 +23,7 @@ from power_grid_model.errors import PowerGridError
 from power_grid_model.utils import json_serialize_to_file
 from power_grid_model.validation import assert_valid_input_data
 
-root = Path(__file__).parent.parent.parent
+root = Path(__file__).parent.parent.parent.parent
 DATA_DIR = root / "src" / "power_grid_model_io" / "networks" / "_data" / "ieee" / "ieee_four_node"
 
 curr_directory = Path(__file__).parent
@@ -63,10 +63,6 @@ winding_to_lookup = {
     "dd": WindingType.delta,
 }
 
-
-license_content = (
-    "# SPDX-FileCopyrightText: Contributors to the Power Grid Model project \n#\n# SPDX-License-Identifier: MPL-2.0\n"
-)
 
 MILES_TO_FEET = 5.280e3
 
@@ -546,10 +542,6 @@ def main() -> None:
             json_serialize_to_file(variant_dir / "input.json", input_data, DatasetType.input)
             json_serialize_to_file(variant_dir / "sym_output.json", sym_output, DatasetType.sym_output)
             json_serialize_to_file(variant_dir / "asym_output.json", asym_output, DatasetType.asym_output)
-            for file_type in ["input", "sym_output", "asym_output"]:
-                license_path = variant_dir / f"{file_type}.json.license"
-                if not license_path.exists():
-                    license_path.write_text(license_content, encoding="utf-8")
         else:
             print(f"⚠️ Verification failed for {variant_name}. Files were NOT saved.")
 

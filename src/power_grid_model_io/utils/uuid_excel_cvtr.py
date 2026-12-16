@@ -197,7 +197,8 @@ def update_column_names(df: pd.DataFrame, terms_changed: dict) -> None:
         df (pd.DataFrame): Pandas dataframe
         terms_changed (dict): the dictionary containing the terms to be changed
     """
-    df.rename(columns=terms_changed, inplace=True)
+    if terms_changed:
+        df.columns = df.iloc[:0].rename(columns=terms_changed).columns
 
 
 def save_df_to_excel(df: pd.DataFrame, file_name: Path | str, sheet_name: str, i: int) -> None:
@@ -241,7 +242,7 @@ def convert_guid_vision_excel(
         new_excel_name = dir_name / f"new_{file_name}"
 
         for i, sheet_name in enumerate(xls.sheet_names):
-            df = xls.parse(sheet_name)
+            df = pd.read_excel(xls, sheet_name=sheet_name)
             update_column_names(df, terms_changed)
             guid_columns = get_guid_columns(df)
 
