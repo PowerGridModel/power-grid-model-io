@@ -69,6 +69,40 @@ def test_ieee_four_node_invalid_variant_raises_value_error(mock_json_deserialize
     mock_json_deserialize.assert_not_called()
 
 
+@pytest.mark.parametrize("variant", list(IeeeFourNodeVariant))
+def test_ieee_four_node_network_structure(variant):
+    """Test that each variant exposes the IEEE 4-node network (real data, no mock)."""
+    # Arrange
+    step_up = variant.startswith("step_up")
+    delta_load = variant.split("_")[2] in {"yd", "ynd", "dd"}
+    low_voltage = 24900.0 if step_up else 4160.0
+
+    # Act
+    data = ieee_four_node(variant=variant)
+
+    # Assert: 4 real nodes, plus virtual node 10 only for delta-connected loads
+    node = data[ComponentType.node]
+    expected_nodes = [1, 2, 3, 4, 10] if delta_load else [1, 2, 3, 4]
+    assert node["id"].tolist() == expected_nodes
+    assert node["u_rated"][:4].tolist() == [12470.0, 12470.0, low_voltage, low_voltage]
+
+    # Assert: line 5 (1 -> 2) and line 6 (3 -> 4)
+    line = data[ComponentType.asym_line]
+    assert line["id"].tolist() == [5, 6]
+    assert line["from_node"].tolist() == [1, 3]
+    assert line["to_node"].tolist() == [2, 4]
+
+    # Assert: transformer 7 (2 -> 3), plus virtual transformer 11 (4 -> 10) only for delta-connected loads
+    transformer = data[ComponentType.transformer]
+    assert transformer["id"].tolist() == ([7, 11] if delta_load else [7])
+    assert transformer["from_node"].tolist() == ([2, 4] if delta_load else [2])
+    assert transformer["to_node"].tolist() == ([3, 10] if delta_load else [3])
+
+    # Assert: source on node 1, load on node 4 (or on virtual node 10)
+    assert data[ComponentType.source]["node"].tolist() == [1]
+    assert data[ComponentType.asym_load]["node"].tolist() == ([10] if delta_load else [4])
+
+
 def test_ieee_fourteen_bus_default(mock_json_deserialize):
     """Test calling ieee_fourteen_bus with default parameters."""
 
@@ -118,35 +152,3 @@ def test_ieee_fourteen_bus_invalid_variant_raises_value_error(mock_json_deserial
 
     # Assert
     mock_json_deserialize.assert_not_called()
-@pytest.mark.parametrize("variant", list(IeeeFourNodeVariant))
-def test_ieee_four_node_network_structure(variant):
-    """Test that each variant exposes the IEEE 4-node network (real data, no mock)."""
-    # Arrange
-    step_up = variant.startswith("step_up")
-    delta_load = variant.split("_")[2] in {"yd", "ynd", "dd"}
-    low_voltage = 24900.0 if step_up else 4160.0
-
-    # Act
-    data = ieee_four_node(variant=variant)
-
-    # Assert: 4 real nodes, plus virtual node 10 only for delta-connected loads
-    node = data[ComponentType.node]
-    expected_nodes = [1, 2, 3, 4, 10] if delta_load else [1, 2, 3, 4]
-    assert node["id"].tolist() == expected_nodes
-    assert node["u_rated"][:4].tolist() == [12470.0, 12470.0, low_voltage, low_voltage]
-
-    # Assert: line 5 (1 -> 2) and line 6 (3 -> 4)
-    line = data[ComponentType.asym_line]
-    assert line["id"].tolist() == [5, 6]
-    assert line["from_node"].tolist() == [1, 3]
-    assert line["to_node"].tolist() == [2, 4]
-
-    # Assert: transformer 7 (2 -> 3), plus virtual transformer 11 (4 -> 10) only for delta-connected loads
-    transformer = data[ComponentType.transformer]
-    assert transformer["id"].tolist() == ([7, 11] if delta_load else [7])
-    assert transformer["from_node"].tolist() == ([2, 4] if delta_load else [2])
-    assert transformer["to_node"].tolist() == ([3, 10] if delta_load else [3])
-
-    # Assert: source on node 1, load on node 4 (or on virtual node 10)
-    assert data[ComponentType.source]["node"].tolist() == [1]
-    assert data[ComponentType.asym_load]["node"].tolist() == ([10] if delta_load else [4])

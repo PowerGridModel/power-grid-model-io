@@ -20,7 +20,7 @@ def ieee_four_node(variant: str | IeeeFourNodeVariant = IeeeFourNodeVariant.step
     Load pre-built IEEE 4-node standard 2-winding test feeder.
 
     Args:
-        variant: (str | IeeeFourNodeVariant): IEEE Four node network variant,
+        variant: (str | IeeeFourNodeVariant): IEEE 4 node network variant,
         defaults to step_down_dyn_balanced_loading.
     """
 
