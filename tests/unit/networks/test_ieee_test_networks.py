@@ -30,8 +30,8 @@ def mock_json_deserialize():
     [
         (ieee_four_node, Ieee4NodeVariant.step_down_dyn_balanced_loading),
         (ieee_fourteen_bus, Ieee14BusVariant.individual_components),
-        (ieee_thirty_bus, Ieee30BusVariant.individual_components)
-    ]
+        (ieee_thirty_bus, Ieee30BusVariant.individual_components),
+    ],
 )
 def test_ieee_systems_default(mock_json_deserialize, method, default_argument):
     """Test calling ieee_thirty_bus with default parameters."""
@@ -55,7 +55,7 @@ def test_ieee_systems_default(mock_json_deserialize, method, default_argument):
         *[(ieee_four_node, var) for var in list(Ieee4NodeVariant) + [s.value for s in Ieee4NodeVariant]],
         *[(ieee_fourteen_bus, var) for var in list(Ieee14BusVariant) + [s.value for s in Ieee14BusVariant]],
         *[(ieee_thirty_bus, var) for var in list(Ieee30BusVariant) + [s.value for s in Ieee30BusVariant]],
-    ]
+    ],
 )
 def test_ieee_systems_valid_enum(mock_json_deserialize, method, variant):
     """Test calling ieee_four_node with a valid Ieee4NodeVariant enum member."""
@@ -70,6 +70,7 @@ def test_ieee_systems_valid_enum(mock_json_deserialize, method, variant):
     call_path = mock_json_deserialize.call_args.kwargs["file_path"]
     assert call_path.name == "input.json"
     assert str(variant) in str(call_path)
+
 
 @pytest.mark.parametrize("method", [ieee_four_node, ieee_fourteen_bus, ieee_thirty_bus])
 @pytest.mark.parametrize(
