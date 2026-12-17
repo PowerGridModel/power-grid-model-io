@@ -36,7 +36,7 @@ U_NOM = 100_000.0  # 100 kV
 S_BASE = 100_000_000.0  # 100 MVA
 Z_BASE = U_NOM * U_NOM / S_BASE
 
-GEN_BUS = 3
+SLACK_BUS = 3
 
 F_HZ = 60  # Hz
 
@@ -222,9 +222,9 @@ def load_14_bus_data(bus_data: np.ndarray, branch_data: np.ndarray) -> tuple[Dat
         ComponentType.transformer: create_transformers(branch_data[[8, 9]]),
         ComponentType.three_winding_transformer: create_transformers_3w(branch_data[[7, 13, 14]]),
         ComponentType.sym_load: create_loads(bus_data[bus_data["Load_mw"] != 0]),
-        ComponentType.sym_gen: create_gens(bus_data[(bus_data["Gen_mvar"] != 0) & (bus_data["Bus_Type"] != GEN_BUS)]),
+        ComponentType.sym_gen: create_gens(bus_data[(bus_data["Gen_mvar"] != 0) & (bus_data["Bus_Type"] != SLACK_BUS)]),
         ComponentType.voltage_regulator: create_voltage_regulator(
-            bus_data[(bus_data["Gen_mvar"] != 0) & (bus_data["Bus_Type"] != GEN_BUS)]
+            bus_data[(bus_data["Gen_mvar"] != 0) & (bus_data["Bus_Type"] != SLACK_BUS)]
         ),
         ComponentType.shunt: create_shunt(bus_data[bus_data["Shunt_B"] != 0]),
         ComponentType.source: create_source(),
@@ -234,9 +234,9 @@ def load_14_bus_data(bus_data: np.ndarray, branch_data: np.ndarray) -> tuple[Dat
         ComponentType.node: create_nodes(keep_node_7=True),
         ComponentType.generic_branch: create_generic_branch(branch_data),
         ComponentType.sym_load: create_loads(bus_data[bus_data["Load_mw"] != 0]),
-        ComponentType.sym_gen: create_gens(bus_data[(bus_data["Gen_mvar"] != 0) & (bus_data["Bus_Type"] != GEN_BUS)]),
+        ComponentType.sym_gen: create_gens(bus_data[(bus_data["Gen_mvar"] != 0) & (bus_data["Bus_Type"] != SLACK_BUS)]),
         ComponentType.voltage_regulator: create_voltage_regulator(
-            bus_data[(bus_data["Gen_mvar"] != 0) & (bus_data["Bus_Type"] != GEN_BUS)]
+            bus_data[(bus_data["Gen_mvar"] != 0) & (bus_data["Bus_Type"] != SLACK_BUS)]
         ),
         ComponentType.shunt: create_shunt(bus_data[bus_data["Shunt_B"] != 0]),
         ComponentType.source: create_source(),

@@ -32,11 +32,9 @@ curr_directory = Path(__file__).parent
 BUS_DATA_FILE = curr_directory / "ieee_30_bus_bus_data.csv"
 BRANCH_DATA_FILE = curr_directory / "ieee_30_bus_branch_data.csv"
 
-U_NOM = 100_000.0  # 100 kV
 S_BASE = 100_000_000.0  # 100 MVA
-Z_BASE = U_NOM * U_NOM / S_BASE
 
-GEN_BUS = 3
+SLACK_BUS = 3
 
 F_HZ = 60  # Hz
 
@@ -64,7 +62,7 @@ def create_lines(branch_data: np.ndarray, bus_data: np.ndarray) -> np.ndarray:
     line[AttributeType.to_node] = list(branch_data["Z_bus"])
     line[AttributeType.from_status] = [1] * len_lines
     line[AttributeType.to_status] = [1] * len_lines
-    u_base = bus_data["Base_kv"][line[AttributeType.from_node]-1] * 1e3
+    u_base = bus_data["Base_kv"][line[AttributeType.from_node] - 1] * 1e3
     z_base = np.multiply(u_base, u_base) / S_BASE
     line[AttributeType.r1] = list(np.multiply(branch_data["R"], z_base))
     line[AttributeType.x1] = list(np.multiply(branch_data["X"], z_base))
@@ -83,8 +81,8 @@ def create_transformers(branch_data: np.ndarray, bus_data: np.ndarray) -> np.nda
     transformer[AttributeType.to_node] = list(branch_data["Z_bus"])
     transformer[AttributeType.from_status] = [1] * len_trafos
     transformer[AttributeType.to_status] = [1] * len_trafos
-    transformer[AttributeType.u1] = list(bus_data["Base_kv"][branch_data["Tap_bus"]-1] * 1e3)
-    transformer[AttributeType.u2] = list(bus_data["Base_kv"][branch_data["Z_bus"]-1] * 1e3)
+    transformer[AttributeType.u1] = list(bus_data["Base_kv"][branch_data["Tap_bus"] - 1] * 1e3)
+    transformer[AttributeType.u2] = list(bus_data["Base_kv"][branch_data["Z_bus"] - 1] * 1e3)
     transformer[AttributeType.sn] = [S_BASE] * len_trafos
     transformer[AttributeType.uk] = list(branch_data["X"])
     transformer[AttributeType.pk] = list(branch_data["R"] * S_BASE)
@@ -97,7 +95,9 @@ def create_transformers(branch_data: np.ndarray, bus_data: np.ndarray) -> np.nda
     transformer[AttributeType.tap_pos] = [-1] * len_trafos
     transformer[AttributeType.tap_min] = [-1] * len_trafos
     transformer[AttributeType.tap_max] = [0] * len_trafos
-    transformer[AttributeType.tap_size] = list(U_NOM * (1 - branch_data["TF_ratio"]))
+    transformer[AttributeType.tap_size] = list(
+        np.multiply(transformer[AttributeType.u1], (1 - branch_data["TF_ratio"]))
+    )
 
     return transformer
 
@@ -108,9 +108,8 @@ def create_transformers_3w(branch_data: np.ndarray, bus_data: np.ndarray) -> np.
     uk_1_3 = branch_data["X"][2]
 
     uk_2_1 = branch_data["X"][3]
-    uk_2_2 = 0
+    uk_2_2 = 1e-10
     uk_2_3 = branch_data["X"][4]
-
 
     transformer = initialize_array(DatasetType.input, ComponentType.three_winding_transformer, 2)
     transformer[AttributeType.id] = [901, 902]
@@ -120,12 +119,12 @@ def create_transformers_3w(branch_data: np.ndarray, bus_data: np.ndarray) -> np.
     transformer[AttributeType.status_1] = [1, 1]
     transformer[AttributeType.status_2] = [1, 1]
     transformer[AttributeType.status_3] = [1, 1]
-    transformer[AttributeType.u1] = list(bus_data["Base_kv"][transformer[AttributeType.node_1]-1] * 1e3)
-    transformer[AttributeType.u2] = list(bus_data["Base_kv"][transformer[AttributeType.node_2]-1] * 1e3)
-    transformer[AttributeType.u3] = list(bus_data["Base_kv"][transformer[AttributeType.node_3]-1] * 1e3)
-    transformer[AttributeType.sn_1] = [S_BASE]
-    transformer[AttributeType.sn_2] = [S_BASE]
-    transformer[AttributeType.sn_3] = [S_BASE]
+    transformer[AttributeType.u1] = list(bus_data["Base_kv"][transformer[AttributeType.node_1] - 1] * 1e3)
+    transformer[AttributeType.u2] = list(bus_data["Base_kv"][transformer[AttributeType.node_2] - 1] * 1e3)
+    transformer[AttributeType.u3] = list(bus_data["Base_kv"][transformer[AttributeType.node_3] - 1] * 1e3)
+    transformer[AttributeType.sn_1] = [S_BASE] * 2
+    transformer[AttributeType.sn_2] = [S_BASE] * 2
+    transformer[AttributeType.sn_3] = [S_BASE] * 2
     transformer[AttributeType.uk_12] = [uk_1_1 + uk_1_2, uk_2_1 + uk_2_2]
     transformer[AttributeType.uk_13] = [uk_1_1 + uk_1_3, uk_2_1 + uk_2_3]
     transformer[AttributeType.uk_23] = [uk_1_2 + uk_1_3, uk_2_2 + uk_2_3]
@@ -145,7 +144,7 @@ def create_transformers_3w(branch_data: np.ndarray, bus_data: np.ndarray) -> np.
     transformer[AttributeType.tap_max] = [0] * 2
     transformer[AttributeType.tap_size] = [
         transformer[AttributeType.u1][0] * (1 - branch_data["TF_ratio"][0]),
-        transformer[AttributeType.u1][1] * (1 - branch_data["TF_ratio"][3])
+        transformer[AttributeType.u1][1] * (1 - branch_data["TF_ratio"][3]),
     ]
 
     return transformer
@@ -159,7 +158,7 @@ def create_generic_branch(branch_data: np.ndarray, bus_data: np.ndarray) -> np.n
     generic_branch[AttributeType.to_node] = list(branch_data["Z_bus"])
     generic_branch[AttributeType.from_status] = [1] * brnch_len
     generic_branch[AttributeType.to_status] = [1] * brnch_len
-    u_base = bus_data["Base_kv"][generic_branch[AttributeType.from_node] - 1] * 1e3
+    u_base = bus_data["Base_kv"][generic_branch[AttributeType.to_node] - 1] * 1e3
     z_base = np.multiply(u_base, u_base) / S_BASE
     generic_branch[AttributeType.r1] = list(np.multiply(branch_data["R"], z_base))
     generic_branch[AttributeType.x1] = list(np.multiply(branch_data["X"], z_base))
@@ -243,9 +242,9 @@ def load_30_bus_data(bus_data: np.ndarray, branch_data: np.ndarray) -> tuple[Dat
         ComponentType.transformer: create_transformers(branch_data[[11, 35]], bus_data),
         ComponentType.three_winding_transformer: create_transformers_3w(branch_data[[10, 12, 13, 14, 15]], bus_data),
         ComponentType.sym_load: create_loads(bus_data[bus_data["Load_mw"] != 0]),
-        ComponentType.sym_gen: create_gens(bus_data[(bus_data["Gen_mvar"] != 0) & (bus_data["Bus_Type"] != GEN_BUS)]),
+        ComponentType.sym_gen: create_gens(bus_data[(bus_data["Gen_mvar"] != 0) & (bus_data["Bus_Type"] != SLACK_BUS)]),
         ComponentType.voltage_regulator: create_voltage_regulator(
-            bus_data[(bus_data["Gen_mvar"] != 0) & (bus_data["Bus_Type"] != GEN_BUS)]
+            bus_data[(bus_data["Gen_mvar"] != 0) & (bus_data["Bus_Type"] != SLACK_BUS)]
         ),
         ComponentType.shunt: create_shunt(bus_data[bus_data["Shunt_B"] != 0], bus_data),
         ComponentType.source: create_source(),
@@ -255,9 +254,9 @@ def load_30_bus_data(bus_data: np.ndarray, branch_data: np.ndarray) -> tuple[Dat
         ComponentType.node: create_nodes(bus_data, keep_virtual_bus=True),
         ComponentType.generic_branch: create_generic_branch(branch_data, bus_data),
         ComponentType.sym_load: create_loads(bus_data[bus_data["Load_mw"] != 0]),
-        ComponentType.sym_gen: create_gens(bus_data[(bus_data["Gen_mvar"] != 0) & (bus_data["Bus_Type"] != GEN_BUS)]),
+        ComponentType.sym_gen: create_gens(bus_data[(bus_data["Gen_mvar"] != 0) & (bus_data["Bus_Type"] != SLACK_BUS)]),
         ComponentType.voltage_regulator: create_voltage_regulator(
-            bus_data[(bus_data["Gen_mvar"] != 0) & (bus_data["Bus_Type"] != GEN_BUS)]
+            bus_data[(bus_data["Gen_mvar"] != 0) & (bus_data["Bus_Type"] != SLACK_BUS)]
         ),
         ComponentType.shunt: create_shunt(bus_data[bus_data["Shunt_B"] != 0], bus_data),
         ComponentType.source: create_source(),
@@ -276,7 +275,6 @@ def main() -> None:
 
     input_data_components, input_data_generic = load_30_bus_data(bus_data, branch_data)
 
-
     assert_valid_input_data(input_data=input_data_components, calculation_type=CalculationType.power_flow)
 
     json_serialize_to_file(
@@ -285,19 +283,16 @@ def main() -> None:
 
     model = PowerGridModel(input_data=input_data_components, system_frequency=F_HZ)
 
-    try:
-        sym_output_components = model.calculate_power_flow(
-            symmetric=True,
-            error_tolerance=1e-8,
-            max_iterations=200,
-            calculation_method=CalculationMethod.newton_raphson,
-        )
+    sym_output_components = model.calculate_power_flow(
+        symmetric=True,
+        error_tolerance=1e-8,
+        max_iterations=200,
+        calculation_method=CalculationMethod.newton_raphson,
+    )
 
-        json_serialize_to_file(
-            file_path=COMPONENTS_DIR / "sym_output.json", data=sym_output_components, dataset_type=DatasetType.sym_output
-        )
-    except Exception as e:
-        print(f"Components variant failed: {e}")
+    json_serialize_to_file(
+        file_path=COMPONENTS_DIR / "sym_output.json", data=sym_output_components, dataset_type=DatasetType.sym_output
+    )
 
     assert_valid_input_data(input_data=input_data_generic, calculation_type=CalculationType.power_flow)
 
