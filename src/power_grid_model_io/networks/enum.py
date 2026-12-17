@@ -43,3 +43,14 @@ class Ieee14BusVariant(StrEnum):
 
     individual_components = "individual_components"
     generic_branch = "generic_branch"
+
+
+class Ieee30BusVariant(StrEnum):
+    """
+    variants for the IEEE 30-Bus network.
+
+    Includes two variants, one using individual components and second using generic branch.
+    """
+
+    individual_components = "individual_components"
+    generic_branch = "generic_branch"
