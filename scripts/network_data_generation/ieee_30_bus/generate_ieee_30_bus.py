@@ -60,15 +60,15 @@ def create_lines(branch_data: np.ndarray, bus_data: np.ndarray) -> np.ndarray:
     line[AttributeType.id] = [i + 101 for i in range(len_lines)]
     line[AttributeType.from_node] = list(branch_data["Tap_bus"])
     line[AttributeType.to_node] = list(branch_data["Z_bus"])
-    line[AttributeType.from_status] = [1] * len_lines
-    line[AttributeType.to_status] = [1] * len_lines
+    line[AttributeType.from_status] = [1]
+    line[AttributeType.to_status] = [1]
     u_base = bus_data["Base_kv"][line[AttributeType.from_node] - 1] * 1e3
     z_base = np.multiply(u_base, u_base) / S_BASE
     line[AttributeType.r1] = list(np.multiply(branch_data["R"], z_base))
     line[AttributeType.x1] = list(np.multiply(branch_data["X"], z_base))
     line[AttributeType.c1] = list((np.divide(branch_data["B"], z_base)) / (2 * np.pi * F_HZ))
-    line[AttributeType.tan1] = [0.0] * len_lines
-    line[AttributeType.i_n] = [np.nan] * len_lines
+    line[AttributeType.tan1] = [0.0]
+    line[AttributeType.i_n] = [np.nan]
 
     return line
 
@@ -79,22 +79,22 @@ def create_transformers(branch_data: np.ndarray, bus_data: np.ndarray) -> np.nda
     transformer[AttributeType.id] = [i + 501 for i in range(len_trafos)]
     transformer[AttributeType.from_node] = list(branch_data["Tap_bus"])
     transformer[AttributeType.to_node] = list(branch_data["Z_bus"])
-    transformer[AttributeType.from_status] = [1] * len_trafos
-    transformer[AttributeType.to_status] = [1] * len_trafos
+    transformer[AttributeType.from_status] = [1]
+    transformer[AttributeType.to_status] = [1]
     transformer[AttributeType.u1] = list(bus_data["Base_kv"][branch_data["Tap_bus"] - 1] * 1e3)
     transformer[AttributeType.u2] = list(bus_data["Base_kv"][branch_data["Z_bus"] - 1] * 1e3)
-    transformer[AttributeType.sn] = [S_BASE] * len_trafos
+    transformer[AttributeType.sn] = [S_BASE]
     transformer[AttributeType.uk] = list(branch_data["X"])
     transformer[AttributeType.pk] = list(branch_data["R"] * S_BASE)
-    transformer[AttributeType.i0] = [0.0] * len_trafos
-    transformer[AttributeType.p0] = [0.0] * len_trafos
-    transformer[AttributeType.winding_from] = [WindingType.wye_n] * len_trafos
-    transformer[AttributeType.winding_to] = [WindingType.wye_n] * len_trafos
-    transformer[AttributeType.clock] = [0] * len_trafos
-    transformer[AttributeType.tap_side] = [BranchSide.from_side] * len_trafos
-    transformer[AttributeType.tap_pos] = [-1] * len_trafos
-    transformer[AttributeType.tap_min] = [-1] * len_trafos
-    transformer[AttributeType.tap_max] = [0] * len_trafos
+    transformer[AttributeType.i0] = [0.0]
+    transformer[AttributeType.p0] = [0.0]
+    transformer[AttributeType.winding_from] = [WindingType.wye_n]
+    transformer[AttributeType.winding_to] = [WindingType.wye_n]
+    transformer[AttributeType.clock] = [0]
+    transformer[AttributeType.tap_side] = [BranchSide.from_side]
+    transformer[AttributeType.tap_pos] = [-1]
+    transformer[AttributeType.tap_min] = [-1]
+    transformer[AttributeType.tap_max] = [0]
     transformer[AttributeType.tap_size] = list(
         np.multiply(transformer[AttributeType.u1], (1 - branch_data["TF_ratio"]))
     )
@@ -116,32 +116,32 @@ def create_transformers_3w(branch_data: np.ndarray, bus_data: np.ndarray) -> np.
     transformer[AttributeType.node_1] = [branch_data["Tap_bus"][0], branch_data["Tap_bus"][3]]
     transformer[AttributeType.node_2] = [branch_data["Z_bus"][1], branch_data["Z_bus"][3]]
     transformer[AttributeType.node_3] = [branch_data["Z_bus"][2], branch_data["Z_bus"][4]]
-    transformer[AttributeType.status_1] = [1, 1]
-    transformer[AttributeType.status_2] = [1, 1]
-    transformer[AttributeType.status_3] = [1, 1]
+    transformer[AttributeType.status_1] = [1]
+    transformer[AttributeType.status_2] = [1]
+    transformer[AttributeType.status_3] = [1]
     transformer[AttributeType.u1] = list(bus_data["Base_kv"][transformer[AttributeType.node_1] - 1] * 1e3)
     transformer[AttributeType.u2] = list(bus_data["Base_kv"][transformer[AttributeType.node_2] - 1] * 1e3)
     transformer[AttributeType.u3] = list(bus_data["Base_kv"][transformer[AttributeType.node_3] - 1] * 1e3)
-    transformer[AttributeType.sn_1] = [S_BASE] * 2
-    transformer[AttributeType.sn_2] = [S_BASE] * 2
-    transformer[AttributeType.sn_3] = [S_BASE] * 2
+    transformer[AttributeType.sn_1] = [S_BASE]
+    transformer[AttributeType.sn_2] = [S_BASE]
+    transformer[AttributeType.sn_3] = [S_BASE]
     transformer[AttributeType.uk_12] = [uk_1_1 + uk_1_2, uk_2_1 + uk_2_2]
     transformer[AttributeType.uk_13] = [uk_1_1 + uk_1_3, uk_2_1 + uk_2_3]
     transformer[AttributeType.uk_23] = [uk_1_2 + uk_1_3, uk_2_2 + uk_2_3]
-    transformer[AttributeType.pk_12] = [0.0] * 2
-    transformer[AttributeType.pk_13] = [0.0] * 2
-    transformer[AttributeType.pk_23] = [0.0] * 2
-    transformer[AttributeType.i0] = [0.0] * 2
-    transformer[AttributeType.p0] = [0.0] * 2
-    transformer[AttributeType.winding_1] = [WindingType.wye_n] * 2
-    transformer[AttributeType.winding_2] = [WindingType.wye_n] * 2
-    transformer[AttributeType.winding_3] = [WindingType.wye_n] * 2
-    transformer[AttributeType.clock_12] = [0] * 2
-    transformer[AttributeType.clock_13] = [0] * 2
-    transformer[AttributeType.tap_side] = [Branch3Side.side_1] * 2
-    transformer[AttributeType.tap_pos] = [-1] * 2
-    transformer[AttributeType.tap_min] = [-1] * 2
-    transformer[AttributeType.tap_max] = [0] * 2
+    transformer[AttributeType.pk_12] = [0.0]
+    transformer[AttributeType.pk_13] = [0.0]
+    transformer[AttributeType.pk_23] = [0.0]
+    transformer[AttributeType.i0] = [0.0]
+    transformer[AttributeType.p0] = [0.0]
+    transformer[AttributeType.winding_1] = [WindingType.wye_n]
+    transformer[AttributeType.winding_2] = [WindingType.wye_n]
+    transformer[AttributeType.winding_3] = [WindingType.wye_n]
+    transformer[AttributeType.clock_12] = [0]
+    transformer[AttributeType.clock_13] = [0]
+    transformer[AttributeType.tap_side] = [Branch3Side.side_1]
+    transformer[AttributeType.tap_pos] = [-1]
+    transformer[AttributeType.tap_min] = [-1]
+    transformer[AttributeType.tap_max] = [0]
     transformer[AttributeType.tap_size] = [
         transformer[AttributeType.u1][0] * (1 - branch_data["TF_ratio"][0]),
         transformer[AttributeType.u1][1] * (1 - branch_data["TF_ratio"][3]),
@@ -156,16 +156,16 @@ def create_generic_branch(branch_data: np.ndarray, bus_data: np.ndarray) -> np.n
     generic_branch[AttributeType.id] = [i + 801 for i in range(brnch_len)]
     generic_branch[AttributeType.from_node] = list(branch_data["Tap_bus"])
     generic_branch[AttributeType.to_node] = list(branch_data["Z_bus"])
-    generic_branch[AttributeType.from_status] = [1] * brnch_len
-    generic_branch[AttributeType.to_status] = [1] * brnch_len
+    generic_branch[AttributeType.from_status] = [1]
+    generic_branch[AttributeType.to_status] = [1]
     u_base = bus_data["Base_kv"][generic_branch[AttributeType.to_node] - 1] * 1e3
     z_base = np.multiply(u_base, u_base) / S_BASE
     generic_branch[AttributeType.r1] = list(np.multiply(branch_data["R"], z_base))
     generic_branch[AttributeType.x1] = list(np.multiply(branch_data["X"], z_base))
-    generic_branch[AttributeType.g1] = [0.0] * brnch_len
+    generic_branch[AttributeType.g1] = [0.0]
     generic_branch[AttributeType.b1] = list(np.divide(branch_data["B"], z_base))
     generic_branch[AttributeType.k] = list(branch_data["TF_ratio"])
-    generic_branch[AttributeType.theta] = [0.0] * brnch_len
+    generic_branch[AttributeType.theta] = [0.0]
 
     generic_branch[AttributeType.k][generic_branch[AttributeType.k] == 0] = 1.0
 
@@ -177,8 +177,8 @@ def create_loads(bus_data: np.ndarray) -> np.ndarray:
     load = initialize_array(DatasetType.input, ComponentType.sym_load, len_loads)
     load[AttributeType.id] = [i + 201 for i in range(len_loads)]
     load[AttributeType.node] = list(bus_data["Bus_Number"])
-    load[AttributeType.status] = [1] * len_loads
-    load[AttributeType.type] = [0] * len_loads
+    load[AttributeType.status] = [1]
+    load[AttributeType.type] = [0]
     load[AttributeType.p_specified] = list(bus_data["Load_mw"] * 1e6)
     load[AttributeType.q_specified] = list(bus_data["Load_mvar"] * 1e6)
 
@@ -190,8 +190,8 @@ def create_gens(bus_data: np.ndarray) -> np.ndarray:
     sym_gen = initialize_array(DatasetType.input, ComponentType.sym_gen, len_gens)
     sym_gen[AttributeType.id] = [i + 301 for i in range(len_gens)]
     sym_gen[AttributeType.node] = list(bus_data["Bus_Number"])
-    sym_gen[AttributeType.status] = [1] * len_gens
-    sym_gen[AttributeType.type] = [0] * len_gens
+    sym_gen[AttributeType.status] = [1]
+    sym_gen[AttributeType.type] = [0]
     sym_gen[AttributeType.p_specified] = list(bus_data["Gen_mw"] * 1e6)
     sym_gen[AttributeType.q_specified] = list(bus_data["Gen_mvar"] * 1e6)
 
@@ -203,7 +203,7 @@ def create_voltage_regulator(bus_data: np.ndarray) -> np.ndarray:
     voltage_regulator = initialize_array(DatasetType.input, ComponentType.voltage_regulator, len_gens)
     voltage_regulator[AttributeType.id] = [i + 401 for i in range(len_gens)]
     voltage_regulator[AttributeType.regulated_object] = [i + 301 for i in range(len_gens)]
-    voltage_regulator[AttributeType.status] = [1] * len_gens
+    voltage_regulator[AttributeType.status] = [1]
     voltage_regulator[AttributeType.u_ref] = list(bus_data["V_ref"])
     voltage_regulator[AttributeType.q_min] = list(bus_data["V_Q_min"] * 1e6)
     voltage_regulator[AttributeType.q_max] = list(bus_data["V_Q_max"] * 1e6)
@@ -215,8 +215,8 @@ def create_shunt(shunt_data: np.ndarray, bus_data: np.ndarray) -> np.ndarray:
     shunt = initialize_array(DatasetType.input, ComponentType.shunt, 2)
     shunt[AttributeType.id] = [601, 602]
     shunt[AttributeType.node] = list(shunt_data["Bus_Number"])
-    shunt[AttributeType.status] = [1, 1]
-    shunt[AttributeType.g1] = [0.0, 0.0]
+    shunt[AttributeType.status] = [1]
+    shunt[AttributeType.g1] = [0.0]
     u_base = bus_data["Base_kv"][shunt[AttributeType.node] - 1] * 1e3
     z_base = np.multiply(u_base, u_base) / S_BASE
     shunt[AttributeType.b1] = list(np.divide(shunt_data["Shunt_B"], z_base))
