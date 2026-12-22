@@ -83,11 +83,11 @@ examples = [
 ]
 
 doc = [
-    "sphinx",
-    "myst-nb",
-    "sphinx_rtd_theme",
-    "readthedocs-sphinx-search",
-    "numpydoc",
+    "sphinx>=9.2; python_version >= '3.13'",
+    "myst-nb; python_version >= '3.13'",
+    "sphinx_rtd_theme; python_version >= '3.13'",
+    "readthedocs-sphinx-search; python_version >= '3.13'",
+    "numpydoc; python_version >= '3.13'",
 ]
 
 [project.urls]
