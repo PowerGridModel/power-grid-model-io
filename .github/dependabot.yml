@@ -7,6 +7,7 @@ version: 2
 updates:
   - package-ecosystem: "github-actions"
     directory: "/"
+    labels: ["dependencies", "github_actions", "auto-merge"]
     schedule:
       interval: "cron"
       cronjob: "0 4 * * 2" # Every Tuesday at 4:00 UTC
@@ -19,6 +20,7 @@ updates:
 
   - package-ecosystem: "uv"
     directory: "/"
+    labels: ["dependencies", "python:uv", "auto-merge"]
     schedule:
       interval: "cron"
       cronjob: "0 4 * * 2" # Every Tuesday at 4:00 UTC
