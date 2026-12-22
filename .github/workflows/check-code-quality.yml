@@ -44,3 +44,32 @@ jobs:
             git status --porcelain --untracked-files=no
             exit 1
           fi
+
+  check-generated-files:
+    name: Check generated files are up to date
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Install uv
+        uses: astral-sh/setup-uv@37802bb9ae7e7a3b4c3e63ec52a5f4a9a97a83dc # v7.6.0
+        with:
+          enable-cache: true
+      - name: Install dependencies
+        run: uv sync --locked
+      - name: Regenerate network data
+        run: |
+          for script in scripts/network_data_generation/*/generate_*.py; do
+            echo "Running ${script}"
+            uv run --frozen python "${script}"
+          done
+      - name: Check for uncommitted changes
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::Generated files are out of date. Regenerate them and commit the changes."
+            git status --short
+            git diff
+            exit 1
+          fi
