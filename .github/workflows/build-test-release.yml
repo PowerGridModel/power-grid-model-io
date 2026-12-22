@@ -32,7 +32,7 @@ jobs:
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       - name: Set PyPI version
-        uses: PowerGridModel/pgm-version-bump@b1c2d0b365a7b4e231b7dccb64054ce8de20be32 # v0.1.12
+        uses: PowerGridModel/pgm-version-bump@f504e3620e6822b14b8975498473dfab53be09bf # v0.1.13
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
