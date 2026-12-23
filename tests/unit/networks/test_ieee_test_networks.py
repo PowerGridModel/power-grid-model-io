@@ -5,7 +5,7 @@
 from unittest.mock import MagicMock, patch
 
 import pytest
-from power_grid_model import ComponentType
+from power_grid_model import AttributeType, ComponentType
 
 from power_grid_model_io.networks import (
     Ieee4NodeVariant,
@@ -106,21 +106,45 @@ def test_ieee_four_node_network_structure(variant):
     # Assert: 4 real nodes, plus virtual node 10 only for delta-connected loads
     node = data[ComponentType.node]
     expected_nodes = [1, 2, 3, 4, 10] if delta_load else [1, 2, 3, 4]
-    assert node["id"].tolist() == expected_nodes
-    assert node["u_rated"][:4].tolist() == [12470.0, 12470.0, low_voltage, low_voltage]
+    assert node[AttributeType.id].tolist() == expected_nodes
+    assert node[AttributeType.u_rated][:4].tolist() == [12470.0, 12470.0, low_voltage, low_voltage]
 
     # Assert: line 5 (1 -> 2) and line 6 (3 -> 4)
     line = data[ComponentType.asym_line]
-    assert line["id"].tolist() == [5, 6]
-    assert line["from_node"].tolist() == [1, 3]
-    assert line["to_node"].tolist() == [2, 4]
+    assert line[AttributeType.id].tolist() == [5, 6]
+    assert line[AttributeType.from_node].tolist() == [1, 3]
+    assert line[AttributeType.to_node].tolist() == [2, 4]
 
     # Assert: transformer 7 (2 -> 3), plus virtual transformer 11 (4 -> 10) only for delta-connected loads
     transformer = data[ComponentType.transformer]
-    assert transformer["id"].tolist() == ([7, 11] if delta_load else [7])
-    assert transformer["from_node"].tolist() == ([2, 4] if delta_load else [2])
-    assert transformer["to_node"].tolist() == ([3, 10] if delta_load else [3])
+    assert transformer[AttributeType.id].tolist() == ([7, 11] if delta_load else [7])
+    assert transformer[AttributeType.from_node].tolist() == ([2, 4] if delta_load else [2])
+    assert transformer[AttributeType.to_node].tolist() == ([3, 10] if delta_load else [3])
 
     # Assert: source on node 1, load on node 4 (or on virtual node 10)
-    assert data[ComponentType.source]["node"].tolist() == [1]
-    assert data[ComponentType.asym_load]["node"].tolist() == ([10] if delta_load else [4])
+    assert data[ComponentType.source][AttributeType.node].tolist() == [1]
+    assert data[ComponentType.asym_load][AttributeType.node].tolist() == ([10] if delta_load else [4])
+
+
+@pytest.mark.parametrize("variant", list(Ieee14BusVariant))
+def test_ieee_fourteen_bus_network_structure(variant):
+    """Check that each variant loads the expected IEEE 14-bus nodes."""
+    data = ieee_fourteen_bus(variant=variant)
+    expected_nodes = set(range(1, 15))
+    if variant == Ieee14BusVariant.individual_components:
+        expected_nodes.remove(7)
+    node_ids = data[ComponentType.node][AttributeType.id].tolist()
+    assert len(node_ids) == len(expected_nodes)
+    assert set(node_ids) == expected_nodes
+
+
+@pytest.mark.parametrize("variant", list(Ieee30BusVariant))
+def test_ieee_thirty_bus_network_structure(variant):
+    """Check that each variant loads the expected IEEE 30-bus nodes."""
+    data = ieee_thirty_bus(variant=variant)
+    expected_nodes = set(range(1, 31))
+    if variant == Ieee30BusVariant.individual_components:
+        expected_nodes.remove(9)
+    node_ids = data[ComponentType.node][AttributeType.id].tolist()
+    assert len(node_ids) == len(expected_nodes)
+    assert set(node_ids) == expected_nodes
