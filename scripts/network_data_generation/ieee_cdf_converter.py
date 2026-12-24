@@ -141,6 +141,11 @@ class IeeeCdfConverter:
         branches = self.branch_data[transformer_indices]
         len_trafos = len(branches)
 
+        uk_gt_1_mask = branches["X"] >= 1.0
+        trafo_s = np.ones(len_trafos) * S_BASE
+        trafo_s[uk_gt_1_mask] = np.floor(S_BASE * np.divide(0.1, branches["X"][uk_gt_1_mask]))
+        branches["X"][uk_gt_1_mask] = np.multiply(branches["X"][uk_gt_1_mask], trafo_s[uk_gt_1_mask]) / S_BASE
+
         from_bus = branches["Tap_bus"]
         to_bus = branches["Z_bus"]
 
@@ -157,7 +162,7 @@ class IeeeCdfConverter:
         transformer[AttributeType.to_status] = 1
         transformer[AttributeType.u1] = u1
         transformer[AttributeType.u2] = u2
-        transformer[AttributeType.sn] = S_BASE
+        transformer[AttributeType.sn] = trafo_s
         transformer[AttributeType.uk] = branches["X"]
         transformer[AttributeType.pk] = branches["R"] * S_BASE
         transformer[AttributeType.i0] = 0.0
