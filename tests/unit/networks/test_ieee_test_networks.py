@@ -5,9 +5,16 @@
 from unittest.mock import MagicMock, patch
 
 import pytest
-from power_grid_model import ComponentType
+from power_grid_model import AttributeType, ComponentType
 
-from power_grid_model_io.networks import Ieee4NodeVariant, Ieee14BusVariant, ieee_four_node, ieee_fourteen_bus
+from power_grid_model_io.networks import (
+    Ieee4NodeVariant,
+    Ieee14BusVariant,
+    Ieee30BusVariant,
+    ieee_four_node,
+    ieee_fourteen_bus,
+    ieee_thirty_bus,
+)
 
 
 @pytest.fixture
@@ -18,11 +25,19 @@ def mock_json_deserialize():
         yield mock_func
 
 
-def test_ieee_four_node_default(mock_json_deserialize):
-    """Test calling ieee_four_node with default parameters."""
+@pytest.mark.parametrize(
+    ("method", "default_argument"),
+    [
+        (ieee_four_node, Ieee4NodeVariant.step_down_dyn_balanced_loading),
+        (ieee_fourteen_bus, Ieee14BusVariant.individual_components),
+        (ieee_thirty_bus, Ieee30BusVariant.individual_components),
+    ],
+)
+def test_ieee_systems_default(mock_json_deserialize, method, default_argument):
+    """Test calling ieee_thirty_bus with default parameters."""
 
     # Act
-    result = ieee_four_node()
+    result = method()
 
     # Assert
     assert result == mock_json_deserialize.return_value
@@ -31,15 +46,22 @@ def test_ieee_four_node_default(mock_json_deserialize):
     # Verify input path points to the default variant input.json file
     call_path = mock_json_deserialize.call_args.kwargs["file_path"]
     assert call_path.name == "input.json"
-    assert str(Ieee4NodeVariant.step_down_dyn_balanced_loading) in str(call_path)
+    assert str(default_argument) in str(call_path)
 
 
-@pytest.mark.parametrize("variant", list(Ieee4NodeVariant) + [s.value for s in Ieee4NodeVariant])
-def test_ieee_four_node_valid_enum(mock_json_deserialize, variant):
+@pytest.mark.parametrize(
+    ("method", "variant"),
+    [
+        *[(ieee_four_node, var) for var in list(Ieee4NodeVariant) + [s.value for s in Ieee4NodeVariant]],
+        *[(ieee_fourteen_bus, var) for var in list(Ieee14BusVariant) + [s.value for s in Ieee14BusVariant]],
+        *[(ieee_thirty_bus, var) for var in list(Ieee30BusVariant) + [s.value for s in Ieee30BusVariant]],
+    ],
+)
+def test_ieee_systems_valid_enum(mock_json_deserialize, method, variant):
     """Test calling ieee_four_node with a valid Ieee4NodeVariant enum member."""
 
     # Act
-    result = ieee_four_node(variant=variant)
+    result = method(variant=variant)
 
     # Assert
     assert result == mock_json_deserialize.return_value
@@ -50,6 +72,7 @@ def test_ieee_four_node_valid_enum(mock_json_deserialize, variant):
     assert str(variant) in str(call_path)
 
 
+@pytest.mark.parametrize("method", [ieee_four_node, ieee_fourteen_bus, ieee_thirty_bus])
 @pytest.mark.parametrize(
     "invalid_variant",
     [
@@ -59,11 +82,11 @@ def test_ieee_four_node_valid_enum(mock_json_deserialize, variant):
         None,
     ],
 )
-def test_ieee_four_node_invalid_variant_raises_value_error(mock_json_deserialize, invalid_variant):
+def test_ieee_system_invalid_variant_raises_value_error(mock_json_deserialize, method, invalid_variant):
     """Test that invalid variant raise a ValueError and skip deserialization."""
     # Act
     with pytest.raises(ValueError, match=f"Invalid variant: {invalid_variant!r}"):
-        ieee_four_node(variant=invalid_variant)
+        method(variant=invalid_variant)
 
     # Assert
     mock_json_deserialize.assert_not_called()
@@ -83,72 +106,45 @@ def test_ieee_four_node_network_structure(variant):
     # Assert: 4 real nodes, plus virtual node 10 only for delta-connected loads
     node = data[ComponentType.node]
     expected_nodes = [1, 2, 3, 4, 10] if delta_load else [1, 2, 3, 4]
-    assert node["id"].tolist() == expected_nodes
-    assert node["u_rated"][:4].tolist() == [12470.0, 12470.0, low_voltage, low_voltage]
+    assert node[AttributeType.id].tolist() == expected_nodes
+    assert node[AttributeType.u_rated][:4].tolist() == [12470.0, 12470.0, low_voltage, low_voltage]
 
     # Assert: line 5 (1 -> 2) and line 6 (3 -> 4)
     line = data[ComponentType.asym_line]
-    assert line["id"].tolist() == [5, 6]
-    assert line["from_node"].tolist() == [1, 3]
-    assert line["to_node"].tolist() == [2, 4]
+    assert line[AttributeType.id].tolist() == [5, 6]
+    assert line[AttributeType.from_node].tolist() == [1, 3]
+    assert line[AttributeType.to_node].tolist() == [2, 4]
 
     # Assert: transformer 7 (2 -> 3), plus virtual transformer 11 (4 -> 10) only for delta-connected loads
     transformer = data[ComponentType.transformer]
-    assert transformer["id"].tolist() == ([7, 11] if delta_load else [7])
-    assert transformer["from_node"].tolist() == ([2, 4] if delta_load else [2])
-    assert transformer["to_node"].tolist() == ([3, 10] if delta_load else [3])
+    assert transformer[AttributeType.id].tolist() == ([7, 11] if delta_load else [7])
+    assert transformer[AttributeType.from_node].tolist() == ([2, 4] if delta_load else [2])
+    assert transformer[AttributeType.to_node].tolist() == ([3, 10] if delta_load else [3])
 
     # Assert: source on node 1, load on node 4 (or on virtual node 10)
-    assert data[ComponentType.source]["node"].tolist() == [1]
-    assert data[ComponentType.asym_load]["node"].tolist() == ([10] if delta_load else [4])
+    assert data[ComponentType.source][AttributeType.node].tolist() == [1]
+    assert data[ComponentType.asym_load][AttributeType.node].tolist() == ([10] if delta_load else [4])
 
 
-def test_ieee_fourteen_bus_default(mock_json_deserialize):
-    """Test calling ieee_fourteen_bus with default parameters."""
-
-    # Act
-    result = ieee_fourteen_bus()
-
-    # Assert
-    assert result == mock_json_deserialize.return_value
-    mock_json_deserialize.assert_called_once()
-
-    # Verify input path points to the default variant input.json file
-    call_path = mock_json_deserialize.call_args.kwargs["file_path"]
-    assert call_path.name == "input.json"
-    assert str(Ieee14BusVariant.individual_components) in str(call_path)
+@pytest.mark.parametrize("variant", list(Ieee14BusVariant))
+def test_ieee_fourteen_bus_network_structure(variant):
+    """Check that each variant loads the expected IEEE 14-bus nodes."""
+    data = ieee_fourteen_bus(variant=variant)
+    expected_nodes = set(range(1, 15))
+    if variant == Ieee14BusVariant.individual_components:
+        expected_nodes.remove(7)
+    node_ids = data[ComponentType.node][AttributeType.id].tolist()
+    assert len(node_ids) == len(expected_nodes)
+    assert set(node_ids) == expected_nodes
 
 
-@pytest.mark.parametrize("variant", list(Ieee14BusVariant) + [s.value for s in Ieee14BusVariant])
-def test_ieee_fourteen_bus_valid_enum(mock_json_deserialize, variant):
-    """Test calling ieee_fourteen_bus with a valid Ieee14BusVariant enum member."""
-
-    # Act
-    result = ieee_fourteen_bus(variant=variant)
-
-    # Assert
-    assert result == mock_json_deserialize.return_value
-    mock_json_deserialize.assert_called_once()
-
-    call_path = mock_json_deserialize.call_args.kwargs["file_path"]
-    assert call_path.name == "input.json"
-    assert str(variant) in str(call_path)
-
-
-@pytest.mark.parametrize(
-    "invalid_variant",
-    [
-        "invalid_variant_name",
-        "",
-        12345,
-        None,
-    ],
-)
-def test_ieee_fourteen_bus_invalid_variant_raises_value_error(mock_json_deserialize, invalid_variant):
-    """Test that invalid variant raise a ValueError and skip deserialization."""
-    # Act
-    with pytest.raises(ValueError, match=f"Invalid variant: {invalid_variant!r}"):
-        ieee_fourteen_bus(variant=invalid_variant)
-
-    # Assert
-    mock_json_deserialize.assert_not_called()
+@pytest.mark.parametrize("variant", list(Ieee30BusVariant))
+def test_ieee_thirty_bus_network_structure(variant):
+    """Check that each variant loads the expected IEEE 30-bus nodes."""
+    data = ieee_thirty_bus(variant=variant)
+    expected_nodes = set(range(1, 31))
+    if variant == Ieee30BusVariant.individual_components:
+        expected_nodes.remove(9)
+    node_ids = data[ComponentType.node][AttributeType.id].tolist()
+    assert len(node_ids) == len(expected_nodes)
+    assert set(node_ids) == expected_nodes
