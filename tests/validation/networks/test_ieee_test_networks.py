@@ -8,8 +8,8 @@ from power_grid_model.validation import assert_valid_input_data
 
 from power_grid_model_io.networks import (
     Ieee4NodeVariant,
-    Ieee14BusVariant,
-    Ieee30BusVariant,
+    IeeeBusSystemVariant,
+    ieee_57_bus,
     ieee_four_node,
     ieee_fourteen_bus,
     ieee_thirty_bus,
@@ -30,8 +30,9 @@ def test_ieee_four_node_data_validation(variant):
 @pytest.mark.parametrize(
     ("method", "variant"),
     [
-        *[(ieee_fourteen_bus, var) for var in list(Ieee14BusVariant)],
-        *[(ieee_thirty_bus, var) for var in list(Ieee30BusVariant)],
+        *[(ieee_fourteen_bus, var) for var in list(IeeeBusSystemVariant)],
+        *[(ieee_thirty_bus, var) for var in list(IeeeBusSystemVariant)],
+        *[(ieee_57_bus, var) for var in list(IeeeBusSystemVariant)],
     ],
 )
 def test_ieee_system_data_validation(method, variant):

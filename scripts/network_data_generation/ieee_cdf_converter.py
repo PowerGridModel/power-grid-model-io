@@ -143,7 +143,7 @@ class IeeeCdfConverter:
 
         uk_gt_1_mask = branches["X"] >= 1.0
         trafo_s = np.ones(len_trafos) * S_BASE
-        trafo_s[uk_gt_1_mask] = np.floor(S_BASE * np.divide(0.1, branches["X"][uk_gt_1_mask]))
+        trafo_s[uk_gt_1_mask] = 40_000_000  # 40 MVA
         branches["X"][uk_gt_1_mask] = np.multiply(branches["X"][uk_gt_1_mask], trafo_s[uk_gt_1_mask]) / S_BASE
 
         from_bus = branches["Tap_bus"]
