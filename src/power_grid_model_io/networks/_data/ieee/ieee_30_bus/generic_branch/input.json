@@ -38,7 +38,7 @@
     ],
     "generic_branch": [
       {
-        "id": 801,
+        "id": 31,
         "from_node": 1,
         "to_node": 2,
         "from_status": 1,
@@ -51,7 +51,7 @@
         "theta": 0
       },
       {
-        "id": 802,
+        "id": 32,
         "from_node": 1,
         "to_node": 3,
         "from_status": 1,
@@ -64,7 +64,7 @@
         "theta": 0
       },
       {
-        "id": 803,
+        "id": 33,
         "from_node": 2,
         "to_node": 4,
         "from_status": 1,
@@ -77,7 +77,7 @@
         "theta": 0
       },
       {
-        "id": 804,
+        "id": 34,
         "from_node": 3,
         "to_node": 4,
         "from_status": 1,
@@ -90,7 +90,7 @@
         "theta": 0
       },
       {
-        "id": 805,
+        "id": 35,
         "from_node": 2,
         "to_node": 5,
         "from_status": 1,
@@ -103,7 +103,7 @@
         "theta": 0
       },
       {
-        "id": 806,
+        "id": 36,
         "from_node": 2,
         "to_node": 6,
         "from_status": 1,
@@ -116,7 +116,7 @@
         "theta": 0
       },
       {
-        "id": 807,
+        "id": 37,
         "from_node": 4,
         "to_node": 6,
         "from_status": 1,
@@ -129,7 +129,7 @@
         "theta": 0
       },
       {
-        "id": 808,
+        "id": 38,
         "from_node": 5,
         "to_node": 7,
         "from_status": 1,
@@ -142,7 +142,7 @@
         "theta": 0
       },
       {
-        "id": 809,
+        "id": 39,
         "from_node": 6,
         "to_node": 7,
         "from_status": 1,
@@ -155,7 +155,7 @@
         "theta": 0
       },
       {
-        "id": 810,
+        "id": 40,
         "from_node": 6,
         "to_node": 8,
         "from_status": 1,
@@ -168,7 +168,7 @@
         "theta": 0
       },
       {
-        "id": 811,
+        "id": 41,
         "from_node": 6,
         "to_node": 9,
         "from_status": 1,
@@ -181,7 +181,7 @@
         "theta": 0
       },
       {
-        "id": 812,
+        "id": 42,
         "from_node": 6,
         "to_node": 10,
         "from_status": 1,
@@ -194,7 +194,7 @@
         "theta": 0
       },
       {
-        "id": 813,
+        "id": 43,
         "from_node": 9,
         "to_node": 11,
         "from_status": 1,
@@ -207,7 +207,7 @@
         "theta": 0
       },
       {
-        "id": 814,
+        "id": 44,
         "from_node": 9,
         "to_node": 10,
         "from_status": 1,
@@ -220,7 +220,7 @@
         "theta": 0
       },
       {
-        "id": 815,
+        "id": 45,
         "from_node": 4,
         "to_node": 12,
         "from_status": 1,
@@ -233,7 +233,7 @@
         "theta": 0
       },
       {
-        "id": 816,
+        "id": 46,
         "from_node": 12,
         "to_node": 13,
         "from_status": 1,
@@ -246,7 +246,7 @@
         "theta": 0
       },
       {
-        "id": 817,
+        "id": 47,
         "from_node": 12,
         "to_node": 14,
         "from_status": 1,
@@ -259,7 +259,7 @@
         "theta": 0
       },
       {
-        "id": 818,
+        "id": 48,
         "from_node": 12,
         "to_node": 15,
         "from_status": 1,
@@ -272,7 +272,7 @@
         "theta": 0
       },
       {
-        "id": 819,
+        "id": 49,
         "from_node": 12,
         "to_node": 16,
         "from_status": 1,
@@ -285,7 +285,7 @@
         "theta": 0
       },
       {
-        "id": 820,
+        "id": 50,
         "from_node": 14,
         "to_node": 15,
         "from_status": 1,
@@ -298,7 +298,7 @@
         "theta": 0
       },
       {
-        "id": 821,
+        "id": 51,
         "from_node": 16,
         "to_node": 17,
         "from_status": 1,
@@ -311,7 +311,7 @@
         "theta": 0
       },
       {
-        "id": 822,
+        "id": 52,
         "from_node": 15,
         "to_node": 18,
         "from_status": 1,
@@ -324,7 +324,7 @@
         "theta": 0
       },
       {
-        "id": 823,
+        "id": 53,
         "from_node": 18,
         "to_node": 19,
         "from_status": 1,
@@ -337,7 +337,7 @@
         "theta": 0
       },
       {
-        "id": 824,
+        "id": 54,
         "from_node": 19,
         "to_node": 20,
         "from_status": 1,
@@ -350,7 +350,7 @@
         "theta": 0
       },
       {
-        "id": 825,
+        "id": 55,
         "from_node": 10,
         "to_node": 20,
         "from_status": 1,
@@ -363,7 +363,7 @@
         "theta": 0
       },
       {
-        "id": 826,
+        "id": 56,
         "from_node": 10,
         "to_node": 17,
         "from_status": 1,
@@ -376,7 +376,7 @@
         "theta": 0
       },
       {
-        "id": 827,
+        "id": 57,
         "from_node": 10,
         "to_node": 21,
         "from_status": 1,
@@ -389,7 +389,7 @@
         "theta": 0
       },
       {
-        "id": 828,
+        "id": 58,
         "from_node": 10,
         "to_node": 22,
         "from_status": 1,
@@ -402,7 +402,7 @@
         "theta": 0
       },
       {
-        "id": 829,
+        "id": 59,
         "from_node": 21,
         "to_node": 22,
         "from_status": 1,
@@ -415,7 +415,7 @@
         "theta": 0
       },
       {
-        "id": 830,
+        "id": 60,
         "from_node": 15,
         "to_node": 23,
         "from_status": 1,
@@ -428,7 +428,7 @@
         "theta": 0
       },
       {
-        "id": 831,
+        "id": 61,
         "from_node": 22,
         "to_node": 24,
         "from_status": 1,
@@ -441,7 +441,7 @@
         "theta": 0
       },
       {
-        "id": 832,
+        "id": 62,
         "from_node": 23,
         "to_node": 24,
         "from_status": 1,
@@ -454,7 +454,7 @@
         "theta": 0
       },
       {
-        "id": 833,
+        "id": 63,
         "from_node": 24,
         "to_node": 25,
         "from_status": 1,
@@ -467,7 +467,7 @@
         "theta": 0
       },
       {
-        "id": 834,
+        "id": 64,
         "from_node": 25,
         "to_node": 26,
         "from_status": 1,
@@ -480,7 +480,7 @@
         "theta": 0
       },
       {
-        "id": 835,
+        "id": 65,
         "from_node": 25,
         "to_node": 27,
         "from_status": 1,
@@ -493,7 +493,7 @@
         "theta": 0
       },
       {
-        "id": 836,
+        "id": 66,
         "from_node": 28,
         "to_node": 27,
         "from_status": 1,
@@ -506,7 +506,7 @@
         "theta": 0
       },
       {
-        "id": 837,
+        "id": 67,
         "from_node": 27,
         "to_node": 29,
         "from_status": 1,
@@ -519,7 +519,7 @@
         "theta": 0
       },
       {
-        "id": 838,
+        "id": 68,
         "from_node": 27,
         "to_node": 30,
         "from_status": 1,
@@ -532,7 +532,7 @@
         "theta": 0
       },
       {
-        "id": 839,
+        "id": 69,
         "from_node": 29,
         "to_node": 30,
         "from_status": 1,
@@ -545,7 +545,7 @@
         "theta": 0
       },
       {
-        "id": 840,
+        "id": 70,
         "from_node": 8,
         "to_node": 28,
         "from_status": 1,
@@ -558,7 +558,7 @@
         "theta": 0
       },
       {
-        "id": 841,
+        "id": 71,
         "from_node": 6,
         "to_node": 28,
         "from_status": 1,
@@ -572,60 +572,60 @@
       }
     ],
     "sym_load": [
-      { "id": 201, "node": 2, "status": 1, "type": 0, "p_specified": 21700000, "q_specified": 12700000 },
-      { "id": 202, "node": 3, "status": 1, "type": 0, "p_specified": 2400000, "q_specified": 1200000 },
-      { "id": 203, "node": 4, "status": 1, "type": 0, "p_specified": 7600000, "q_specified": 1600000 },
-      { "id": 204, "node": 5, "status": 1, "type": 0, "p_specified": 94200000, "q_specified": 19000000 },
-      { "id": 205, "node": 7, "status": 1, "type": 0, "p_specified": 22800000, "q_specified": 10900000 },
-      { "id": 206, "node": 8, "status": 1, "type": 0, "p_specified": 30000000, "q_specified": 30000000 },
-      { "id": 207, "node": 10, "status": 1, "type": 0, "p_specified": 5800000, "q_specified": 2000000 },
-      { "id": 208, "node": 12, "status": 1, "type": 0, "p_specified": 11200000, "q_specified": 7500000 },
-      { "id": 209, "node": 14, "status": 1, "type": 0, "p_specified": 6200000, "q_specified": 1600000 },
-      { "id": 210, "node": 15, "status": 1, "type": 0, "p_specified": 8199999.9999999991, "q_specified": 2500000 },
-      { "id": 211, "node": 16, "status": 1, "type": 0, "p_specified": 3500000, "q_specified": 1800000 },
-      { "id": 212, "node": 17, "status": 1, "type": 0, "p_specified": 9000000, "q_specified": 5800000 },
-      { "id": 213, "node": 18, "status": 1, "type": 0, "p_specified": 3200000, "q_specified": 900000 },
-      { "id": 214, "node": 19, "status": 1, "type": 0, "p_specified": 9500000, "q_specified": 3400000 },
-      { "id": 215, "node": 20, "status": 1, "type": 0, "p_specified": 2200000, "q_specified": 700000 },
-      { "id": 216, "node": 21, "status": 1, "type": 0, "p_specified": 17500000, "q_specified": 11200000 },
-      { "id": 217, "node": 23, "status": 1, "type": 0, "p_specified": 3200000, "q_specified": 1600000 },
-      { "id": 218, "node": 24, "status": 1, "type": 0, "p_specified": 8700000, "q_specified": 6700000 },
-      { "id": 219, "node": 26, "status": 1, "type": 0, "p_specified": 3500000, "q_specified": 2300000 },
-      { "id": 220, "node": 29, "status": 1, "type": 0, "p_specified": 2400000, "q_specified": 900000 },
-      { "id": 221, "node": 30, "status": 1, "type": 0, "p_specified": 10600000, "q_specified": 1900000 }
+      { "id": 72, "node": 2, "status": 1, "type": 0, "p_specified": 21700000, "q_specified": 12700000 },
+      { "id": 73, "node": 3, "status": 1, "type": 0, "p_specified": 2400000, "q_specified": 1200000 },
+      { "id": 74, "node": 4, "status": 1, "type": 0, "p_specified": 7600000, "q_specified": 1600000 },
+      { "id": 75, "node": 5, "status": 1, "type": 0, "p_specified": 94200000, "q_specified": 19000000 },
+      { "id": 76, "node": 7, "status": 1, "type": 0, "p_specified": 22800000, "q_specified": 10900000 },
+      { "id": 77, "node": 8, "status": 1, "type": 0, "p_specified": 30000000, "q_specified": 30000000 },
+      { "id": 78, "node": 10, "status": 1, "type": 0, "p_specified": 5800000, "q_specified": 2000000 },
+      { "id": 79, "node": 12, "status": 1, "type": 0, "p_specified": 11200000, "q_specified": 7500000 },
+      { "id": 80, "node": 14, "status": 1, "type": 0, "p_specified": 6200000, "q_specified": 1600000 },
+      { "id": 81, "node": 15, "status": 1, "type": 0, "p_specified": 8199999.9999999991, "q_specified": 2500000 },
+      { "id": 82, "node": 16, "status": 1, "type": 0, "p_specified": 3500000, "q_specified": 1800000 },
+      { "id": 83, "node": 17, "status": 1, "type": 0, "p_specified": 9000000, "q_specified": 5800000 },
+      { "id": 84, "node": 18, "status": 1, "type": 0, "p_specified": 3200000, "q_specified": 900000 },
+      { "id": 85, "node": 19, "status": 1, "type": 0, "p_specified": 9500000, "q_specified": 3400000 },
+      { "id": 86, "node": 20, "status": 1, "type": 0, "p_specified": 2200000, "q_specified": 700000 },
+      { "id": 87, "node": 21, "status": 1, "type": 0, "p_specified": 17500000, "q_specified": 11200000 },
+      { "id": 88, "node": 23, "status": 1, "type": 0, "p_specified": 3200000, "q_specified": 1600000 },
+      { "id": 89, "node": 24, "status": 1, "type": 0, "p_specified": 8700000, "q_specified": 6700000 },
+      { "id": 90, "node": 26, "status": 1, "type": 0, "p_specified": 3500000, "q_specified": 2300000 },
+      { "id": 91, "node": 29, "status": 1, "type": 0, "p_specified": 2400000, "q_specified": 900000 },
+      { "id": 92, "node": 30, "status": 1, "type": 0, "p_specified": 10600000, "q_specified": 1900000 }
     ],
     "sym_gen": [
-      { "id": 301, "node": 2, "status": 1, "type": 0, "p_specified": 40000000, "q_specified": 50000000 },
-      { "id": 302, "node": 5, "status": 1, "type": 0, "p_specified": 0, "q_specified": 37000000 },
-      { "id": 303, "node": 8, "status": 1, "type": 0, "p_specified": 0, "q_specified": 37300000 },
-      { "id": 304, "node": 11, "status": 1, "type": 0, "p_specified": 0, "q_specified": 16200000 },
-      { "id": 305, "node": 13, "status": 1, "type": 0, "p_specified": 0, "q_specified": 10600000 }
+      { "id": 93, "node": 2, "status": 1, "type": 0, "p_specified": 40000000, "q_specified": 50000000 },
+      { "id": 94, "node": 5, "status": 1, "type": 0, "p_specified": 0, "q_specified": 37000000 },
+      { "id": 95, "node": 8, "status": 1, "type": 0, "p_specified": 0, "q_specified": 37300000 },
+      { "id": 96, "node": 11, "status": 1, "type": 0, "p_specified": 0, "q_specified": 16200000 },
+      { "id": 97, "node": 13, "status": 1, "type": 0, "p_specified": 0, "q_specified": 10600000 }
     ],
     "voltage_regulator": [
       {
-        "id": 401,
-        "regulated_object": 301,
+        "id": 98,
+        "regulated_object": 93,
         "status": 1,
         "u_ref": 1.0449999999999999,
         "q_min": -40000000,
         "q_max": 50000000
       },
-      { "id": 402, "regulated_object": 302, "status": 1, "u_ref": 1.01, "q_min": -40000000, "q_max": 40000000 },
-      { "id": 403, "regulated_object": 303, "status": 1, "u_ref": 1.01, "q_min": -10000000, "q_max": 40000000 },
+      { "id": 99, "regulated_object": 94, "status": 1, "u_ref": 1.01, "q_min": -40000000, "q_max": 40000000 },
+      { "id": 100, "regulated_object": 95, "status": 1, "u_ref": 1.01, "q_min": -10000000, "q_max": 40000000 },
       {
-        "id": 404,
-        "regulated_object": 304,
+        "id": 101,
+        "regulated_object": 96,
         "status": 1,
         "u_ref": 1.0820000000000001,
         "q_min": -6000000,
         "q_max": 24000000
       },
-      { "id": 405, "regulated_object": 305, "status": 1, "u_ref": 1.071, "q_min": -6000000, "q_max": 24000000 }
+      { "id": 102, "regulated_object": 97, "status": 1, "u_ref": 1.071, "q_min": -6000000, "q_max": 24000000 }
     ],
     "shunt": [
-      { "id": 601, "node": 10, "status": 1, "g1": 0, "b1": 0.017447199265381082 },
-      { "id": 602, "node": 24, "status": 1, "g1": 0, "b1": 0.003948576675849403 }
+      { "id": 103, "node": 10, "status": 1, "g1": 0, "b1": 0.017447199265381082 },
+      { "id": 104, "node": 24, "status": 1, "g1": 0, "b1": 0.003948576675849403 }
     ],
-    "source": [{ "id": 701, "node": 1, "status": 1, "u_ref": 1.0600000000000001, "sk": 1.0000000000000001e50 }]
+    "source": [{ "id": 105, "node": 1, "status": 1, "u_ref": 1.0600000000000001, "sk": 1.0000000000000001e50 }]
   }
 }
