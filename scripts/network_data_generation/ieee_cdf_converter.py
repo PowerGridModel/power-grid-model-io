@@ -21,6 +21,8 @@ S_BASE = 100_000_000.0  # 100 MVA
 
 SLACK_BUS = 3
 
+PV_BUS = 2
+
 F_HZ = 60  # Hz
 
 ZERO_LEG_UK = 1e-8
@@ -265,7 +267,7 @@ class IeeeCdfConverter:
         """Create one constant-power gen per bus that has non-zero active or reactive generator power."""
 
         sym_gens = self.bus_data[
-            ((self.bus_data["Gen_mw"] != 0) | (self.bus_data["Gen_mvar"] != 0))
+            ((self.bus_data["Gen_mw"] != 0) | (self.bus_data["Gen_mvar"] != 0) | (self.bus_data["Bus_Type"] == PV_BUS))
             & (self.bus_data["Bus_Type"] != SLACK_BUS)
         ]
         len_gens = len(sym_gens)
@@ -278,6 +280,8 @@ class IeeeCdfConverter:
         sym_gen[AttributeType.p_specified] = sym_gens["Gen_mw"] * 1e6
         sym_gen[AttributeType.q_specified] = sym_gens["Gen_mvar"] * 1e6
 
+        self.pgm_data[ComponentType.sym_gen] = sym_gen
+
         voltage_regulator = initialize_array(DatasetType.input, ComponentType.voltage_regulator, len_gens)
         voltage_regulator[AttributeType.id] = self._generate_ids(len_gens)
         voltage_regulator[AttributeType.regulated_object] = sym_gen[AttributeType.id]
@@ -286,7 +290,6 @@ class IeeeCdfConverter:
         voltage_regulator[AttributeType.q_min] = sym_gens["V_Q_min"] * 1e6
         voltage_regulator[AttributeType.q_max] = sym_gens["V_Q_max"] * 1e6
 
-        self.pgm_data[ComponentType.sym_gen] = sym_gen
         self.pgm_data[ComponentType.voltage_regulator] = voltage_regulator
 
     def create_shunt(self):
@@ -309,11 +312,14 @@ class IeeeCdfConverter:
     def create_source(self):
         """Create source"""
 
+        sources = self.bus_data[self.bus_data["Bus_Type"] == SLACK_BUS]
+
         source = initialize_array(DatasetType.input, ComponentType.source, 1)
         source[AttributeType.id] = self._generate_ids(1)
-        source[AttributeType.node] = 1
+        source[AttributeType.node] = sources["Bus_Number"][0]
         source[AttributeType.status] = 1
-        source[AttributeType.u_ref] = self.bus_data["V_pu"][0]
+        source[AttributeType.u_ref] = sources["V_pu"][0]
+        source[AttributeType.u_ref_angle] = np.deg2rad(sources["Va_deg"][0])
         source[AttributeType.sk] = 1.0e50
 
         self.pgm_data[ComponentType.source] = source

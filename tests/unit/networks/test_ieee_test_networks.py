@@ -11,6 +11,7 @@ from power_grid_model_io.networks import (
     Ieee4NodeVariant,
     IeeeBusSystemVariant,
     ieee_57_bus,
+    ieee_118_bus,
     ieee_four_node,
     ieee_fourteen_bus,
     ieee_thirty_bus,
@@ -32,6 +33,7 @@ def mock_json_deserialize():
         (ieee_fourteen_bus, IeeeBusSystemVariant.individual_components),
         (ieee_thirty_bus, IeeeBusSystemVariant.individual_components),
         (ieee_57_bus, IeeeBusSystemVariant.individual_components),
+        (ieee_118_bus, IeeeBusSystemVariant.individual_components),
     ],
 )
 def test_ieee_systems_default(mock_json_deserialize, method, default_argument):
@@ -57,6 +59,7 @@ def test_ieee_systems_default(mock_json_deserialize, method, default_argument):
         *[(ieee_fourteen_bus, var) for var in list(IeeeBusSystemVariant) + [s.value for s in IeeeBusSystemVariant]],
         *[(ieee_thirty_bus, var) for var in list(IeeeBusSystemVariant) + [s.value for s in IeeeBusSystemVariant]],
         *[(ieee_57_bus, var) for var in list(IeeeBusSystemVariant) + [s.value for s in IeeeBusSystemVariant]],
+        *[(ieee_118_bus, var) for var in list(IeeeBusSystemVariant) + [s.value for s in IeeeBusSystemVariant]],
     ],
 )
 def test_ieee_systems_valid_enum(mock_json_deserialize, method, variant):
@@ -157,6 +160,16 @@ def test_ieee_57_bus_network_structure(variant):
     """Check that each variant loads the expected IEEE 57-bus nodes."""
     data = ieee_57_bus(variant=variant)
     expected_nodes = set(range(1, 58))
+    node_ids = data[ComponentType.node][AttributeType.id].tolist()
+    assert len(node_ids) == len(expected_nodes)
+    assert set(node_ids) == expected_nodes
+
+
+@pytest.mark.parametrize("variant", list(IeeeBusSystemVariant))
+def test_ieee_118_bus_network_structure(variant):
+    """Check that each variant loads the expected IEEE 118-bus nodes."""
+    data = ieee_118_bus(variant=variant)
+    expected_nodes = set(range(1, 119))
     node_ids = data[ComponentType.node][AttributeType.id].tolist()
     assert len(node_ids) == len(expected_nodes)
     assert set(node_ids) == expected_nodes

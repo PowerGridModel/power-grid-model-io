@@ -79,3 +79,20 @@ def ieee_57_bus(variant: str | IeeeBusSystemVariant = IeeeBusSystemVariant.indiv
         return json_deserialize_from_file(file_path=NETWORK_DATA_DIR / "ieee_57_bus" / str(variant) / "input.json")
 
     raise ValueError(f"Invalid variant: {variant!r}. Not a recognized IeeeBusSystemVariant.")
+
+
+def ieee_118_bus(variant: str | IeeeBusSystemVariant = IeeeBusSystemVariant.individual_components) -> Dataset:
+    """
+    Load pre-built IEEE 118-bus standard network.
+    Construct ``PowerGridModel(input_data, system_frequency=60)`` to reproduce
+    the reference results; the network's line capacitances assume 60 Hz.
+
+    Args:
+        variant: (str | IeeeBusSystemVariant): IEEE standard bus network variant,
+        defaults to network based on individual components.
+    """
+
+    if variant in IeeeBusSystemVariant:
+        return json_deserialize_from_file(file_path=NETWORK_DATA_DIR / "ieee_118_bus" / str(variant) / "input.json")
+
+    raise ValueError(f"Invalid variant: {variant!r}. Not a recognized IeeeBusSystemVariant.")
