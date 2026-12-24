@@ -23,7 +23,7 @@ from power_grid_model.errors import PowerGridError
 from power_grid_model.utils import json_serialize_to_file
 from power_grid_model.validation import assert_valid_input_data
 
-root = Path(__file__).parent.parent.parent.parent
+root = Path(__file__).parent.parent.parent.parent.parent
 DATA_DIR = root / "src" / "power_grid_model_io" / "networks" / "_data" / "ieee" / "ieee_4_node"
 
 curr_directory = Path(__file__).parent
