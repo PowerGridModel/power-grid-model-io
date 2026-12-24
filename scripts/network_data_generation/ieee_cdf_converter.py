@@ -99,6 +99,9 @@ class IeeeCdfConverter:
 
         self._next_id = int(self.bus_data["Bus_Number"].max()) + 1
 
+    def set_bus_u(self, u: float) -> None:
+        self.bus_data["Base_kv"] = u
+
     def create_nodes(self, exclude_buses: list[int] | None = None):
         """Add pgm nodes."""
         mask = ~np.isin(self.bus_data["Bus_Number"], exclude_buses if exclude_buses is not None else [])
