@@ -59,8 +59,8 @@ In the `individual_components` variant, virtual bus 7 and its three incident bra
 
 The source data is the IEEE 30-bus test case from the University of Washington Power Systems Test Case Archive, distributed in IEEE Common Data Format (CDF).
 
-The original data in IEEE CDF is available at [IEEE 14-Bus Test System](https://labs.ece.uw.edu/pstca/pf30/ieee30cdf.txt).
-The diagram of the IEEE 14-bus test system is available at [IEEE 14-Bus diagram](https://labs.ece.uw.edu/pstca/pf30/pg_tca30fig.htm).
+The original data in IEEE CDF is available at [IEEE 30-Bus Test System](https://labs.ece.uw.edu/pstca/pf30/ieee30cdf.txt).
+The diagram of the IEEE 30-bus test system is available at [IEEE 30-Bus diagram](https://labs.ece.uw.edu/pstca/pf30/pg_tca30fig.htm).
 
 The IEEE 30-Bus Test system is created in two variants
 
@@ -72,7 +72,43 @@ The `individual_components` variant is based on a system frequency of 60 Hz.
 ```
 
 ```{note}
-In the `individual_components` variant models the three-winding transformers identified in the system diagram as `three_winding_transformer`. Accordingly, virtual bus 9 of ROANOKE is not included in the returned dataset. For 3-w transformer at HANCOCK, the given dataset already includes the virtual bus, as the virtual impedance between bus 12 and the start point is negligible.
+In the `individual_components` variant models the three-winding transformers identified in the system diagram as `three_winding_transformer`. Accordingly, virtual bus 9 of ROANOKE is not included in the returned dataset. For 3-w transformer at HANCOCK, the given dataset already excludes the virtual bus, as the virtual impedance between bus 12 and the start point is negligible.
 
 The `generic_branch` variant retains all 30 buses.
+```
+
+## IEEE 57-Bus Test System
+
+The source data is the IEEE 57-bus test case from the University of Washington Power Systems Test Case Archive, distributed in IEEE Common Data Format (CDF).
+
+The original data in IEEE CDF is available at [IEEE 57-Bus Test System](https://labs.ece.uw.edu/pstca/pf57/ieee57cdf.txt).
+The diagram of the IEEE 57-bus test system is available at [IEEE 57-Bus diagram](https://labs.ece.uw.edu/pstca/pf57/pg_tca57fig.htm).
+
+The IEEE 57-Bus Test system is created in two variants
+
+- `individual_components`: Utilizes `power-grid-model` components `line`, `transformer` and `three_widning_transforemr`.
+- `generic_branch`: Utilizes `power-grid-model` `generic_branch` instead of actual components.
+
+```{note}
+The `individual_components` variant is based on a system frequency of 60 Hz.
+```
+
+```{note}
+In the `individual_components` variant models the three-winding transformers identified in the system diagram as `three_winding_transformer`. For 3-w transformer at Tazewell, the given dataset already includes the virtual bus, as the virtual impedance between bus 12 and the start point is negligible.
+```
+
+## IEEE 118-Bus Test System
+
+The source data is the IEEE 118-bus test case from the University of Washington Power Systems Test Case Archive, distributed in IEEE Common Data Format (CDF).
+
+The original data in IEEE CDF is available at [IEEE 118-Bus Test System](https://labs.ece.uw.edu/pstca/pf118/ieee118cdf.txt).
+The diagram of the IEEE 118-bus test system is available at [IEEE 118-Bus diagram](https://labs.ece.uw.edu/pstca/pf118/pg_tca118fig.htm).
+
+The IEEE 118-Bus Test system is created in two variants
+
+- `individual_components`: Utilizes `power-grid-model` components `line`, `transformer` and `three_widning_transforemr`.
+- `generic_branch`: Utilizes `power-grid-model` `generic_branch` instead of actual components.
+
+```{note}
+The `individual_components` variant is based on a system frequency of 60 Hz.
 ```

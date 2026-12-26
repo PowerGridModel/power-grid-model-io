@@ -17,6 +17,8 @@ Following pre-built test/ standard networks are available for loading:
 - **IEEE 4-Node Test Feeder:** Refer to the [IEEE PES Test Feeders](https://cmte.ieee.org/pes-testfeeders/)
 - **IEEE 14-Bus Network:** Public IEEE 14-Bus test system
 - **IEEE 30-Bus Network:** Public IEEE 30-Bus test system
+- **IEEE 57-Bus Network:** Public IEEE 57-Bus test system
+- **IEEE 118-Bus Network:** Public IEEE 118-Bus test system
 
 ---
 
