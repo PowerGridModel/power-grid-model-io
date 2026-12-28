@@ -84,10 +84,10 @@ The source data is the IEEE 57-bus test case from the University of Washington P
 The original data in IEEE CDF is available at [IEEE 57-Bus Test System](https://labs.ece.uw.edu/pstca/pf57/ieee57cdf.txt).
 The diagram of the IEEE 57-bus test system is available at [IEEE 57-Bus diagram](https://labs.ece.uw.edu/pstca/pf57/pg_tca57fig.htm).
 
-The IEEE 57-Bus Test system is created in two variants
+The IEEE 57-Bus Test system is created in two variants:
 
 - `individual_components`: Utilizes `power-grid-model` components `line`, `transformer` and `three_widning_transforemr`.
-- `generic_branch`: Utilizes `power-grid-model` `generic_branch` instead of actual components.
+- `generic_branch`: Utilizes `power-grid-model` `generic_branch` instead of specific components.
 
 ```{note}
 The `individual_components` variant is based on a system frequency of 60 Hz.
@@ -107,7 +107,7 @@ The diagram of the IEEE 118-bus test system is available at [IEEE 118-Bus diagra
 The IEEE 118-Bus Test system is created in two variants
 
 - `individual_components`: Utilizes `power-grid-model` components `line`, `transformer` and `three_widning_transforemr`.
-- `generic_branch`: Utilizes `power-grid-model` `generic_branch` instead of actual components.
+- `generic_branch`: Utilizes `power-grid-model` `generic_branch` instead of specific components.
 
 ```{note}
 The `individual_components` variant is based on a system frequency of 60 Hz.
