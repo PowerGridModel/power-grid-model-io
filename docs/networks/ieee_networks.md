@@ -42,10 +42,10 @@ The source data is the IEEE 14-bus test case from the University of Washington P
 The original data in IEEE CDF is available at [IEEE 14-Bus Test System](https://labs.ece.uw.edu/pstca/pf14/ieee14cdf.txt).
 The diagram of the IEEE 14-bus test system is available at [IEEE 14-Bus diagram](https://labs.ece.uw.edu/pstca/pf14/pg_tca14fig.htm). The source data in CDF does not provide physical nominal bus voltages (`BASE_KV` is zero). A common nominal voltage of 100 kV is therefore used for all PGM nodes. This does not change the per-unit power-flow solution when all per-unit network quantities are converted consistently.
 
-The IEEE 14-Bus Test system is created in two variants
+The IEEE 14-Bus Test system is created in two variants:
 
 - `individual_components`: Utilizes `power-grid-model` components `line`, `transformer` and `three_widning_transforemr`.
-- `generic_branch`: Utilizes `power-grid-model` `generic_branch` instead of actual components.
+- `generic_branch`: Utilizes `power-grid-model` `generic_branch` instead of specific components.
 
 ```{note}
 The `individual_components` variant is based on a system frequency of 60 Hz.
@@ -62,10 +62,10 @@ The source data is the IEEE 30-bus test case from the University of Washington P
 The original data in IEEE CDF is available at [IEEE 30-Bus Test System](https://labs.ece.uw.edu/pstca/pf30/ieee30cdf.txt).
 The diagram of the IEEE 30-bus test system is available at [IEEE 30-Bus diagram](https://labs.ece.uw.edu/pstca/pf30/pg_tca30fig.htm).
 
-The IEEE 30-Bus Test system is created in two variants
+The IEEE 30-Bus Test system is created in two variants:
 
 - `individual_components`: Utilizes `power-grid-model` components `line`, `transformer` and `three_widning_transforemr`.
-- `generic_branch`: Utilizes `power-grid-model` `generic_branch` instead of actual components.
+- `generic_branch`: Utilizes `power-grid-model` `generic_branch` instead of specific components.
 
 ```{note}
 The `individual_components` variant is based on a system frequency of 60 Hz.
