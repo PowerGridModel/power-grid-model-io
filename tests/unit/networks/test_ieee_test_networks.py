@@ -9,8 +9,9 @@ from power_grid_model import AttributeType, ComponentType
 
 from power_grid_model_io.networks import (
     Ieee4NodeVariant,
-    Ieee14BusVariant,
-    Ieee30BusVariant,
+    IeeeBusSystemVariant,
+    ieee_57_bus,
+    ieee_118_bus,
     ieee_four_node,
     ieee_fourteen_bus,
     ieee_thirty_bus,
@@ -29,8 +30,10 @@ def mock_json_deserialize():
     ("method", "default_argument"),
     [
         (ieee_four_node, Ieee4NodeVariant.step_down_dyn_balanced_loading),
-        (ieee_fourteen_bus, Ieee14BusVariant.individual_components),
-        (ieee_thirty_bus, Ieee30BusVariant.individual_components),
+        (ieee_fourteen_bus, IeeeBusSystemVariant.individual_components),
+        (ieee_thirty_bus, IeeeBusSystemVariant.individual_components),
+        (ieee_57_bus, IeeeBusSystemVariant.individual_components),
+        (ieee_118_bus, IeeeBusSystemVariant.individual_components),
     ],
 )
 def test_ieee_systems_default(mock_json_deserialize, method, default_argument):
@@ -53,8 +56,10 @@ def test_ieee_systems_default(mock_json_deserialize, method, default_argument):
     ("method", "variant"),
     [
         *[(ieee_four_node, var) for var in list(Ieee4NodeVariant) + [s.value for s in Ieee4NodeVariant]],
-        *[(ieee_fourteen_bus, var) for var in list(Ieee14BusVariant) + [s.value for s in Ieee14BusVariant]],
-        *[(ieee_thirty_bus, var) for var in list(Ieee30BusVariant) + [s.value for s in Ieee30BusVariant]],
+        *[(ieee_fourteen_bus, var) for var in list(IeeeBusSystemVariant) + [s.value for s in IeeeBusSystemVariant]],
+        *[(ieee_thirty_bus, var) for var in list(IeeeBusSystemVariant) + [s.value for s in IeeeBusSystemVariant]],
+        *[(ieee_57_bus, var) for var in list(IeeeBusSystemVariant) + [s.value for s in IeeeBusSystemVariant]],
+        *[(ieee_118_bus, var) for var in list(IeeeBusSystemVariant) + [s.value for s in IeeeBusSystemVariant]],
     ],
 )
 def test_ieee_systems_valid_enum(mock_json_deserialize, method, variant):
@@ -126,25 +131,45 @@ def test_ieee_four_node_network_structure(variant):
     assert data[ComponentType.asym_load][AttributeType.node].tolist() == ([10] if delta_load else [4])
 
 
-@pytest.mark.parametrize("variant", list(Ieee14BusVariant))
+@pytest.mark.parametrize("variant", list(IeeeBusSystemVariant))
 def test_ieee_fourteen_bus_network_structure(variant):
     """Check that each variant loads the expected IEEE 14-bus nodes."""
     data = ieee_fourteen_bus(variant=variant)
     expected_nodes = set(range(1, 15))
-    if variant == Ieee14BusVariant.individual_components:
+    if variant == IeeeBusSystemVariant.individual_components:
         expected_nodes.remove(7)
     node_ids = data[ComponentType.node][AttributeType.id].tolist()
     assert len(node_ids) == len(expected_nodes)
     assert set(node_ids) == expected_nodes
 
 
-@pytest.mark.parametrize("variant", list(Ieee30BusVariant))
+@pytest.mark.parametrize("variant", list(IeeeBusSystemVariant))
 def test_ieee_thirty_bus_network_structure(variant):
     """Check that each variant loads the expected IEEE 30-bus nodes."""
     data = ieee_thirty_bus(variant=variant)
     expected_nodes = set(range(1, 31))
-    if variant == Ieee30BusVariant.individual_components:
+    if variant == IeeeBusSystemVariant.individual_components:
         expected_nodes.remove(9)
+    node_ids = data[ComponentType.node][AttributeType.id].tolist()
+    assert len(node_ids) == len(expected_nodes)
+    assert set(node_ids) == expected_nodes
+
+
+@pytest.mark.parametrize("variant", list(IeeeBusSystemVariant))
+def test_ieee_57_bus_network_structure(variant):
+    """Check that each variant loads the expected IEEE 57-bus nodes."""
+    data = ieee_57_bus(variant=variant)
+    expected_nodes = set(range(1, 58))
+    node_ids = data[ComponentType.node][AttributeType.id].tolist()
+    assert len(node_ids) == len(expected_nodes)
+    assert set(node_ids) == expected_nodes
+
+
+@pytest.mark.parametrize("variant", list(IeeeBusSystemVariant))
+def test_ieee_118_bus_network_structure(variant):
+    """Check that each variant loads the expected IEEE 118-bus nodes."""
+    data = ieee_118_bus(variant=variant)
+    expected_nodes = set(range(1, 119))
     node_ids = data[ComponentType.node][AttributeType.id].tolist()
     assert len(node_ids) == len(expected_nodes)
     assert set(node_ids) == expected_nodes
