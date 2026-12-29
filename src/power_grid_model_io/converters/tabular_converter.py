@@ -7,7 +7,7 @@ Tabular Data Converter: Load data from multiple tables and use a mapping file to
 
 import inspect
 import logging
-from collections.abc import Collection, Mapping
+from collections.abc import Collection, Mapping, Sequence
 from enum import Enum
 from pathlib import Path
 from typing import Any, cast
@@ -449,12 +449,12 @@ class TabularConverter(BaseConverter[TabularData]):
         return final_list
 
     @staticmethod
-    def _merge_pgm_data(data: dict[ComponentType, list[np.ndarray]]) -> dict[ComponentType, np.ndarray]:
+    def _merge_pgm_data(data: Mapping[ComponentType, Sequence[np.ndarray]]) -> dict[ComponentType, np.ndarray]:
         """During the conversion, multiple numpy arrays can be produced for the same type of component. These arrays
         should be concatenated to form one large table.
 
         Args:
-          data: Dict[ComponentType, List[np.ndarray]]: For each component, one or more numpy structured arrays
+          data: Mapping[ComponentType, Sequence[np.ndarray]]: For each component, one or more numpy structured arrays
 
         Returns:
 
